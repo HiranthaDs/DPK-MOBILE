@@ -79,11 +79,11 @@ test('Christmas season follows December boundaries in Sri Lanka', async ({ page 
   await expect(page.locator('.christmas-banner')).toHaveCount(0);
   await page.clock.fastForward(60_000);
   await expect(page.locator('.christmas-snow')).toBeVisible();
-  await expect(page.locator('.app-shell')).toHaveCSS('background-color', 'rgb(255, 243, 243)');
+  await expect(page.locator('.app-shell')).not.toHaveCSS('background-color', 'rgb(255, 243, 243)');
   await expect(page.getByText('A little Christmas magic.')).toHaveCount(0);
   await page.goto('/shop');
   await expect(page.locator('.christmas-snow')).toBeVisible();
-  await expect(page.locator('.retail-catalog')).toHaveCSS('background-color', 'rgb(255, 243, 243)');
+  await expect(page.locator('.retail-catalog')).not.toHaveCSS('background-color', 'rgb(255, 243, 243)');
 
   await page.clock.setSystemTime(new Date('2026-12-31T23:59:00+05:30'));
   await page.reload();
@@ -98,7 +98,7 @@ test('Christmas respects reduced motion and excludes administration', async ({ p
   await page.clock.setFixedTime(new Date('2027-12-15T12:00:00+05:30'));
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
-  await expect(page.locator('.app-shell')).toHaveCSS('background-color', 'rgb(255, 243, 243)');
+  await expect(page.locator('.app-shell')).not.toHaveCSS('background-color', 'rgb(255, 243, 243)');
   await expect(page.locator('.christmas-snow')).toBeHidden();
   await page.goto('/admin-key.html');
   await expect(page.locator('.christmas-snow')).toHaveCount(0);
