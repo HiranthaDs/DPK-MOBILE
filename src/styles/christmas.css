@@ -1,55 +1,11 @@
-.christmas-banner {
-  position: relative;
-  overflow: hidden;
-  color: #fff7e6;
-  background: radial-gradient(ellipse at 15% 100%, #23634a, transparent 60%), #103e30;
-  border-bottom: 2px solid #d4b36d;
+/* The seasonal element exists only during December in Sri Lanka. */
+.app-shell:has(.christmas-snow),
+.app-shell:has(.christmas-snow) .page-transition > main,
+.app-shell:has(.christmas-snow) .home-stage,
+.app-shell:has(.christmas-snow) .store-services {
+  background: #fff3f3;
 }
 
-.christmas-banner__content {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 22px;
-  padding-block: 26px 18px;
-}
-
-.christmas-banner__star { color: #efd391; font-size: 38px; }
-.christmas-banner__content > div { display: grid; gap: 5px; }
-.christmas-banner strong { font-family: Georgia, serif; font-size: 24px; font-weight: 400; }
-.christmas-banner__content > div > span { color: #d9e6da; font-size: 12px; }
-.christmas-banner a {
-  display: inline-flex;
-  align-items: center;
-  gap: 18px;
-  min-height: 44px;
-  padding: 10px 18px;
-  margin-left: 22px;
-  border: 1px solid #e4ba78;
-  border-radius: 6px;
-  background: #9d2838;
-  color: #fff7e6;
-  font-size: 12px;
-  font-weight: 600;
-}
-.christmas-banner a:hover { background: #b43546; }
-.christmas-lights {
-  position: absolute;
-  inset: 0 0 auto;
-  display: flex;
-  justify-content: space-around;
-  border-top: 2px solid #193529;
-  pointer-events: none;
-}
-.christmas-lights i {
-  width: 6px;
-  height: 10px;
-  border-radius: 2px 2px 50% 50%;
-  background: #f7d58a;
-  box-shadow: 0 2px 10px #f7d58a99;
-}
-.christmas-lights i:nth-child(3n) { background: #f0807d; box-shadow: 0 2px 10px #f0807d99; }
-.christmas-lights i:nth-child(3n + 1) { background: #a7d5b3; box-shadow: 0 2px 10px #a7d5b399; }
 .christmas-snow { position: fixed; inset: 0; z-index: 80; pointer-events: none; overflow: hidden; }
 .christmas-snow > span {
   position: absolute;
@@ -59,19 +15,14 @@
   height: var(--snow-size);
   border-radius: 50%;
   background: #fff;
-  opacity: .65;
-  box-shadow: 0 0 3px #647b8d66;
+  opacity: .9;
+  box-shadow: 0 1px 3px #996b6b55;
   animation: christmas-snowfall var(--snow-duration) var(--snow-delay) linear infinite;
 }
 @keyframes christmas-snowfall {
   to { transform: translate3d(var(--snow-drift), calc(100dvh + 24px), 0); }
 }
 @media (max-width: 600px) {
-  .christmas-banner__content { flex-wrap: wrap; gap: 10px 14px; padding-block: 22px 16px; }
-  .christmas-banner strong { font-size: 21px; }
-  .christmas-banner__content > div > span { font-size: 10px; }
-  .christmas-banner__star { font-size: 26px; }
-  .christmas-banner a { margin-left: 0; min-height: 44px; }
   .christmas-snow > span:nth-child(n + 19) { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {

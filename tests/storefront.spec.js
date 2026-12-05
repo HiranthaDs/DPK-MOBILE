@@ -78,11 +78,12 @@ test('Christmas season follows December boundaries in Sri Lanka', async ({ page 
   await page.goto('/');
   await expect(page.locator('.christmas-banner')).toHaveCount(0);
   await page.clock.fastForward(60_000);
-  await expect(page.locator('.christmas-banner')).toBeVisible();
   await expect(page.locator('.christmas-snow')).toBeVisible();
-  await page.getByRole('link', { name: 'Find their gift' }).click();
-  await expect(page).toHaveURL(/\/shop$/);
-  await expect(page.locator('.christmas-banner')).toBeVisible();
+  await expect(page.locator('.app-shell')).toHaveCSS('background-color', 'rgb(255, 243, 243)');
+  await expect(page.getByText('A little Christmas magic.')).toHaveCount(0);
+  await page.goto('/shop');
+  await expect(page.locator('.christmas-snow')).toBeVisible();
+  await expect(page.locator('.retail-catalog')).toHaveCSS('background-color', 'rgb(255, 243, 243)');
 
   await page.clock.setSystemTime(new Date('2026-12-31T23:59:00+05:30'));
   await page.reload();
@@ -90,16 +91,18 @@ test('Christmas season follows December boundaries in Sri Lanka', async ({ page 
   await page.clock.fastForward(60_000);
   await expect(page.locator('.christmas-banner')).toHaveCount(0);
   await expect(page.locator('.christmas-snow')).toHaveCount(0);
+  await expect(page.locator('.app-shell')).not.toHaveCSS('background-color', 'rgb(255, 243, 243)');
 });
 
 test('Christmas respects reduced motion and excludes administration', async ({ page }) => {
   await page.clock.setFixedTime(new Date('2027-12-15T12:00:00+05:30'));
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
-  await expect(page.locator('.christmas-banner')).toBeVisible();
+  await expect(page.locator('.app-shell')).toHaveCSS('background-color', 'rgb(255, 243, 243)');
   await expect(page.locator('.christmas-snow')).toBeHidden();
   await page.goto('/admin-key.html');
-  await expect(page.locator('.christmas-banner')).toHaveCount(0);
+  await expect(page.locator('.christmas-snow')).toHaveCount(0);
+  await expect(page.locator('.app-shell')).not.toHaveCSS('background-color', 'rgb(255, 243, 243)');
 });
 
 test('developer credit links stay clear of floating WhatsApp at all screen sizes', async ({ page }) => {
@@ -107,6 +110,16 @@ test('developer credit links stay clear of floating WhatsApp at all screen sizes
     await page.setViewportSize({ width, height: 850 });
     await page.goto('/');
     await page.locator('.footer-credit').scrollIntoViewIfNeeded();
+    const logo = page.locator('.footer-credit__logo img');
+    await expect(logo).toBeVisible();
+    expect(await logo.evaluate((image) => image.complete && image.naturalWidth > 0)).toBe(true);
+    if (width <= 640) {
+      const credit = page.locator('.footer-credit .shell');
+      await expect(credit).toHaveCSS('text-align', 'left');
+      const bounds = await credit.boundingBox();
+      const logoBounds = await page.locator('.footer-credit__logo').boundingBox();
+      expect(Math.abs(logoBounds.x - bounds.x)).toBeLessThan(1);
+    }
     const button = await page.locator('.whatsapp-float').boundingBox();
     for (const link of await page.locator('.footer-credit a').all()) {
       const box = await link.boundingBox();
@@ -124,7 +137,7 @@ test('developer credit is present at the bottom of every page', async ({ page })
     await page.goto(path);
     const credit = page.locator('.footer-credit');
     await expect(credit).toContainText('Website designed and developed by');
-    await expect(credit.getByRole('link', { name: 'HICH WEB' })).toHaveAttribute('href', 'https://www.hichweb.com');
+    await expect(credit.getByRole('link', { name: 'HICH WEB', exact: true })).toHaveAttribute('href', 'https://www.hichweb.com');
     await expect(credit.getByRole('link', { name: 'www.hichweb.com' })).toHaveAttribute('href', 'https://www.hichweb.com');
     await expect(credit.getByRole('link', { name: '0714112113' })).toHaveAttribute('href', 'tel:0714112113');
   }
