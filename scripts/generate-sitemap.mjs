@@ -1,13 +1,12 @@
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
-import Papa from 'papaparse';
-import { loadEnv } from 'vite';
+import { optimizeImage } from '../src/lib/catalog.js';
+import { brandSlug, CACHE_PATH, loadBuildCatalog, validDate } from './catalog-build-data.mjs';
+import { searchLandingHub, searchLandingPages } from './search-landing-data.mjs';
 
 const ROOT = process.cwd();
 const SITE_URL = 'https://dpkmobile.com';
-const env = loadEnv('production', ROOT, 'VITE_');
-const API_URL = env.VITE_GOOGLE_APPS_SCRIPT_URL || 'https://script.google.com/macros/s/AKfycbwB24_AcbnX0Lc8Mla1lYbWUMC-K7MNfWZsCTiWrPplB5V7Lsj_4gwDdLfI2hPFdZIe/exec';
-const CSV_URL = env.VITE_GOOGLE_SHEET_CSV_URL || 'https://docs.google.com/spreadsheets/d/1xHhAE25eK0-6R0D0ggxfjhzYZ__pNwEY4A-yotVwPz4/export?format=csv&gid=1048487281';
+const CONTENT_LAST_MODIFIED = '2026-11-21';
 
 const corePages = [
   ['/', '1.0', 'daily'],
@@ -21,70 +20,29 @@ const corePages = [
   ['/stores/kandana', '.9', 'weekly'],
   ['/about', '.7', 'monthly'],
   ['/shop', '.8', 'daily'],
+  [`/${searchLandingHub.slug}.html`, '.8', 'monthly', searchLandingHub.updated, searchLandingHub.image],
+  ...searchLandingPages.map(({ slug, updated, image }) => [`/${slug}.html`, '.8', 'monthly', updated, image]),
 ];
 
-function brandSlug(value) {
-  return String(value || '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '')
-    .trim().toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-+|-+$/g, '');
-}
-
-function validDate(value) {
-  const date = new Date(value);
-  return Number.isNaN(date.valueOf()) ? '' : date.toISOString().slice(0, 10);
-}
-
-function isPublic(product) {
-  return product?.Product_ID && product?.Product_Name
-    && !/(^|[-_\s])(test|sample|dummy)([-_\s]|$)/i.test(`${product.Product_ID} ${product.Product_Name}`)
-    && !/inactive|hidden|deleted|draft|disabled|archived/i.test(String(product.Status || ''));
-}
-
-function normalizeSheetRow(row) {
-  let data = {};
+async function catalogFromBuild() {
   try {
-    data = JSON.parse(row?.['Data(json)'] || '{}');
+    const cached = JSON.parse(await readFile(CACHE_PATH, 'utf8'));
+    if (Array.isArray(cached?.products) && cached.products.length) return cached.products;
   } catch {
-    data = {};
+    // Direct script runs can fetch the catalog when the generator has not run yet.
   }
-  return {
-    ...row,
-    ...data,
-    Product_ID: row?.Product_ID || data.Product_ID || '',
-    Description: row?.Description || data.Description || '',
-    Timestamp: row?.Timestamp || row?.Timestampup || data.Timestamp || data.Timestampup || '',
-  };
-}
-
-async function fetchCatalog() {
-  try {
-    const url = new URL(API_URL);
-    url.searchParams.set('action', 'catalog');
-    const response = await fetch(url, { signal: AbortSignal.timeout(12_000) });
-    if (!response.ok) throw new Error(`Catalog API returned ${response.status}`);
-    const payload = await response.json();
-    if (!payload?.products?.length) throw new Error('Catalog API returned no products');
-    return payload.products.filter(isPublic);
-  } catch (apiError) {
-    console.warn(`Sitemap: live API unavailable (${apiError.message}); trying the published catalog.`);
-    try {
-      const response = await fetch(CSV_URL, { signal: AbortSignal.timeout(12_000) });
-      if (!response.ok) throw new Error(`CSV returned ${response.status}`);
-      const parsed = Papa.parse(await response.text(), { header: true, skipEmptyLines: 'greedy' });
-      return parsed.data.map(normalizeSheetRow).filter(isPublic);
-    } catch (csvError) {
-      console.warn(`Sitemap: catalog unavailable (${csvError.message}); generating core URLs only.`);
-      return [];
-    }
-  }
+  return (await loadBuildCatalog()).products;
 }
 
 function xmlEscape(value) {
   return String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&apos;');
 }
 
-const products = await fetchCatalog();
+const products = await catalogFromBuild();
 const today = new Date().toISOString().slice(0, 10);
-const urls = corePages.map(([path, priority, changefreq]) => ({ path, priority, changefreq, lastmod: today }));
+const urls = corePages.map(([path, priority, changefreq, lastmod, image]) => ({
+  path, priority, changefreq, lastmod: lastmod || CONTENT_LAST_MODIFIED, image,
+}));
 const brands = [...new Set(products.map((product) => product.Brand).filter(Boolean))];
 brands.forEach((brand) => urls.push({ path: `/brands/${encodeURIComponent(brandSlug(brand))}.html`, priority: '.7', changefreq: 'daily', lastmod: today }));
 products.forEach((product) => urls.push({
@@ -92,14 +50,19 @@ products.forEach((product) => urls.push({
   priority: '.7',
   changefreq: 'daily',
   lastmod: validDate(product.Timestamp || product.Timestampup) || today,
+  image: product.Image_URL1 ? { src: optimizeImage(product.Image_URL1), caption: `${product.Product_Name} at DPK Mobile` } : null,
 }));
 
 const unique = [...new Map(urls.map((entry) => [entry.path, entry])).values()];
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 ${unique.map((entry) => `  <url>
     <loc>${xmlEscape(`${SITE_URL}${entry.path}`)}</loc>
-    <lastmod>${entry.lastmod}</lastmod>
+    ${entry.image ? `<image:image>
+      <image:loc>${xmlEscape(new URL(entry.image.src, SITE_URL).href)}</image:loc>
+      <image:caption>${xmlEscape(entry.image.caption)}</image:caption>
+    </image:image>
+    ` : ''}<lastmod>${entry.lastmod}</lastmod>
     <changefreq>${entry.changefreq}</changefreq>
     <priority>${entry.priority}</priority>
   </url>`).join('\n')}

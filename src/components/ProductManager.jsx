@@ -31,7 +31,7 @@ const colourOptions = [
 ];
 const brandOptions = [...new Set([
   'Apple', 'Samsung', 'Google', 'Huawei', 'OPPO', 'vivo', 'OnePlus', 'realme', 'Nothing',
-  'Motorola', 'Tecno', 'ZTE', 'Sony', 'Oraimo', ...suppliedBrandNames,
+  'Motorola', 'Tecno', 'ZTE', 'Sony', 'Oraimo', 'Anker', 'Soundcore', 'UGREEN', ...suppliedBrandNames,
 ])].sort((a, b) => a.localeCompare(b));
 const steps = [
   { id: 'basics', label: 'Product', icon: Package },

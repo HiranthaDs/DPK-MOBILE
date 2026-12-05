@@ -5,8 +5,10 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "node scripts/generate-sitemap.mjs && vite build",
-    "preview": "vite preview"
+    "build": "node scripts/generate-catalog-seo.mjs && node scripts/generate-search-landings.mjs && node scripts/generate-sitemap.mjs && vite build && node scripts/audit-seo.mjs && node scripts/audit-catalog-seo.mjs",
+    "preview": "vite preview",
+    "seo:audit": "node scripts/audit-seo.mjs && node scripts/audit-catalog-seo.mjs",
+    "seo:live": "node scripts/check-live-seo.mjs"
   },
   "dependencies": {
     "lucide-react": "^0.468.0",

@@ -1,8 +1,10 @@
+const BUILD_ENV = typeof import.meta.env === 'object' && import.meta.env ? import.meta.env : {};
+
 export const CONFIG = {
   siteUrl: 'https://dpkmobile.com',
   siteName: 'DPK Mobile',
   csvUrl:
-    import.meta.env.VITE_GOOGLE_SHEET_CSV_URL ||
+    BUILD_ENV.VITE_GOOGLE_SHEET_CSV_URL ||
     'https://docs.google.com/spreadsheets/d/1xHhAE25eK0-6R0D0ggxfjhzYZ__pNwEY4A-yotVwPz4/export?format=csv&gid=1048487281',
   whatsapp: '94773852437',
   phone: '0773852437',
@@ -42,7 +44,7 @@ export const CONFIG = {
   pageSize: 24,
   cacheMaxAge: 24 * 60 * 60 * 1000,
   adminApiUrl:
-    import.meta.env.VITE_GOOGLE_APPS_SCRIPT_URL ||
+    BUILD_ENV.VITE_GOOGLE_APPS_SCRIPT_URL ||
     'https://script.google.com/macros/s/AKfycbwB24_AcbnX0Lc8Mla1lYbWUMC-K7MNfWZsCTiWrPplB5V7Lsj_4gwDdLfI2hPFdZIe/exec',
 };
 

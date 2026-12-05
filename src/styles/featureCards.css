@@ -1,0 +1,97 @@
+.feature-collections { padding-top: 46px; }
+.feature-collections .section-heading { margin-bottom: 21px; }
+.feature-collections-grid { display:grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap:18px; }
+.feature-collection-card {
+  position:relative;
+  isolation:isolate;
+  display:flex;
+  align-items:center;
+  min-width:0;
+  min-height:318px;
+  overflow:hidden;
+  padding:32px clamp(26px, 3vw, 48px);
+  border-radius:17px;
+  color:#fff;
+  background-color:#182334;
+  background-image:linear-gradient(90deg, rgba(5, 11, 28, .91) 0%, rgba(5, 11, 28, .66) 40%, rgba(5, 11, 28, 0) 82%), var(--feature-collection-image);
+  background-position:center;
+  background-size:cover;
+  transition:transform .2s ease, box-shadow .2s ease;
+}
+.feature-collection-card:hover { transform:translateY(-3px); box-shadow:0 14px 35px #101c3030; }
+.feature-collection-card--lead { grid-column:1 / -1; min-height:355px; }
+.feature-collection-card--light {
+  color:#17252d;
+  background-color:#e6ede8;
+  background-image:linear-gradient(90deg, rgba(249, 251, 248, .97) 0%, rgba(249, 251, 248, .88) 36%, rgba(249, 251, 248, 0) 82%), var(--feature-collection-image);
+}
+.feature-collection-card__content { position:relative; z-index:1; width:min(56%, 460px); }
+.feature-collection-card--lead .feature-collection-card__content { width:min(44%, 530px); }
+.feature-collection-card__top { display:flex; align-items:center; gap:14px; flex-wrap:wrap; min-height:40px; }
+.feature-collection-card__kicker { font-size:10px; line-height:1.3; font-weight:800; letter-spacing:.16em; }
+.feature-collection-card__top > .brand-logo, .feature-collection-card__offers .brand-logo {
+  flex:none;
+  min-height:30px;
+  max-width:100px;
+  padding:4px 9px;
+  border-radius:5px;
+  background:#fff;
+  color:#17252d;
+  box-shadow:0 1px 7px #00000014;
+}
+.feature-collection-card__top > .brand-logo--jbl, .feature-collection-card__offers .brand-logo--jbl { color:#fff; background:#ff470e; }
+.feature-collection-card .brand-logo__image { width:auto; height:23px; max-width:76px; object-fit:contain; }
+.feature-collection-card .brand-logo__wordmark { font-size:16px; line-height:1.15; }
+.feature-collection-card .brand-logo--baseus .brand-logo__wordmark { font-size:13px; font-weight:900; letter-spacing:.03em; text-transform:uppercase; }
+.feature-collection-card h3 { max-width:360px; margin:15px 0 9px; font-size:clamp(25px, 2.4vw, 37px); line-height:1.09; letter-spacing:-.035em; }
+.feature-collection-card--lead h3 { max-width:480px; font-size:clamp(33px, 3vw, 48px); }
+.feature-collection-card p { max-width:340px; margin:0; font-size:13px; line-height:1.55; }
+.feature-collection-card__action { display:inline-flex; align-items:center; gap:10px; min-height:40px; margin-top:18px; padding:0 14px; border-radius:6px; background:#fff; color:#17252d; font-size:11px; font-weight:750; }
+.feature-collection-card--light .feature-collection-card__action { background:#17252d; color:#fff; }
+.feature-collection-card__offers { display:flex; flex-wrap:wrap; align-items:center; gap:7px; margin-top:17px; }
+.feature-collection-card__offers > span:first-child { margin-right:3px; font-size:9px; font-weight:700; opacity:.9; }
+.feature-collection-card__offers .brand-logo { min-height:25px; padding:3px 7px; }
+.feature-collection-card__offers .brand-logo__image { height:17px; max-width:57px; }
+.feature-collection-card__offers .brand-logo__wordmark { font-size:12px; }
+.feature-collection-card__offer-label { display:table; margin-top:11px; padding:5px 9px; border:1px solid currentColor; border-radius:99px; font-size:10px; font-weight:750; }
+.home-offer-brand-strip { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:12px; }
+.home-offer-brand-strip > span:first-child { color:#697187; font-size:10px; font-weight:650; }
+.home-offer-brand-strip > a { display:grid; place-items:center; min-height:32px; min-width:68px; padding:3px 9px; border:1px solid #e4e6ef; border-radius:6px; background:#fff; }
+.home-offer-brand-strip > a:hover { border-color:#000092; }
+.home-offer-brand-strip .brand-logo { min-height:22px; max-width:75px; }
+.home-offer-brand-strip .brand-logo__image { width:auto; height:21px; max-width:66px; object-fit:contain; }
+.home-offer-brand-strip .brand-logo__wordmark { font-size:13px; }
+.home-offer-brand-strip .brand-logo--baseus .brand-logo__wordmark { font-size:12px; font-weight:900; text-transform:uppercase; }
+
+@media (max-width:900px) {
+  .feature-collection-card { min-height:275px; padding:25px; }
+  .feature-collection-card--lead { min-height:315px; }
+  .feature-collection-card__content { width:63%; }
+  .feature-collection-card--lead .feature-collection-card__content { width:53%; }
+  .feature-collection-card h3 { font-size:27px; }
+  .feature-collection-card p { font-size:11px; }
+}
+
+@media (max-width:640px) {
+  .feature-collections { padding-top:30px; }
+  .feature-collections-grid { grid-template-columns:1fr; gap:12px; }
+  .feature-collection-card, .feature-collection-card--lead { grid-column:auto; min-height:265px; padding:21px; border-radius:12px; }
+  .feature-collection-card__content, .feature-collection-card--lead .feature-collection-card__content { width:65%; }
+  .feature-collection-card h3, .feature-collection-card--lead h3 { max-width:240px; margin:11px 0 6px; font-size:27px; }
+  .feature-collection-card p { max-width:210px; font-size:10px; line-height:1.45; }
+  .feature-collection-card__kicker { font-size:8px; }
+  .feature-collection-card__top { min-height:30px; gap:8px; }
+  .feature-collection-card__top > .brand-logo { min-height:25px; padding:3px 7px; }
+  .feature-collection-card .brand-logo__image { height:19px; max-width:65px; }
+  .feature-collection-card__action { min-height:35px; margin-top:12px; padding:0 10px; font-size:10px; }
+  .feature-collection-card__offers { margin-top:11px; gap:5px; }
+  .feature-collection-card__offers > span:first-child { width:100%; font-size:8px; }
+  .feature-collection-card__offers .brand-logo { min-height:22px; padding:2px 5px; }
+  .feature-collection-card__offers .brand-logo__image { height:14px; max-width:48px; }
+  .feature-collection-card__offer-label { margin-top:10px; font-size:9px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .feature-collection-card { transition:none; }
+  .feature-collection-card:hover { transform:none; }
+}

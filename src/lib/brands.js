@@ -15,6 +15,7 @@ knownBrands.set('appleiphone', 'Apple');
 knownBrands.set('samsunggalaxy', 'Samsung');
 knownBrands.set('googlepixel', 'Google');
 knownBrands.set('mi', 'Xiaomi');
+knownBrands.set('ankersoundcore', 'Soundcore');
 
 /** Keep Sheet spelling variations together without hard-coding the catalog. */
 export function canonicalBrand(value) {

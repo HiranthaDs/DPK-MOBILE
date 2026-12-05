@@ -6,12 +6,14 @@ import { useBrands } from '../context/BrandContext';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
 import { formatPrice, getPricing, lower } from '../lib/catalog';
 import { brandPath, canonicalBrand } from '../lib/brands';
+import { FEATURED_BRANDS, FEATURED_COLLECTIONS, isAvailableFeatureProduct, matchesFeaturedBrand, matchesFeaturedCollection } from '../lib/featuredCollections';
 import { categoryPath } from '../lib/seo';
 import BrandLogo from '../components/BrandLogo';
 import SmartImage from '../components/SmartImage';
 import CatalogNotice from '../components/CatalogNotice';
 import ProductCard from '../components/ProductCard';
 import { ProductSkeletons } from '../components/ProductGrid';
+import '../styles/featureCards.css';
 
 const departments = [
   { label: 'Smartphones', category: 'Mobile', icon: Smartphone },
@@ -70,11 +72,47 @@ function ProductTypeShelf({ products }) {
   return <section className="product-type-section shell" aria-labelledby="product-type-title"><div className="section-heading"><div><span className="section-kicker">SHOP YOUR WAY</span><h2 id="product-type-title">What are you looking for<span>?</span></h2><p>Phones, watches, power banks and more from our live collection.</p></div><Link className="text-link" to="/shop">See everything <ArrowRight size={16} /></Link></div><div className="product-type-rail">{productTypes.map((item) => { const Icon = iconForProductType(item.name); return <Link key={lower(item.name)} className="product-type-tile" to={`/shop?type=${encodeURIComponent(item.name)}`} aria-label={`Shop ${item.name}`}><span className="product-type-art">{item.product ? <SmartImage src={item.product.Image_URL1} alternatives={item.product.images} imageWidth={180} width={120} height={120} alt="" /> : <Icon size={38} strokeWidth={1.25} />}</span><strong>{item.name}</strong><small>{item.count} product{item.count === 1 ? '' : 's'} <ChevronRight size={12} /></small></Link>; })}</div></section>;
 }
 
-function ProductSection({ title, subtitle, products, href, children }) {
+function OfferBrandStrip({ brands }) {
+  const { getBrand } = useBrands();
+  const visibleBrands = brands?.filter((brand) => getBrand(brand).visible) || [];
+  if (!visibleBrands.length) return null;
+  return <div className="home-offer-brand-strip"><span>Offers from</span>{visibleBrands.map((brand) => <Link key={brand} to={`${brandPath(brand)}?offers=1`} aria-label={`Shop ${brand} offers`}><BrandLogo brand={brand} /></Link>)}</div>;
+}
+
+function FeatureCards({ products }) {
+  const { getBrand } = useBrands();
+  const cards = useMemo(() => {
+    const available = products.filter(isAvailableFeatureProduct);
+    return FEATURED_COLLECTIONS.map((card) => {
+      if (card.brand && !getBrand(card.brand).visible) return null;
+      const collectionProducts = available.filter((product) => !card.collection || matchesFeaturedCollection(product, card.collection));
+      if (!collectionProducts.length) return null;
+      const variant = card.brandVariants?.find(({ brand }) => getBrand(brand).visible
+        && collectionProducts.some((product) => matchesFeaturedBrand(product, brand)));
+      const brand = card.brand || variant?.brand || '';
+      const matching = brand
+        ? collectionProducts.filter((product) => matchesFeaturedBrand(product, brand))
+        : collectionProducts;
+      if (!matching.length) return null;
+      const image = variant?.image || card.image || card.fallbackImage;
+      const theme = variant?.theme || card.theme || card.fallbackTheme;
+      const href = brand
+        ? `${brandPath(brand)}${card.collection ? `?collection=${card.collection}` : ''}`
+        : `/shop?collection=${card.collection}`;
+      const offerBrands = FEATURED_BRANDS.filter((brand) => getBrand(brand).visible
+        && matching.some((product) => matchesFeaturedBrand(product, brand) && getPricing(product).discounted));
+      return { ...card, brand, image, theme, href, offerBrands };
+    }).filter(Boolean);
+  }, [products, getBrand]);
+  if (!cards.length) return null;
+  return <section className="feature-collections shell" aria-labelledby="feature-collections-title"><div className="section-heading"><div><span className="section-kicker">MORE TO EXPLORE</span><h2 id="feature-collections-title">Find your finishing touch<span>.</span></h2><p>Explore the collections currently in our catalog.</p></div></div><div className="feature-collections-grid">{cards.map((card) => <Link key={card.id} to={card.href} className={`feature-collection-card feature-collection-card--${card.theme}${card.lead ? ' feature-collection-card--lead' : ''}`} style={{ '--feature-collection-image': `url("${card.image}")` }} aria-label={card.action}><div className="feature-collection-card__content"><div className="feature-collection-card__top"><span className="feature-collection-card__kicker">{card.kicker}</span>{card.brand && <BrandLogo brand={card.brand} />}</div><h3>{card.title}</h3><p>{card.description}</p><span className="feature-collection-card__action">{card.action} <ArrowRight size={17} /></span>{card.offerBrands.length > 0 && <span className="feature-collection-card__offer-label">Offers available</span>}</div></Link>)}</div></section>;
+}
+
+function ProductSection({ title, subtitle, products, href, offerBrands, children }) {
   const track = useRef(null);
   if (!products.length) return null;
   const scroll = (direction) => track.current?.scrollBy({ left: direction * track.current.clientWidth * .8, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-  return <section className="product-section shell"><div className="section-heading"><div><h2>{title}<span>.</span></h2>{subtitle && <p>{subtitle}</p>}</div><div className="section-actions">{children}<Link className="text-link" to={href}>View all <ArrowRight size={16} /></Link><div className="rail-controls"><button aria-label={`Previous ${title} products`} onClick={() => scroll(-1)}><ChevronLeft size={18} /></button><button aria-label={`Next ${title} products`} onClick={() => scroll(1)}><ChevronRight size={18} /></button></div></div></div><div className="product-rail home-product-rail" ref={track}>{products.map((product) => <ProductCard key={product.Product_ID} product={product} />)}</div></section>;
+  return <section className="product-section shell"><div className="section-heading"><div><h2>{title}<span>.</span></h2>{subtitle && <p>{subtitle}</p>}<OfferBrandStrip brands={offerBrands} /></div><div className="section-actions">{children}<Link className="text-link" to={href}>View all <ArrowRight size={16} /></Link><div className="rail-controls"><button aria-label={`Previous ${title} products`} onClick={() => scroll(-1)}><ChevronLeft size={18} /></button><button aria-label={`Next ${title} products`} onClick={() => scroll(1)}><ChevronRight size={18} /></button></div></div></div><div className="product-rail home-product-rail" ref={track}>{products.map((product) => <ProductCard key={product.Product_ID} product={product} />)}</div></section>;
 }
 
 export default function Home() {
@@ -102,6 +140,7 @@ export default function Home() {
       featured: (featured.length ? featured : products).slice(0, 10),
       newest: newest.slice(0, 10),
       offers: offers.slice(0, 10),
+      offerBrands: FEATURED_BRANDS.filter((brand) => offers.some((product) => isAvailableFeatureProduct(product) && matchesFeaturedBrand(product, brand))),
       accessories: (byCategory.get('Accessories') || []).slice(0, 10),
       byCategory,
       byBrandCategory,
@@ -134,13 +173,15 @@ export default function Home() {
     </div></div>
     <CatalogNotice />
     <section className="local-store-intro shell" aria-labelledby="local-store-intro-title"><div><span className="section-kicker">YOUR LOCAL PHONE SHOP</span><h2 id="local-store-intro-title">Phones and tech in <span>Ja-Ela & Kandana.</span></h2></div><p>DPK Mobile brings smartphones, tablets, laptops, smart watches and accessories together with clear, friendly advice. Browse our live catalog, then visit our <Link to="/stores/ja-ela">Ja-Ela phone shop</Link> or <Link to="/stores/kandana">Kandana phone shop</Link> for local support.</p></section>
+    <section className="home-local-guides shell" aria-labelledby="home-local-guides-title"><div className="section-heading"><div><span className="section-kicker">LOCAL PHONE BUYING GUIDES</span><h2 id="home-local-guides-title">Research before you visit<span>.</span></h2><p>Useful, honest guidance for popular phone searches near Ja-Ela and Kandana.</p></div><a className="text-link" href="/local-phone-shopping-guides.html">View all guides <ArrowRight size={16} /></a></div><div><a href="/iphones-ja-ela-kandana.html"><strong>iPhones in Ja-Ela & Kandana</strong><span>Compare model, storage, condition and warranty.</span></a><a href="/iphone-18-ja-ela-kandana.html"><strong>iPhone 18 local guide</strong><span>Turn a broad search into an exact request.</span></a><a href="/iphone-18-pro-ja-ela-kandana.html"><strong>iPhone 18 Pro local guide</strong><span>Check the exact variant before travelling.</span></a><a href="/iphone-18-pro-max-ja-ela-kandana.html"><strong>iPhone 18 Pro Max local guide</strong><span>Compare size, storage, condition and price.</span></a></div></section>
     <BrandShelf />
     <ProductTypeShelf products={products} />
     {loading && !products.length ? <section className="product-section shell"><div className="section-heading"><h2>Finding your next favourite…</h2></div><ProductSkeletons count={5} /></section> : <>
-      <ProductSection title="Discover your next favourite" subtitle="Great tech. Carefully selected for you." products={selection[tab]} href={tab === 'offers' ? '/shop?offers=1' : `/shop?sort=${tab}`}><div className="product-tabs" role="group" aria-label="Product collections">{[['featured', 'Featured'], ['newest', 'New arrivals'], ['offers', 'Deals']].map(([key, label]) => <button key={key} className={tab === key ? 'active' : ''} aria-pressed={tab === key} onClick={() => setTab(key)}>{label}</button>)}</div></ProductSection>
+      <ProductSection title="Discover your next favourite" subtitle="Great tech. Carefully selected for you." products={selection[tab]} href={tab === 'offers' ? '/shop?offers=1' : `/shop?sort=${tab}`} offerBrands={tab === 'offers' ? selection.offerBrands : undefined}><div className="product-tabs" role="group" aria-label="Product collections">{[['featured', 'Featured'], ['newest', 'New arrivals'], ['offers', 'Deals']].map(([key, label]) => <button key={key} className={tab === key ? 'active' : ''} aria-pressed={tab === key} onClick={() => setTab(key)}>{label}</button>)}</div></ProductSection>
       <section className="collection-banners shell"><Link to={brandPath('Apple')} className="collection-banner collection-banner--apple"><div><BrandLogo brand="Apple" /><h2>Everything you love.<br />One great ecosystem.</h2><span>Discover Apple <ArrowRight size={17} /></span></div><SmartImage src={products.find((product) => canonicalBrand(product.Brand) === 'Apple' && product.category === 'Mobile')?.Image_URL1} imageWidth={400} width={400} height={400} alt="Explore Apple devices" /></Link><Link to={categoryPath('Accessories')} className="collection-banner collection-banner--accessories"><div><span className="eyebrow">THE FINISHING TOUCH</span><h2>Small essentials.<br />Everyday difference.</h2><span>Shop accessories <ArrowRight size={17} /></span></div><SmartImage src={selection.accessories[0]?.Image_URL1} imageWidth={400} width={400} height={400} alt="Explore accessories" /></Link></section>
-      <ProductSection title="Deals worth discovering" subtitle="A little less to spend. A lot more to love." products={selection.offers} href="/shop?offers=1" />
+      <ProductSection title="Deals worth discovering" subtitle="A little less to spend. A lot more to love." products={selection.offers} href="/shop?offers=1" offerBrands={selection.offerBrands} />
       <ProductSection title="Complete your setup" subtitle="Power, protection and sound. Find the right finishing touch." products={selection.accessories} href={categoryPath('Accessories')} />
+      <FeatureCards products={products} />
     </>}
     <section className="store-invitation shell"><div className="store-invitation-icon"><Monitor size={36} /><Smartphone size={24} /></div><div><span className="eyebrow">ONLINE CONVENIENCE. IN-STORE CARE.</span><h2>Good tech. Real people.</h2><p>Come try it, ask a question, and find what feels right. Visit DPK Mobile in Ja-Ela or Kandana.</p></div><Link className="button button--outline" to="/about">Find our stores <ArrowRight size={17} /></Link></section>
   </main>;

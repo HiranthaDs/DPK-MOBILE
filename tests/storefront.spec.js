@@ -118,6 +118,106 @@ test('SEO exposes canonical local-business pages and crawl controls', async ({ p
   expect(mobileOverflow).toBeLessThanOrEqual(1);
 });
 
+test('search landing pages are real indexable HTML with useful local links', async ({ page }) => {
+  const pages = [
+    ['iphones-ja-ela-kandana', 'iPhones'],
+    ['iphone-18-ja-ela-kandana', 'iPhone 18'],
+    ['iphone-18-pro-ja-ela-kandana', 'iPhone 18 Pro'],
+    ['iphone-18-pro-max-ja-ela-kandana', 'iPhone 18 Pro Max'],
+    ['iphone-pro-max-ja-ela-kandana', 'iPhone 15–18 Pro Max'],
+    ['samsung-galaxy-s25-s26-ja-ela-kandana', 'Samsung Galaxy S25 & S26'],
+    ['jbl-products-ja-ela-kandana', 'JBL Products'],
+    ['baseus-products-ja-ela-kandana', 'Baseus Products'],
+    ['anker-products-ja-ela-kandana', 'Anker Products'],
+  ];
+  for (const [slug, title] of pages) {
+    const path = `/${slug}.html`;
+    const response = await page.request.get(path);
+    expect(response.status()).toBe(200);
+    const html = await response.text();
+    expect(html).toContain(`<title>${title.replaceAll('&', '&amp;')} in Ja-Ela &amp; Kandana | DPK Mobile</title>`);
+    expect(html).toContain(`<link rel="canonical" href="https://dpkmobile.com${path}"`);
+    expect(html).toContain('name="robots" content="index, follow');
+    expect(html).toContain('href="/stores/ja-ela"');
+    expect(html).toContain('href="/stores/kandana"');
+    expect(html).toContain('application/ld+json');
+    expect(html).not.toContain('<div id="root"></div>');
+  }
+  await page.goto('/iphone-pro-max-ja-ela-kandana.html');
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('iPhone Pro Max');
+  for (const width of [390, 650, 768, 1024, 1440]) {
+    await page.setViewportSize({ width, height: 844 });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth), `No horizontal overflow at ${width}px`).toBeLessThanOrEqual(1);
+  }
+});
+
+test('image-rich iPhone guides expose responsive assets and image sitemap data', async ({ page }) => {
+  const paths = [
+    '/iphones-ja-ela-kandana.html',
+    '/iphone-battery-health-guide-ja-ela-kandana.html',
+    '/used-iphone-inspection-checklist-ja-ela-kandana.html',
+    '/iphone-storage-guide-ja-ela-kandana.html',
+  ];
+  for (const path of paths) {
+    const response = await page.request.get(path);
+    expect(response.status()).toBe(200);
+    const html = await response.text();
+    expect(html).toContain('<picture>');
+    expect(html).toContain('srcset="/assets/seo/');
+    expect(html).toContain('meta property="og:image" content="https://dpkmobile.com/assets/seo/');
+    expect(html).toMatch(/<img[^>]+alt="[^"]{20,}"/);
+  }
+
+  const image = await page.request.get('/assets/seo/iphone-shopping-ja-ela-800.webp');
+  expect(image.status()).toBe(200);
+  expect(image.headers()['content-type']).toContain('image/webp');
+  expect((await image.body()).byteLength).toBeLessThan(200_000);
+
+  const article = await page.request.get('/iphone-battery-health-guide-ja-ela-kandana.html');
+  const articleHtml = await article.text();
+  expect(articleHtml).toContain('<meta property="article:tag" content="iPhone"');
+  expect(articleHtml).toContain('class="topic-tags wrap"');
+
+  const sitemap = await page.request.get('/sitemap.xml');
+  const xml = await sitemap.text();
+  expect(xml).toContain('xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"');
+  expect(xml).toContain('<image:loc>https://dpkmobile.com/assets/seo/iphone-shopping-ja-ela-1600.webp</image:loc>');
+});
+
+test('Google Sheet products have server-readable static HTML and Product schema', async ({ page }) => {
+  const response = await page.request.get('/product-static/PRD004.html');
+  expect(response.status()).toBe(200);
+  const html = await response.text();
+  expect(html).toContain('<title>Apple iPhone 18 Pro (eSIM) Price | DPK Mobile</title>');
+  expect(html).toContain('<link rel="canonical" href="https://dpkmobile.com/product/PRD004">');
+  expect(html).toContain('<h1>Apple iPhone 18 Pro (eSIM)</h1>');
+  expect(html).toContain('LKR');
+  expect(html).toContain('452,000');
+  expect(html).toContain('Ja-Ela');
+  expect(html).toContain('Kandana');
+  expect(html).not.toContain('<div id="root"></div>');
+  expect(html).not.toContain('before publishing');
+  const schemaText = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)?.[1];
+  const schema = JSON.parse(schemaText);
+  const product = schema['@graph'].find((item) => item['@type'] === 'Product');
+  expect(product.name).toBe('Apple iPhone 18 Pro (eSIM)');
+  expect(product.offers.price).toBe(452000);
+  expect(product.offers.priceCurrency).toBe('LKR');
+  expect(product.offers.availability).toBeUndefined();
+
+  const apple = await page.request.get('/brand-static/apple.html');
+  expect(apple.status()).toBe(200);
+  const appleHtml = await apple.text();
+  expect(appleHtml).toContain('Apple iPhones and products in Ja-Ela &amp; Kandana');
+  expect(appleHtml).toContain('Apple iPhone 18 Pro Max');
+  expect(appleHtml).toContain('Apple iPhone 18 Pro');
+  expect(appleHtml).toContain('"@type":"ItemList"');
+
+  const redirects = await (await page.request.get('/_redirects')).text();
+  expect(redirects).toContain('/product/*   /product-static/:splat.html  200');
+  expect(redirects).toContain('/brands/*    /brand-static/:splat');
+});
+
 test('product pages publish product and offer structured data', async ({ page }) => {
   await page.goto('/product/apple-01');
   await expect(page).toHaveTitle('Apple Test Phone 01 Price in Sri Lanka | DPK Mobile');
@@ -422,6 +522,8 @@ test('admin saves the five required fields and previews desktop and mobile store
   expect(regeneratedId).not.toBe(generatedId);
   await editor.getByLabel('Product name').fill('Apple iPhone 17 Pro');
   await expect(editor.getByLabel(/^Brand/)).toHaveAttribute('list', 'product-brand-suggestions');
+  await expect(editor.locator('#product-brand-suggestions option[value="Soundcore"]')).toHaveCount(1);
+  await expect(editor.locator('#product-brand-suggestions option[value="UGREEN"]')).toHaveCount(1);
   await editor.getByLabel(/^Brand/).fill('Apple');
   await editor.getByLabel(/^Category/).fill('Mobile');
   await editor.getByLabel(/^Product type/).fill('Smartphone');
@@ -483,4 +585,108 @@ test('admin sign-in and guided editor fit a mobile viewport', async ({ page }) =
   const afterEditor = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   expect(beforeEditor).toBeLessThanOrEqual(1);
   expect(afterEditor).toBeLessThanOrEqual(1);
+});
+
+async function mockFeaturedCatalog(page, csv) {
+  const matchCatalog = (url) => {
+    if (!configuredSheet) return url.hostname === 'docs.google.com' && url.pathname.startsWith('/spreadsheets/');
+    const expected = new URL(configuredSheet);
+    return url.origin === expected.origin && url.pathname === expected.pathname;
+  };
+  await page.route(matchCatalog, (route) => route.fulfill({ status: 200, contentType: 'text/csv; charset=utf-8', body: csv }));
+  await page.route('https://script.google.com/macros/s/**/exec*', (route) => {
+    if (route.request().method() !== 'GET') return route.fallback();
+    return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ ok: true, products: Papa.parse(csv, { header: true, skipEmptyLines: 'greedy' }).data }) });
+  });
+}
+
+test('featured accessory cards follow available catalog items and use local artwork', async ({ page }) => {
+  const extra = [
+    ['anker-charger', 'Anker Nano USB-C Charger', 'Chargers', 'Anker', 8000, 6800],
+    ['baseus-bank', 'Baseus 20000mAh Power Bank', 'Power Banks', 'Baseus', 15000, 13000],
+    ['ugreen-bank', 'UGREEN 10000mAh Power Bank', 'Power Banks', 'UGREEN', 16000, ''],
+    ['anker-earbuds', 'Anker Soundcore Earbuds', 'Earphones', 'Anker', 18000, ''],
+    ['jbl-speaker', 'JBL Portable Speaker', 'Speakers', 'JBL', 25000, 22000],
+    ['ugreen-hub', 'UGREEN USB-C Hub', 'Accessories', 'UGREEN', 12000, 10000],
+  ];
+  const csvCell = (value) => `"${String(value).replaceAll('"', '""')}"`;
+  const featuredCsv = `${catalogCsv}\n${extra.map(([id, name, type, brand, price, discount]) =>
+    [id, name, type, brand, price, discount, 5, 'Active', 'Brand New', `/test-images/${id}.svg`, '', '2026-10-14', '{}'].map(csvCell).join(','),
+  ).join('\n')}`;
+  await mockFeaturedCatalog(page, featuredCsv);
+  await page.goto('/');
+  const cards = page.locator('.feature-collection-card');
+  await expect(cards).toHaveCount(5);
+  await expect(page.getByRole('link', { name: 'Explore chargers' })).toHaveAttribute('href', '/brands/anker.html?collection=chargers');
+  await expect(page.getByRole('link', { name: 'Explore power banks' })).toHaveAttribute('href', '/brands/ugreen.html?collection=power-banks');
+  await expect(page.getByRole('link', { name: 'Explore earphones' })).toHaveAttribute('href', '/brands/soundcore.html?collection=earphones');
+  await expect(page.getByRole('link', { name: 'Explore JBL' })).toHaveAttribute('href', '/brands/jbl.html');
+  await expect(page.getByRole('link', { name: 'Explore UGREEN' })).toHaveAttribute('href', '/brands/ugreen.html');
+  await expect(page.getByRole('link', { name: 'Explore earphones' }).getByRole('img', { name: 'Soundcore' })).toBeVisible();
+  await expect(page.locator('.home-offer-brand-strip').getByRole('link', { name: 'Shop Baseus offers' })).toBeVisible();
+  expect(await cards.evaluateAll((items) => items.every((item) => item.style.getPropertyValue('--feature-collection-image').includes('/assets/cards/')))).toBe(true);
+  expect((await page.request.get('/assets/cards/jbl-feature.webp')).ok()).toBe(true);
+  expect((await page.request.get('/assets/cards/ugreen-feature.webp')).ok()).toBe(true);
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(1);
+  await page.getByRole('link', { name: 'Explore chargers' }).click();
+  await expect(page.getByRole('heading', { level: 1, name: 'Anker chargers' })).toBeVisible();
+  await expect(page.locator('.catalog-results .retail-product-card')).toHaveCount(1);
+  await expect(page.locator('.catalog-results')).toContainText('Anker Nano USB-C Charger');
+  await page.goto('/');
+  await page.getByRole('link', { name: 'Explore power banks' }).click();
+  await expect(page.getByRole('heading', { level: 1, name: 'UGREEN power banks' })).toBeVisible();
+  await expect(page.locator('.catalog-results .retail-product-card')).toHaveCount(1);
+  await expect(page.locator('.catalog-results')).toContainText('UGREEN 10000mAh Power Bank');
+  await page.goto('/');
+  await page.getByRole('link', { name: 'Explore earphones' }).click();
+  await expect(page.getByRole('heading', { level: 1, name: 'Soundcore earphones' })).toBeVisible();
+  await expect(page.locator('.catalog-results .retail-product-card')).toHaveCount(1);
+  await expect(page.locator('.catalog-results')).toContainText('Anker Soundcore Earbuds');
+});
+
+test('featured category cards stay visible when their original brand combinations are missing', async ({ page }) => {
+  const extra = [
+    ['baseus-charger', 'Baseus 65W GaN Charger', 'Chargers', 'Baseus'],
+    ['anker-bank', 'Anker Power Bank 20000mAh', 'Power Banks', 'Anker'],
+    ['sony-earbuds', 'Sony Wireless Earbuds', 'Earphones', 'Sony'],
+    ['jbl-speaker', 'JBL Flip 6 Speaker', 'Speakers', 'JBL'],
+    ['ugreen-cable', 'UGREEN USB-C Cable', 'Cables', 'UGREEN'],
+  ];
+  const csvCell = (value) => `"${String(value).replaceAll('"', '""')}"`;
+  const featuredCsv = `${catalogCsv}\n${extra.map(([id, name, type, brand]) =>
+    [id, name, type, brand, 12000, '', 5, 'Active', 'Brand New', `/test-images/${id}.svg`, '', '2026-10-14', '{}'].map(csvCell).join(','),
+  ).join('\n')}`;
+  await mockFeaturedCatalog(page, featuredCsv);
+  await page.goto('/');
+
+  const cards = page.locator('.feature-collection-card');
+  await expect(cards).toHaveCount(5);
+  await expect(page.getByRole('link', { name: 'Explore chargers' })).toHaveAttribute('href', '/brands/baseus.html?collection=chargers');
+  await expect(page.getByRole('link', { name: 'Explore power banks' })).toHaveAttribute('href', '/brands/anker.html?collection=power-banks');
+  await expect(page.getByRole('link', { name: 'Explore earphones' })).toHaveAttribute('href', '/shop?collection=earphones');
+  await expect(page.getByRole('link', { name: 'Explore power banks' }).getByRole('img', { name: 'Anker' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Explore earphones' }).locator('.brand-logo')).toHaveCount(0);
+  expect((await page.getByRole('link', { name: 'Explore earphones' }).getAttribute('style'))).toContain('earphones-feature.webp');
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(1);
+  await page.getByRole('link', { name: 'Explore chargers' }).click();
+  await expect(page.getByRole('heading', { level: 1, name: 'Baseus chargers' })).toBeVisible();
+  await expect(page.locator('.catalog-results')).toContainText('Baseus 65W GaN Charger');
+  await page.goto('/');
+  await page.getByRole('link', { name: 'Explore power banks' }).click();
+  await expect(page.getByRole('heading', { level: 1, name: 'Anker power banks' })).toBeVisible();
+  await expect(page.locator('.catalog-results')).toContainText('Anker Power Bank 20000mAh');
+  await page.goto('/');
+  await page.getByRole('link', { name: 'Explore earphones' }).click();
+  await expect(page.getByRole('heading', { level: 1, name: 'Earphones' })).toBeVisible();
+  await expect(page.locator('.catalog-results')).toContainText('Sony Wireless Earbuds');
+});
+
+test('featured accessory cards stay hidden when matching items are unavailable', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.getByRole('heading', { name: 'Complete your setup' })).toBeVisible();
+  await expect(page.locator('.feature-collections')).toHaveCount(0);
 });

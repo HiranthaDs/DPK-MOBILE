@@ -1,5 +1,5 @@
 import Papa from 'papaparse';
-import { CONFIG, PLACEHOLDER_IMAGE } from '../config';
+import { CONFIG, PLACEHOLDER_IMAGE } from '../config.js';
 
 const DB_NAME = 'dpk-mobile-catalog';
 const STORE_NAME = 'catalog';
@@ -219,13 +219,18 @@ function normalizeRow(row, index) {
   return product;
 }
 
+/** Shared by the browser catalog and build-time static SEO generation. */
+export function normalizeCatalogRow(input, index = 0) {
+  return normalizeRow(input, index);
+}
+
 export function normalizeProductRecord(input, index = 0) {
   const images = Array.isArray(input?.images) ? input.images : [];
   const imageColumns = Object.fromEntries(images.slice(0, 8).map((image, imageIndex) => [`Image_URL${imageIndex + 1}`, image]));
   return normalizeRow({ ...input, ...imageColumns, 'Data(json)': JSON.stringify(input || {}) }, index);
 }
 
-function isVisible(product) {
+export function isVisibleProduct(product) {
   if (!product.Product_Name || !product.Product_ID) return false;
   if (['unnamed product', 'undefined', 'null', '-'].includes(lower(product.Product_Name))) return false;
   return !/inactive|hidden|deleted|draft|disabled|archived/.test(lower(product.Status));
@@ -300,7 +305,7 @@ async function normalizeInChunks(rows, signal) {
     chunk.forEach((row, offset) => {
       if (!isRecord(row)) return;
       const product = normalizeRow(row, start + offset);
-      if (isVisible(product) && !seen.has(product.Product_ID)) {
+      if (isVisibleProduct(product) && !seen.has(product.Product_ID)) {
         seen.add(product.Product_ID);
         output.push(product);
       }

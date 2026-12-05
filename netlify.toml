@@ -1,0 +1,64 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+[build.processing]
+  skip_processing = false
+
+[build.processing.html]
+  pretty_urls = false
+
+[[redirects]]
+  from = "/admin"
+  to = "/admin-key.html"
+  status = 301
+
+[[redirects]]
+  from = "/admin.html"
+  to = "/admin-key.html"
+  status = 301
+
+# Google and direct visitors receive build-time HTML generated from the same
+# Sheet data used by the React catalogue. Client-side navigation remains fast.
+[[redirects]]
+  from = "/product/*"
+  to = "/product-static/:splat.html"
+  status = 200
+
+[[redirects]]
+  from = "/brands/*"
+  to = "/brand-static/:splat"
+  status = 200
+
+# Static files such as robots.txt, sitemap.xml and generated SEO pages are
+# served before this SPA fallback.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "SAMEORIGIN"
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/admin-key.html"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow, noarchive"
+
+[[headers]]
+  for = "/cart"
+  [headers.values]
+    X-Robots-Tag = "noindex, follow"
+

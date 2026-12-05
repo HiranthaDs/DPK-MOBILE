@@ -8,6 +8,7 @@ import { useCatalog } from '../context/CatalogContext';
 import { useBrands } from '../context/BrandContext';
 import { formatPrice, getPricing, lower } from '../lib/catalog';
 import { brandFromSlug, canonicalBrand, getCatalogBrands } from '../lib/brands';
+import { FEATURED_COLLECTIONS, matchesFeaturedBrand, matchesFeaturedCollection } from '../lib/featuredCollections';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
 import { breadcrumbSchema, categoryFromPath, categoryPath } from '../lib/seo';
 import '../styles/catalog.css';
@@ -45,6 +46,7 @@ export default function Catalog() {
   const pathCategory = categoryFromPath(location.pathname);
   const category = pathCategory || params.get('category') || 'All';
   const productType = params.get('type') || 'All';
+  const featuredCollection = FEATURED_COLLECTIONS.find((item) => item.collection && item.collection === params.get('collection'));
   const brand = routeBrand || canonicalBrand(params.get('brand')) || 'All';
   const sort = SORT_OPTIONS.some(([value]) => value === params.get('sort')) ? params.get('sort') : 'featured';
   const offersOnly = params.get('offers') === '1';
@@ -53,19 +55,23 @@ export default function Catalog() {
   const maximum = params.get('max') ? Math.max(0, Number(params.get('max')) || 0) : Infinity;
   const page = Math.max(1, Math.floor(Number(params.get('page')) || 1));
   const deferredQuery = useDeferredValue(query);
-  const title = routeBrand ? `${routeBrandDisplay} collection` : offersOnly ? 'Deals worth discovering' : productType !== 'All' ? productType : category !== 'All' ? category === 'Mobile' ? 'Mobile phones' : category : 'Explore all products';
+  const title = routeBrand && featuredCollection ? `${routeBrandDisplay} ${featuredCollection.label.toLowerCase()}` : routeBrand ? `${routeBrandDisplay} collection` : featuredCollection ? featuredCollection.label : offersOnly ? 'Deals worth discovering' : productType !== 'All' ? productType : category !== 'All' ? category === 'Mobile' ? 'Mobile phones' : category : 'Explore all products';
   const categorySeo = CATEGORY_SEO[category];
   const metaTitle = routeBrand
-    ? `Shop ${routeBrandDisplay} in Ja-Ela & Kandana | DPK Mobile`
-    : categorySeo?.[0]
+    ? `Shop ${routeBrandDisplay}${featuredCollection ? ` ${featuredCollection.label.toLowerCase()}` : ''} in Ja-Ela & Kandana | DPK Mobile`
+    : featuredCollection
+      ? `${featuredCollection.label} in Ja-Ela & Kandana | DPK Mobile`
+      : categorySeo?.[0]
       ? `${categorySeo[0]} | DPK Mobile`
       : 'Phones, Tech & Accessories in Ja-Ela & Kandana | DPK Mobile';
   const metaDescription = routeBrand
-    ? `Shop ${routeBrandDisplay} phones and technology at DPK Mobile in Ja-Ela and Kandana. Browse current products, prices and availability.`
-    : categorySeo?.[1] || 'Browse phones, tablets, laptops, smart watches and accessories from DPK Mobile in Ja-Ela and Kandana.';
+    ? `Shop ${routeBrandDisplay}${featuredCollection ? ` ${featuredCollection.label.toLowerCase()}` : ' products'} at DPK Mobile in Ja-Ela and Kandana. Browse current prices and availability.`
+    : featuredCollection
+      ? `Browse ${featuredCollection.label.toLowerCase()} currently listed at DPK Mobile in Ja-Ela and Kandana.`
+      : categorySeo?.[1] || 'Browse phones, tablets, laptops, smart watches and accessories from DPK Mobile in Ja-Ela and Kandana.';
   const canonical = routeBrand ? location.pathname : category !== 'All' ? categoryPath(category) : '/shop';
   const hasFilterParameters = params.toString().length > 0;
-  const breadcrumbName = routeBrandDisplay || categorySeo?.[0] || 'Shop';
+  const breadcrumbName = routeBrandDisplay && featuredCollection ? title : routeBrandDisplay || featuredCollection?.label || categorySeo?.[0] || 'Shop';
 
   useDocumentMeta(metaTitle, metaDescription, {
     canonical,
@@ -115,7 +121,7 @@ export default function Catalog() {
     const counts = new Map();
     let total = 0;
     indexedProducts.forEach((item) => {
-      if (routeBrand && item.brand !== routeBrand) return;
+      if (routeBrand && !matchesFeaturedBrand(item.product, routeBrand, item.brand)) return;
       total += 1;
       counts.set(item.product.category, (counts.get(item.product.category) || 0) + 1);
     });
@@ -128,7 +134,8 @@ export default function Catalog() {
       tokens.every((token) => product._searchText.includes(token))
       && (category === 'All' || lower(product.category) === lower(category))
       && (productType === 'All' || lower(product.Product_Type) === lower(productType))
-      && (brand === 'All' || productBrand === brand)
+      && (!featuredCollection || matchesFeaturedCollection(product, featuredCollection.id))
+      && (brand === 'All' || matchesFeaturedBrand(product, brand, productBrand))
       && (!offersOnly || pricing.discounted)
       && (!inStockOnly || (product.Stock_Qty > 0 && !/out[\s_-]*of[\s_-]*stock|sold[\s_-]*out/i.test(product.Status || '')))
       && (minimum === 0 || pricing.current >= minimum)
@@ -140,7 +147,7 @@ export default function Catalog() {
     if (sort === 'newest') list.sort((a, b) => b.date - a.date);
     if (sort === 'featured') list.sort((a, b) => Number(['yes', 'true', '1', 'featured'].includes(lower(b.product.Featured))) - Number(['yes', 'true', '1', 'featured'].includes(lower(a.product.Featured))));
     return list.map(({ product }) => product);
-  }, [indexedProducts, deferredQuery, category, productType, brand, sort, offersOnly, inStockOnly, minimum, maximum]);
+  }, [indexedProducts, deferredQuery, category, productType, featuredCollection, brand, sort, offersOnly, inStockOnly, minimum, maximum]);
 
   function updateParam(key, value, { replace = false } = {}) {
     if (key === 'category' && !routeBrand) {
@@ -162,6 +169,7 @@ export default function Catalog() {
 
   const activeFilters = [
     query && ['q', `Search: ${query}`], !pathCategory && category !== 'All' && ['category', category], productType !== 'All' && ['type', productType],
+    featuredCollection && ['collection', featuredCollection.label],
     !routeBrand && brand !== 'All' && ['brand', getBrand(brand).displayName], offersOnly && ['offers', 'On offer'],
     inStockOnly && ['stock', 'In stock'],
     minimum > 0 && ['min', `From ${formatPrice(minimum)}`],
@@ -182,7 +190,7 @@ export default function Catalog() {
   return (
     <main className="catalog-page retail-catalog">
       <section className="catalog-hero shell">
-        <nav className="breadcrumb" aria-label="Breadcrumb"><Link to="/">Home</Link><ChevronRight size={13} />{routeBrand ? <><Link to="/brands">Brands</Link><ChevronRight size={13} /><span aria-current="page">{routeBrandDisplay}</span></> : <span aria-current="page">{categorySeo?.[0] || 'Shop'}</span>}</nav>
+        <nav className="breadcrumb" aria-label="Breadcrumb"><Link to="/">Home</Link><ChevronRight size={13} />{routeBrand ? <><Link to="/brands">Brands</Link><ChevronRight size={13} /><span aria-current="page">{breadcrumbName}</span></> : <span aria-current="page">{breadcrumbName}</span>}</nav>
         <div className="catalog-brand-heading">{routeBrand && <BrandLogo brand={routeBrand} />}<div><span className="eyebrow">{routeBrand ? 'Your favourite brand. Your next upgrade.' : offersOnly ? 'More tech. More value.' : 'Find something you’ll love'}</span><h1>{title}</h1><p>{routeBrand ? `Discover ${routeBrandDisplay} products, explore the options and find the right one for you.` : 'From your everyday essentials to your next big upgrade. Explore our collection.'}</p></div></div>
       </section>
       <CatalogNotice />
