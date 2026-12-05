@@ -6,11 +6,13 @@ import PageTransition from './PageTransition';
 import MobileDock from './MobileDock';
 import WhatsAppIcon from './WhatsAppIcon';
 import { categoryPath } from '../lib/seo';
+import ChristmasSeason from './ChristmasSeason';
 
 export default function Layout() {
   return <div className="app-shell">
     <a className="skip-link" href="#main-content">Skip to content</a>
     <StoreHeader />
+    <ChristmasSeason />
     <PageTransition><Outlet /></PageTransition>
     <section className="store-services" aria-label="Shopping with DPK Mobile"><div className="shell"><article><Truck /><div><strong>Islandwide delivery</strong><span>Ask us about delivery to your door</span></div></article><article><ShieldCheck /><div><strong>Warranty support</strong><span>Clear cover for your chosen device</span></div></article><article><Headphones /><div><strong>Friendly expert advice</strong><span>Real people, ready to help</span></div></article><article><Store /><div><strong>Visit us in store</strong><span>Ja-Ela & Kandana</span></div></article></div></section>
     <section className="support-strip"><div className="shell"><div><WhatsAppIcon size={28} /><span><strong>Not sure which one to choose?</strong><small>Tell us what you need. We’ll help you find it.</small></span></div><a href={`https://wa.me/${CONFIG.whatsapp}`} target="_blank" rel="noreferrer"><WhatsAppIcon size={18} /> Let’s talk on WhatsApp</a></div></section>

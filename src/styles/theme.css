@@ -223,7 +223,7 @@ button, a, input, select { transition: color .2s, background-color .2s, border-c
 .footer-bottom { background: #f6f6fc; border-top: 1px solid #ededf6; }
 .footer-bottom .shell { color: #70778b; font-size: 10px; }
 .footer-credit { border-top: 1px solid #28285d; color: #bfc0d4; background: #11113f; }
-.footer-credit .shell { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 6px; min-height: 42px; padding-block: 9px; font-size: 9px; line-height: 1.5; text-align: center; }
+.footer-credit .shell { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 6px; min-height: 42px; padding-block: 14px; padding-right: 160px; font-size: 11px; line-height: 1.5; text-align: center; }
 .footer-credit a { color: #fff; transition: color .18s ease; }
 .footer-credit a:hover { color: #ffb3c6; }
 .footer-credit__company { font-weight: 750; letter-spacing: .06em; }
@@ -380,7 +380,7 @@ button, a, input, select { transition: color .2s, background-color .2s, border-c
   .footer h3 { font-size: 13px; }
   .footer-contact p { font-size: 11px; }
   .footer-bottom .shell { font-size: 9px; }
-  .footer-credit .shell { gap: 5px; min-height: 48px; padding-block: 11px; font-size: 8px; }
+  .footer-credit .shell { gap: 5px; min-height: 48px; padding-block: 16px; padding-right: 125px; font-size: 11px; }
   .local-store-intro { grid-template-columns:minmax(0,1fr); gap:14px; margin-block:22px 0; padding:23px 20px; }
   .local-store-intro h2 { font-size:22px; }
   .local-store-intro p { font-size:10px; }

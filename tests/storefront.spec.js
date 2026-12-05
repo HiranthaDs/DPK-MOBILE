@@ -73,6 +73,52 @@ const test = base.extend({
   },
 });
 
+test('Christmas season follows December boundaries in Sri Lanka', async ({ page }) => {
+  await page.clock.install({ time: new Date('2026-11-30T23:59:00+05:30') });
+  await page.goto('/');
+  await expect(page.locator('.christmas-banner')).toHaveCount(0);
+  await page.clock.fastForward(60_000);
+  await expect(page.locator('.christmas-banner')).toBeVisible();
+  await expect(page.locator('.christmas-snow')).toBeVisible();
+  await page.getByRole('link', { name: 'Find their gift' }).click();
+  await expect(page).toHaveURL(/\/shop$/);
+  await expect(page.locator('.christmas-banner')).toBeVisible();
+
+  await page.clock.setSystemTime(new Date('2026-12-31T23:59:00+05:30'));
+  await page.reload();
+  await expect(page.locator('.christmas-snow')).toBeVisible();
+  await page.clock.fastForward(60_000);
+  await expect(page.locator('.christmas-banner')).toHaveCount(0);
+  await expect(page.locator('.christmas-snow')).toHaveCount(0);
+});
+
+test('Christmas respects reduced motion and excludes administration', async ({ page }) => {
+  await page.clock.setFixedTime(new Date('2027-12-15T12:00:00+05:30'));
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  await expect(page.locator('.christmas-banner')).toBeVisible();
+  await expect(page.locator('.christmas-snow')).toBeHidden();
+  await page.goto('/admin-key.html');
+  await expect(page.locator('.christmas-banner')).toHaveCount(0);
+});
+
+test('developer credit links stay clear of floating WhatsApp at all screen sizes', async ({ page }) => {
+  for (const width of [320, 390, 640, 768, 1440]) {
+    await page.setViewportSize({ width, height: 850 });
+    await page.goto('/');
+    await page.locator('.footer-credit').scrollIntoViewIfNeeded();
+    const button = await page.locator('.whatsapp-float').boundingBox();
+    for (const link of await page.locator('.footer-credit a').all()) {
+      const box = await link.boundingBox();
+      const overlaps = box.x < button.x + button.width && box.x + box.width > button.x
+        && box.y < button.y + button.height && box.y + box.height > button.y;
+      expect(overlaps, `Credit overlaps WhatsApp at ${width}px`).toBe(false);
+      await link.click({ trial: true });
+    }
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+  }
+});
+
 test('developer credit is present at the bottom of every page', async ({ page }) => {
   for (const path of ['/', '/shop', '/brands', '/about', '/cart', '/admin-key.html', '/missing-page']) {
     await page.goto(path);
