@@ -75,7 +75,15 @@ const [robots, sitemap, redirects, home] = await Promise.all([
   read('index.html'),
 ]);
 if (!robots.includes('Sitemap: https://dpkmobile.com/sitemap.xml')) fail('robots.txt: sitemap declaration missing');
-if (!redirects.includes('/*') || !redirects.includes('/index.html')) fail('_redirects: SPA fallback missing');
+const cloudflare = JSON.parse(await readFile(resolve(root, 'wrangler.json'), 'utf8'));
+if (cloudflare.assets?.directory !== './dist' || cloudflare.assets?.not_found_handling !== 'single-page-application') {
+  fail('wrangler.json: static asset directory or SPA fallback missing');
+}
+if (cloudflare.assets?.html_handling !== 'none') fail('wrangler.json: explicit HTML URLs must be preserved');
+if (/^\/\*\s+\/index\.html\s+200\s*$/m.test(redirects)) fail('_redirects: catch-all rewrite causes a Cloudflare redirect loop');
+if (!redirects.includes('/product-static/:splat.html') || !redirects.includes('/brand-static/:splat.html')) {
+  fail('_redirects: product or brand HTML rewrite missing');
+}
 if (!home.includes('<link rel="canonical" href="https://dpkmobile.com/"')) fail('index.html: homepage canonical missing');
 for (const page of [searchLandingHub, ...searchLandingPages]) {
   const location = `<loc>https://dpkmobile.com/${page.slug}.html</loc>`;

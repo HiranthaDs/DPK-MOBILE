@@ -11,5 +11,6 @@ playwright-report/
 .DS_Store
 Thumbs.db
 .seo-cache/
+.wrangler/
 public/product-static/
 public/brand-static/
