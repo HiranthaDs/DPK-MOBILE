@@ -14,7 +14,7 @@ export default function Brands() {
   const { loading } = useCatalog();
   const [query, setQuery] = useState('');
   const [availableOnly, setAvailableOnly] = useState(false);
-  useDocumentMeta('Shop Phones by Brand in Ja-Ela & Kandana | DPK Mobile', 'Explore Apple, Samsung, Google, Xiaomi and other phone and accessory brands at DPK Mobile in Ja-Ela and Kandana.', { canonical: '/brands', structuredData: [breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Brands', path: '/brands' }])] });
+  useDocumentMeta('Shop Phones by Brand in Gampaha | Laaba Phones', 'Explore Apple, Samsung, Google, Xiaomi and other phone and accessory brands at Laaba Phones in Gampaha.', { canonical: '/brands', structuredData: [breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Brands', path: '/brands' }])] });
   const visibleBrands = useMemo(() => brands.filter((brand) => brand.visible), [brands]);
   const matches = useMemo(() => visibleBrands.filter((brand) =>
     (!availableOnly || brand.productCount > 0) && `${brand.name} ${brand.displayName}`.toLowerCase().includes(query.trim().toLowerCase())

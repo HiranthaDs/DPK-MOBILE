@@ -4,7 +4,7 @@ const CartContext = createContext(null);
 
 function readCart() {
   try {
-    const parsed = JSON.parse(localStorage.getItem('dpk_mobile_cart') || '[]');
+    const parsed = JSON.parse(localStorage.getItem('laaba_phones_cart') || '[]');
     return Array.isArray(parsed) ? parsed : [];
   } catch {
     return [];
@@ -14,7 +14,7 @@ function readCart() {
 export function CartProvider({ children }) {
   const [items, setItems] = useState(readCart);
   useEffect(() => {
-    try { localStorage.setItem('dpk_mobile_cart', JSON.stringify(items)); } catch { /* Storage can be blocked. */ }
+    try { localStorage.setItem('laaba_phones_cart', JSON.stringify(items)); } catch { /* Storage can be blocked. */ }
   }, [items]);
 
   const addItem = (product, variant, price) => {

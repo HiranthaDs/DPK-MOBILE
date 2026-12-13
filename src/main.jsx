@@ -11,6 +11,7 @@ import './styles/theme.css';
 import './styles/catalog.css';
 import './styles/pages.css';
 import './styles/admin.css';
+import './styles/laaba.css';
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>

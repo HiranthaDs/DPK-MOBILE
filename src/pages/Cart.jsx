@@ -9,10 +9,10 @@ import { useDocumentMeta } from '../hooks/useDocumentMeta';
 
 export default function Cart() {
   const { items, updateQty, removeItem, total, count } = useCart();
-  useDocumentMeta('Your Cart | DPK Mobile', 'Review your selected DPK Mobile products and send your order to our team.', { canonical: '/cart', robots: 'noindex, nofollow' });
-  const orderText = encodeURIComponent(`Hi DPK Mobile, I'd like to order:\n\n${items.map((item) => `• ${item.Product_Name}${item.selectedVariant ? ` (${[item.selectedVariant.ram, item.selectedVariant.rom, item.selectedVariant.color].filter(Boolean).join(' / ')})` : ''} × ${item.qty} — ${formatPrice(item.cartPrice * item.qty)}`).join('\n')}\n\nEstimated total: ${formatPrice(total)}\nPlease confirm availability and delivery options.`);
+  useDocumentMeta('Your Cart | Laaba Phones', 'Review your selected Laaba Phones products and send your order to our team.', { canonical: '/cart', robots: 'noindex, nofollow' });
+  const orderText = encodeURIComponent(`Hi Laaba Phones, I'd like to order:\n\n${items.map((item) => `• ${item.Product_Name}${item.selectedVariant ? ` (${[item.selectedVariant.ram, item.selectedVariant.rom, item.selectedVariant.color].filter(Boolean).join(' / ')})` : ''} × ${item.qty} — ${formatPrice(item.cartPrice * item.qty)}`).join('\n')}\n\nEstimated total: ${formatPrice(total)}\nPlease confirm availability and delivery options.`);
   return (
-    <main className="cart-page dpk-cart shell">
+    <main className="cart-page laaba-cart shell">
       <nav className="breadcrumbs" aria-label="Breadcrumb"><Link to="/">Home</Link><ChevronRight size={13} /><span aria-current="page">Shopping cart</span></nav>
       <header className="page-heading"><div><span className="eyebrow">Good choices, all in one place</span><h1>Shopping cart<span className="cart-heading-count">{count}</span></h1><p>{count ? 'Review your selection, then let our team take care of the details.' : 'Your next favourite starts here.'}</p></div>{count > 0 && <Link className="text-link" to="/shop">Continue shopping <ArrowRight size={16} /></Link>}</header>
       {!items.length ? <section className="empty-cart"><div className="empty-state-icon"><ShoppingBag size={34} /></div><h2>Your cart is empty.</h2><p>Discover phones, accessories and everyday essentials.<br />Add your favourites and come back when you’re ready.</p><Link className="button button--dark" to="/shop">Explore products <ArrowRight size={18} /></Link></section> : (

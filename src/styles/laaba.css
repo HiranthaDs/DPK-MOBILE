@@ -1,0 +1,1633 @@
+:root {
+  --brand-blue: #25271f;
+  --brand-red: #a13b28;
+  --accent: #25271f;
+  --accent-dark: #111;
+  --ink: #25271f;
+  --muted: #777970;
+  --line: #dedfd5;
+  --soft: #f5f5ef;
+  --blue-soft: #f0f1e5;
+  --shell: min(1320px, calc(100% - 80px));
+  font-family: Inter, Arial, sans-serif;
+  background: #fafaf6;
+  color: var(--ink);
+}
+body {
+  background: #fafaf6;
+}
+html {
+  scroll-padding-top: 150px;
+}
+::selection {
+  background: #e4f367;
+  color: #25271f;
+}
+:focus-visible {
+  outline-color: #78862f;
+}
+.lp-kicker {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  font-weight: 700;
+  line-height: 1.6;
+}
+.lp-announcement {
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+  background: #25271f;
+  color: #fff;
+  font-size: 10px;
+  letter-spacing: 0.03em;
+}
+.lp-announcement a {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #e4f367;
+}
+.lp-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: #fafaf6f5;
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--line);
+}
+.lp-header-row {
+  height: 88px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 30px;
+}
+.laaba-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.laaba-brand > img {
+  width: 48px;
+  height: 48px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 1px solid #dfe17e;
+}
+.laaba-brand > span {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.laaba-brand strong {
+  font-size: 25px;
+  letter-spacing: -1.5px;
+  font-weight: 850;
+}
+.laaba-brand strong span {
+  font-weight: 450;
+}
+.laaba-brand small {
+  font-size: 8px;
+  letter-spacing: 0.17em;
+}
+.lp-nav {
+  display: flex;
+  gap: 26px;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 550;
+}
+.lp-nav a:hover,
+.lp-nav .active {
+  color: #687229;
+}
+.lp-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+.lp-header-actions > a {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+}
+.lp-header-actions > a span {
+  font-size: 10px;
+  border-radius: 50%;
+  background: #e4f367;
+  padding: 4px 6px;
+}
+.lp-menu-button {
+  display: none;
+  border: 0;
+  background: none;
+}
+.lp-search {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  height: 42px;
+  border-top: 1px solid var(--line);
+  font-size: 11px;
+}
+.lp-search input {
+  flex: 1;
+  border: 0;
+  background: transparent;
+  min-width: 0;
+  outline: none;
+}
+.lp-search button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  background: none;
+  border: 0;
+  font-size: 11px;
+}
+.lp-hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding-top: 48px;
+  padding-bottom: 48px;
+  gap: 45px;
+}
+.lp-hero-copy {
+  padding: 28px 0;
+}
+.lp-hero-copy > .lp-kicker {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.lp-kicker i {
+  width: 7px;
+  height: 7px;
+  background: #899537;
+  border-radius: 50%;
+}
+.lp-hero h1 {
+  font-size: clamp(48px, 5.7vw, 82px);
+  font-weight: 600;
+  letter-spacing: -0.065em;
+  line-height: 1.03;
+  margin: 29px 0 23px;
+}
+.lp-hero h1 > span {
+  color: #7a8460;
+}
+.lp-hero-copy > p {
+  font-size: 14px;
+  line-height: 1.8;
+  max-width: 360px;
+  color: #72746b;
+}
+.lp-hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin: 28px 0 35px;
+}
+.lp-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  min-height: 50px;
+  padding: 14px 22px;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.lp-button:hover {
+  transform: translateY(-2px);
+}
+.lp-button.dark {
+  background: #25271f;
+  color: #fff;
+}
+.lp-button.yellow {
+  background: #e4f367;
+  color: #25271f;
+}
+.lp-button.outline {
+  border-color: #c8cbbd;
+  background: transparent;
+}
+.lp-text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.lp-text-link:hover {
+  color: #78862f;
+}
+.lp-social-proof {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+.lp-avatar-stack {
+  display: flex;
+  padding-left: 5px;
+}
+.lp-avatar-stack span {
+  width: 30px;
+  height: 30px;
+  border: 2px solid #fafaf6;
+  border-radius: 50%;
+  background: #dde5cd;
+  font-size: 10px;
+  display: grid;
+  place-items: center;
+  margin-left: -5px;
+}
+.lp-avatar-stack span:nth-child(2) {
+  background: #ecd5b7;
+}
+.lp-avatar-stack span:nth-child(3) {
+  background: #c9d7da;
+}
+.lp-social-proof strong {
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: #8b7125;
+}
+.lp-social-proof strong b {
+  color: #25271f;
+  font-size: 10px;
+  letter-spacing: 0;
+  margin-left: 6px;
+}
+.lp-social-proof small {
+  display: block;
+  font-size: 9px;
+  color: #777970;
+  margin-top: 5px;
+}
+.lp-hero-art {
+  position: relative;
+  background: #e6efb5;
+  border-radius: 10px;
+  min-height: 520px;
+  overflow: hidden;
+  isolation: isolate;
+}
+.lp-art-label {
+  position: absolute;
+  top: 30px;
+  left: 30px;
+  font-size: 9px;
+  line-height: 1.7;
+  letter-spacing: 0.13em;
+}
+.lp-art-word {
+  position: absolute;
+  top: 40%;
+  left: -10px;
+  font-size: 90px;
+  letter-spacing: -6px;
+  color: #d0db92;
+  font-weight: 800;
+  z-index: -1;
+}
+.lp-orbit {
+  position: absolute;
+  width: 440px;
+  height: 440px;
+  border: 1px solid #cad68b;
+  border-radius: 50%;
+  top: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: -1;
+}
+.lp-hero-device {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 440px;
+  padding: 55px 70px 20px;
+  transform: rotate(-9deg);
+}
+.lp-hero-device img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  filter: drop-shadow(12px 25px 17px #38412220);
+}
+.lp-hero-placeholder {
+  width: 100%;
+  height: 430px;
+  object-fit: cover;
+}
+.lp-device-note {
+  position: absolute;
+  bottom: 25px;
+  left: 25px;
+  right: 25px;
+  padding: 16px 18px;
+  background: #fffffff0;
+  border: 1px solid #fff;
+  border-radius: 7px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.lp-note-dot {
+  height: 9px;
+  width: 9px;
+  border-radius: 50%;
+  background: #86974b;
+  flex-shrink: 0;
+}
+.lp-device-note > div {
+  flex: 1;
+  min-width: 0;
+}
+.lp-device-note small {
+  font-size: 7px;
+  letter-spacing: 0.12em;
+}
+.lp-device-note strong {
+  display: block;
+  font-size: 13px;
+  margin: 5px 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.lp-device-note div > span {
+  font-size: 11px;
+  color: #737568;
+}
+.lp-device-note > a {
+  background: #25271f;
+  color: #fff;
+  border-radius: 50%;
+  padding: 9px;
+  display: grid;
+  place-items: center;
+}
+.lp-round-stamp {
+  position: absolute;
+  right: 24px;
+  top: 25px;
+  background: #25271f;
+  color: #fff;
+  border-radius: 50%;
+  width: 98px;
+  height: 98px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  font-size: 8px;
+  letter-spacing: 0.06em;
+  transform: rotate(12deg);
+}
+.lp-round-stamp b {
+  color: #e4f367;
+  font-size: 10px;
+}
+.lp-brand-strip {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 28px;
+  padding: 30px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.lp-brand-strip > span {
+  font-size: 8px;
+  line-height: 1.8;
+  letter-spacing: 0.08em;
+  color: #8a8b81;
+}
+.lp-brand-strip > span b {
+  color: #25271f;
+}
+.lp-brand-strip > a {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -1px;
+}
+.lp-brand-strip svg {
+  color: #8b8f7a;
+}
+.lp-picks,
+.lp-reviews,
+.lp-faq {
+  padding-top: 84px;
+  padding-bottom: 20px;
+}
+.lp-section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 30px;
+  margin-bottom: 30px;
+}
+.lp-section-heading h2,
+.lp-visit h2,
+.lp-faq h2,
+.lp-about h1 {
+  font-size: 40px;
+  line-height: 1.15;
+  font-weight: 550;
+  letter-spacing: -1.8px;
+  margin: 13px 0 0;
+}
+.lp-section-heading > p {
+  max-width: 320px;
+  color: #777970;
+  font-size: 13px;
+  line-height: 1.8;
+}
+.lp-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 28px;
+  overflow: auto;
+}
+.lp-tabs button {
+  padding: 11px 21px;
+  border: 1px solid var(--line);
+  background: transparent;
+  border-radius: 30px;
+  font-size: 11px;
+  white-space: nowrap;
+}
+.lp-tabs button.active {
+  background: #25271f;
+  border-color: #25271f;
+  color: white;
+}
+.lp-product-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+.laaba-app .retail-product-card {
+  border: 1px solid #e3e4da;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: none;
+  overflow: hidden;
+}
+.laaba-app .product-media {
+  background: #f0f1ea;
+  aspect-ratio: 1.12;
+  padding: 22px;
+}
+.laaba-app .product-media img {
+  mix-blend-mode: multiply;
+  transition: transform 0.4s;
+}
+.laaba-app .product-card:hover .product-media img {
+  transform: scale(1.05);
+}
+.laaba-app .product-info {
+  padding: 18px;
+}
+.laaba-app .product-info h3 {
+  font-size: 15px;
+  color: #25271f;
+}
+.laaba-app .price-line strong {
+  color: #25271f;
+  font-size: 18px;
+}
+.laaba-app .product-condition {
+  background: #eef1e4;
+  color: #556138;
+}
+.laaba-app .product-card-add {
+  background: #25271f !important;
+  border-color: #25271f !important;
+  color: #fff !important;
+}
+.laaba-app .product-card-buy {
+  background: #e4f367 !important;
+  color: #25271f !important;
+  border-color: #e4f367 !important;
+}
+.laaba-app .koko-payment {
+  background: transparent;
+  border: 0;
+  padding-left: 0;
+}
+.lp-empty {
+  padding: 45px;
+  border: 1px dashed #c5c8b8;
+  border-radius: 8px;
+}
+.lp-empty p {
+  font-size: 13px;
+  color: #777970;
+}
+.lp-collections {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 22px;
+  padding-top: 55px;
+  padding-bottom: 80px;
+}
+.lp-collection {
+  position: relative;
+  padding: 34px;
+  min-height: 310px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #eaece7;
+}
+.lp-collection h2 {
+  font-size: 32px;
+  font-weight: 550;
+  letter-spacing: -1.4px;
+  line-height: 1.15;
+  position: relative;
+  z-index: 1;
+  margin: 18px 0;
+}
+.lp-collection.apple {
+  background: #242d38;
+  color: white;
+}
+.lp-collection.apple img {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 53%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.5;
+  mask-image: linear-gradient(to right, transparent, black 45%);
+}
+.lp-collection .lp-kicker,
+.lp-collection .lp-text-link {
+  position: relative;
+  z-index: 1;
+}
+.lp-collection.accessories {
+  background: #ede9dd;
+}
+.lp-collection.accessories img {
+  position: absolute;
+  bottom: 0;
+  right: -5%;
+  width: 60%;
+  height: 240px;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+.lp-why {
+  padding: 65px 0;
+  background: #eef0e6;
+}
+.lp-trust-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+  margin: 40px 0;
+}
+.lp-trust-grid article {
+  border-top: 1px solid #ced2c0;
+  padding-top: 25px;
+}
+.lp-trust-grid article > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.lp-trust-grid article > div > span {
+  color: #91977e;
+  font-size: 12px;
+}
+.lp-trust-grid h3 {
+  font-size: 20px;
+  font-weight: 550;
+  margin-top: 26px;
+}
+.lp-trust-grid p {
+  font-size: 13px;
+  color: #737869;
+  line-height: 1.8;
+}
+.google-summary {
+  padding: 24px;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 20px;
+}
+.google-word {
+  font-size: 23px;
+  letter-spacing: -1px;
+}
+.google-word b {
+  font-weight: 600;
+}
+.google-word b:nth-child(1),
+.google-word b:nth-child(4) {
+  color: #4285f4;
+}
+.google-word b:nth-child(2),
+.google-word b:nth-child(6) {
+  color: #ea4335;
+}
+.google-word b:nth-child(3) {
+  color: #fbbc05;
+}
+.google-word b:nth-child(5) {
+  color: #34a853;
+}
+.google-summary h3 {
+  margin: 3px 0;
+  font-size: 12px;
+  font-weight: 450;
+}
+.google-summary > strong {
+  font-size: 39px;
+  font-weight: 550;
+}
+.google-stars {
+  color: #f5b400;
+  letter-spacing: 2px;
+  font-size: 16px;
+}
+.google-summary p {
+  font-size: 10px;
+  color: #777;
+  margin: 6px 0;
+}
+.google-summary label {
+  margin-left: auto;
+}
+.google-summary input {
+  border: 1px solid var(--line);
+  padding: 12px;
+  border-radius: 25px;
+  font-size: 11px;
+  max-width: 100%;
+}
+.google-review-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+.google-review {
+  padding: 24px;
+  background: #fff;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  min-width: 0;
+}
+.google-review-person {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.review-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  color: #fff;
+  font-size: 17px;
+}
+.google-review-person > div {
+  flex: 1;
+  min-width: 0;
+}
+.google-review-person strong {
+  font-size: 12px;
+  display: block;
+}
+.google-review-person small {
+  font-size: 9px;
+  color: #70757a;
+  display: block;
+  margin-top: 4px;
+}
+.google-g {
+  font-size: 20px;
+  color: #4285f4;
+  font-weight: 700;
+}
+.google-review-rating {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin: 17px 0 11px;
+}
+.google-review-rating small {
+  font-size: 9px;
+  color: #70757a;
+}
+.google-review-rating .google-stars {
+  font-size: 13px;
+}
+.google-review > p {
+  font-size: 12px;
+  line-height: 1.8;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  color: #3c4043;
+}
+.google-review > a {
+  color: #1a73e8;
+  font-size: 11px;
+}
+.lp-review-end {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  margin-top: 25px;
+}
+.lp-review-end p {
+  max-width: 550px;
+  font-size: 10px;
+  color: #777970;
+  line-height: 1.8;
+}
+.lp-visit {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 80px;
+  align-items: center;
+  padding-top: 90px;
+  padding-bottom: 70px;
+}
+.lp-visit > div > p {
+  max-width: 390px;
+  line-height: 1.8;
+  font-size: 14px;
+  color: #777970;
+  margin: 23px 0;
+}
+.lp-visit h2 {
+  font-size: 48px;
+}
+.lp-visit-card {
+  background: #e5edb5;
+  padding: 40px;
+  border-radius: 9px;
+  position: relative;
+  min-height: 290px;
+}
+.lp-visit-card > img {
+  position: absolute;
+  right: 30px;
+  top: 30px;
+  width: 75px;
+  height: 75px;
+  border-radius: 50%;
+}
+.lp-visit-card > span {
+  font-size: 9px;
+  letter-spacing: 0.12em;
+}
+.lp-visit-card h3 {
+  font-size: 34px;
+  letter-spacing: -1.4px;
+  font-weight: 550;
+  line-height: 1.15;
+  margin: 45px 0 25px;
+}
+.lp-visit-card > a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid #c1ca91;
+  padding-top: 18px;
+  font-size: 12px;
+}
+.lp-faq {
+  padding-top: 30px;
+  padding-bottom: 85px;
+}
+.lp-faq h2 {
+  margin-bottom: 30px;
+}
+.lp-faq details {
+  border-bottom: 1px solid var(--line);
+  padding: 22px 0;
+}
+.lp-faq summary {
+  display: flex;
+  justify-content: space-between;
+  cursor: pointer;
+  font-size: 14px;
+  list-style: none;
+}
+.lp-faq details[open] svg {
+  transform: rotate(90deg);
+}
+.lp-faq details p {
+  max-width: 800px;
+  line-height: 1.8;
+  color: #777970;
+  font-size: 13px;
+}
+.lp-footer {
+  background: #25271f;
+  color: #eeeede;
+  padding: 65px 0 25px;
+}
+.lp-footer-top {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 70px;
+}
+.lp-footer .lp-kicker {
+  color: #c2c6b5;
+}
+.lp-footer h2 {
+  font-weight: 500;
+  font-size: 43px;
+  letter-spacing: -1.7px;
+  line-height: 1.12;
+  margin: 20px 0 30px;
+}
+.lp-footer-links {
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: 45px;
+}
+.lp-footer h3 {
+  font-size: 12px;
+  margin: 5px 0 25px;
+}
+.lp-footer-links a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: #c5c8ba;
+  margin-bottom: 17px;
+}
+.lp-footer-links p {
+  font-size: 11px;
+  line-height: 1.8;
+  color: #999e8b;
+}
+.lp-footer-bottom {
+  border-top: 1px solid #4c5140;
+  margin-top: 55px;
+  padding-top: 25px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 25px;
+}
+.lp-footer-bottom > span,
+.lp-footer-bottom > a:last-child {
+  font-size: 10px;
+  color: #a5aa98;
+}
+.lp-about {
+  padding-top: 70px;
+  padding-bottom: 80px;
+}
+.lp-about h1 {
+  font-size: 60px;
+}
+.lp-about-lead {
+  max-width: 650px;
+  font-size: 16px;
+  line-height: 1.8;
+  color: #777970;
+}
+.lp-about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 55px;
+  margin-top: 55px;
+}
+.lp-about-grid p {
+  font-size: 13px;
+  line-height: 1.8;
+  color: #777970;
+}
+.lp-about-grid .lp-button {
+  margin: 10px 10px 10px 0;
+}
+.lp-about-logo {
+  width: 100px;
+  border-radius: 50%;
+}
+.lp-about-grid iframe {
+  width: 100%;
+  height: 440px;
+  border: 0;
+  border-radius: 10px;
+}
+.lp-about-bottom {
+  border-top: 1px solid var(--line);
+  margin-top: 55px;
+  padding-top: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.laaba-app .catalog-hero,
+.laaba-app .catalog-sidebar,
+.laaba-app .detail-image,
+.laaba-app .cart-summary {
+  background: #f3f4ec;
+}
+.laaba-app .catalog-sidebar {
+  border-color: #dedfd5;
+}
+.laaba-app .button--dark {
+  background: #25271f;
+  color: white;
+}
+.laaba-app .sale-badge {
+  background: #e4f367;
+  color: #25271f;
+}
+.laaba-app .product-detail-page,
+.laaba-app .retail-catalog {
+  background: #fafaf6;
+}
+.laaba-app .catalog-filter-kicker,
+.laaba-app .eyebrow,
+.laaba-app .text-link {
+  color: #59623e;
+}
+@media (min-width: 1600px) {
+  .lp-hero-art {
+    min-height: 570px;
+  }
+  .lp-hero-device {
+    height: 480px;
+  }
+}
+@media (max-width: 1050px) {
+  :root {
+    --shell: calc(100% - 48px);
+  }
+  .lp-nav {
+    gap: 16px;
+    font-size: 11px;
+  }
+  .lp-header-row {
+    gap: 15px;
+  }
+  .laaba-brand strong {
+    font-size: 22px;
+  }
+  .lp-hero {
+    gap: 25px;
+  }
+  .lp-hero-art {
+    min-height: 480px;
+  }
+  .lp-hero-device {
+    padding: 70px 30px 30px;
+  }
+  .lp-hero-actions {
+    gap: 13px;
+    flex-wrap: wrap;
+  }
+  .lp-product-grid {
+    gap: 12px;
+  }
+  .google-review-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .lp-visit {
+    gap: 35px;
+  }
+  .lp-brand-strip > a {
+    font-size: 20px;
+    gap: 10px;
+  }
+  .lp-footer-top {
+    gap: 35px;
+  }
+  .lp-collection h2 {
+    font-size: 27px;
+  }
+}
+@media (max-width: 760px) {
+  :root {
+    --shell: calc(100% - 36px);
+  }
+  html {
+    scroll-padding-top: 120px;
+  }
+  .lp-announcement {
+    font-size: 8px;
+    gap: 15px;
+    padding: 0 12px;
+  }
+  .lp-announcement a {
+    white-space: nowrap;
+  }
+  .lp-header-row {
+    height: 72px;
+  }
+  .laaba-brand > img {
+    width: 40px;
+    height: 40px;
+  }
+  .laaba-brand strong {
+    font-size: 23px;
+  }
+  .laaba-brand small {
+    font-size: 7px;
+  }
+  .lp-header-actions {
+    gap: 16px;
+  }
+  .lp-header-actions > a:first-child {
+    display: none;
+  }
+  .lp-menu-button {
+    display: block;
+    padding: 5px;
+  }
+  .lp-nav {
+    display: none;
+  }
+  .lp-nav.is-open {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 114px;
+    background: #fafaf6;
+    border-bottom: 1px solid var(--line);
+    padding: 22px;
+    gap: 0;
+    box-shadow: 0 20px 30px #25271f10;
+  }
+  .lp-nav a {
+    font-size: 15px;
+    padding: 14px;
+  }
+  .lp-search {
+    height: 42px;
+    font-size: 10px;
+  }
+  .lp-hero {
+    grid-template-columns: 1fr;
+    gap: 15px;
+    padding-top: 22px;
+    padding-bottom: 30px;
+  }
+  .lp-hero-copy {
+    padding: 14px 4px;
+  }
+  .lp-hero h1 {
+    font-size: 62px;
+    letter-spacing: -3.8px;
+    margin: 22px 0;
+  }
+  .lp-hero-copy > p {
+    font-size: 13px;
+    max-width: 360px;
+  }
+  .lp-hero-actions {
+    margin: 25px 0;
+  }
+  .lp-hero-art {
+    min-height: 430px;
+  }
+  .lp-hero-device {
+    height: 350px;
+    padding: 35px 55px 15px;
+  }
+  .lp-round-stamp {
+    width: 82px;
+    height: 82px;
+    right: 20px;
+    top: 18px;
+    font-size: 7px;
+  }
+  .lp-round-stamp b {
+    font-size: 8px;
+  }
+  .lp-art-label {
+    left: 22px;
+    top: 22px;
+    font-size: 8px;
+  }
+  .lp-art-word {
+    font-size: 65px;
+    top: 37%;
+    letter-spacing: -3px;
+  }
+  .lp-device-note {
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+  }
+  .lp-orbit {
+    width: 330px;
+    height: 330px;
+    top: 35px;
+  }
+  .lp-brand-strip {
+    flex-wrap: wrap;
+    gap: 22px;
+    padding: 23px 0;
+  }
+  .lp-brand-strip > span {
+    width: 100%;
+    display: flex;
+    gap: 5px;
+    font-size: 8px;
+  }
+  .lp-brand-strip > a {
+    font-size: 16px;
+    gap: 6px;
+  }
+  .lp-brand-strip > a svg {
+    display: none;
+  }
+  .lp-picks,
+  .lp-reviews {
+    padding-top: 55px;
+  }
+  .lp-section-heading {
+    align-items: start;
+    gap: 15px;
+    flex-direction: column;
+  }
+  .lp-section-heading h2,
+  .lp-faq h2 {
+    font-size: 31px;
+    letter-spacing: -1.3px;
+  }
+  .lp-tabs {
+    gap: 6px;
+  }
+  .lp-tabs button {
+    padding: 10px 16px;
+    font-size: 10px;
+  }
+  .lp-product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .laaba-app .product-info {
+    padding: 12px;
+  }
+  .laaba-app .product-info h3 {
+    font-size: 12px;
+  }
+  .laaba-app .price-line strong {
+    font-size: 15px;
+  }
+  .laaba-app .product-media {
+    padding: 13px;
+    aspect-ratio: 1;
+  }
+  .lp-collections {
+    grid-template-columns: 1fr;
+    padding-top: 30px;
+    padding-bottom: 45px;
+    gap: 14px;
+  }
+  .lp-collection {
+    min-height: 260px;
+    padding: 27px;
+  }
+  .lp-collection h2 {
+    font-size: 29px;
+  }
+  .lp-why {
+    padding: 45px 0;
+  }
+  .lp-trust-grid {
+    grid-template-columns: 1fr;
+    gap: 25px;
+    margin: 25px 0;
+  }
+  .lp-trust-grid h3 {
+    margin-top: 17px;
+  }
+  .lp-section-heading > p {
+    margin: 0;
+  }
+  .google-summary {
+    flex-wrap: wrap;
+    gap: 16px;
+    padding: 20px;
+  }
+  .google-summary > strong {
+    font-size: 34px;
+  }
+  .google-summary label {
+    margin: 0;
+    width: 100%;
+  }
+  .google-summary input {
+    width: 100%;
+  }
+  .google-summary p {
+    font-size: 8px;
+  }
+  .google-review-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .google-review {
+    padding: 23px;
+  }
+  .lp-review-end {
+    flex-direction: column;
+    align-items: start;
+    gap: 10px;
+  }
+  .lp-visit {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    padding-top: 50px;
+    padding-bottom: 40px;
+  }
+  .lp-visit h2 {
+    font-size: 39px;
+  }
+  .lp-visit-card {
+    min-height: 290px;
+    padding: 30px;
+  }
+  .lp-faq {
+    padding-bottom: 55px;
+  }
+  .lp-faq summary {
+    font-size: 12px;
+    gap: 20px;
+  }
+  .lp-footer {
+    padding-top: 40px;
+  }
+  .lp-footer-top {
+    grid-template-columns: 1fr;
+    gap: 45px;
+  }
+  .lp-footer h2 {
+    font-size: 36px;
+  }
+  .lp-footer-links {
+    gap: 25px;
+  }
+  .lp-footer-bottom {
+    flex-wrap: wrap;
+    margin-top: 35px;
+  }
+  .lp-footer-bottom > .laaba-brand {
+    width: 100%;
+  }
+  .lp-about {
+    padding-top: 40px;
+  }
+  .lp-about h1 {
+    font-size: 42px;
+    letter-spacing: -2px;
+  }
+  .lp-about-lead {
+    font-size: 14px;
+  }
+  .lp-about-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    margin-top: 35px;
+  }
+  .lp-about-bottom {
+    flex-direction: column;
+    align-items: start;
+    gap: 20px;
+  }
+  .lp-about-grid iframe {
+    height: 340px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+/* Laaba typography and device inspection details. */
+.lp-home,
+.lp-header,
+.lp-footer,
+.lp-about {
+  font-family: "DM Sans", Inter, Arial, sans-serif;
+}
+.lp-collection.accessories img {
+  width: 53%;
+  height: 230px;
+  right: 0;
+  bottom: 0;
+  object-fit: contain;
+  padding: 10px;
+}
+.lp-device-check {
+  padding: 20px;
+  border: 1px solid #dce1cd;
+  border-radius: 8px;
+  background: #f1f4e8;
+  margin: 22px 0;
+}
+.lp-device-check > div {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin: 15px 0;
+}
+.lp-device-check > div > span {
+  font-size: 10px;
+  color: #707665;
+  line-height: 1.5;
+}
+.lp-device-check strong {
+  display: block;
+  color: #303525;
+  font-size: 11px;
+  margin-top: 5px;
+}
+.lp-device-check > a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+  border-top: 1px solid #dce1cd;
+  padding-top: 13px;
+}
+.laaba-app .detail-copy h1 {
+  font-weight: 550;
+  letter-spacing: -1.5px;
+}
+.laaba-app .variant-options button.active {
+  border-color: #71803e;
+  background: #f0f3e4;
+  color: #25271f;
+}
+.laaba-app .gallery-main {
+  background: #f0f1e9;
+  border-radius: 12px;
+}
+.laaba-app .gallery-main img {
+  mix-blend-mode: multiply;
+}
+.laaba-app .detail-badges > span {
+  background: #eef1e1;
+  color: #525b3c;
+}
+.laaba-app .catalog-brand-heading h1 {
+  font-weight: 550;
+  letter-spacing: -1.8px;
+}
+.laaba-app .product-card-options {
+  color: #586044;
+}
+.laaba-app .product-meta,
+.laaba-app .product-stock.stock-unknown {
+  color: #727666;
+}
+.laaba-app .catalog-hero {
+  border-radius: 0;
+  background: transparent;
+}
+.laaba-app .filter-option.is-active {
+  background: #f0f3e5;
+}
+.laaba-app .catalog-sort select,
+.laaba-app .filter-chip {
+  color: #3b432e;
+}
+.laaba-app .gallery-offer {
+  background: #e4f367;
+  color: #25271f;
+}
+@media (max-width: 760px) {
+  .lp-device-check {
+    padding: 16px;
+  }
+  .lp-device-check > div {
+    gap: 9px;
+  }
+  .lp-device-check strong {
+    font-size: 10px;
+  }
+  .lp-collection.accessories img {
+    height: 220px;
+  }
+}
+.lp-brand-strip .brand-logo {
+  height: 29px;
+  min-height: 29px;
+  max-width: 130px;
+  width: 120px;
+}
+.lp-brand-strip .brand-logo__symbol {
+  height: 28px;
+  width: 28px;
+}
+.lp-brand-strip .brand-logo__wordmark {
+  font-size: 23px;
+}
+.lp-brand-strip .brand-logo--samsung .brand-logo__wordmark {
+  font-size: 19px;
+}
+.lp-budget {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 35px;
+  padding-top: 35px;
+}
+.lp-budget h2 {
+  font-size: 25px;
+  font-weight: 550;
+  letter-spacing: -1px;
+  margin: 7px 0;
+}
+.lp-budget > div:last-child {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  flex: 1;
+  max-width: 900px;
+  gap: 15px;
+}
+.lp-budget a {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 6px 15px;
+  border: 1px solid #dfe2d4;
+  padding: 18px 22px;
+  border-radius: 6px;
+}
+.lp-budget a:hover {
+  background: #edf2d5;
+  border-color: #b1c078;
+}
+.lp-budget small {
+  font-size: 8px;
+  letter-spacing: 0.1em;
+  color: #797f6b;
+}
+.lp-budget strong {
+  grid-column: 1;
+  font-size: 18px;
+  font-weight: 550;
+  letter-spacing: -0.5px;
+}
+.lp-budget svg {
+  grid-column: 2;
+  grid-row: 1/3;
+  align-self: center;
+}
+.lp-budget + .lp-picks {
+  padding-top: 60px;
+}
+.laaba-app input {
+  accent-color: #556333;
+}
+@media (max-width: 760px) {
+  .lp-budget {
+    display: block;
+    padding-top: 28px;
+  }
+  .lp-budget > div:last-child {
+    gap: 7px;
+    margin-top: 16px;
+  }
+  .lp-budget a {
+    padding: 13px 9px;
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    gap: 7px;
+  }
+  .lp-budget small {
+    font-size: 6px;
+    letter-spacing: 0.04em;
+  }
+  .lp-budget strong {
+    font-size: 13px;
+    letter-spacing: -0.4px;
+  }
+  .lp-budget svg {
+    width: 15px;
+    height: 15px;
+    align-self: end;
+  }
+  .lp-budget + .lp-picks {
+    padding-top: 40px;
+  }
+  .lp-brand-strip .brand-logo {
+    width: 65px;
+    max-width: 65px;
+    height: 23px;
+    min-height: 23px;
+  }
+  .lp-brand-strip .brand-logo__wordmark {
+    font-size: 15px;
+  }
+  .lp-brand-strip .brand-logo--samsung .brand-logo__wordmark {
+    font-size: 12px;
+  }
+  .lp-brand-strip .brand-logo--oneplus .brand-logo__wordmark {
+    font-size: 10px;
+  }
+  .lp-brand-strip .brand-logo__symbol {
+    height: 24px;
+  }
+}
+
+.laaba-app {
+  padding-bottom: 0;
+}
+.lp-inspection {
+  margin-top: 50px;
+  padding: 40px;
+  background: #eef0e6;
+  border-radius: 12px;
+}
+.lp-inspection .lp-section-heading h2 {
+  font-size: 36px;
+}
+.laaba-app .variant-picker button.active {
+  background: #f0f3e3;
+}
+.laaba-app .button--buy {
+  background: #e4f367;
+  color: #25271f;
+  border-color: #e4f367;
+}
+.laaba-app .payment-options {
+  background: #f3f4ec;
+  border-color: #dedfd5;
+}
+@media (min-width: 761px) and (max-width: 1050px) {
+  .lp-brand-strip {
+    gap: 18px;
+  }
+  .lp-brand-strip .brand-logo {
+    width: 90px;
+    max-width: 90px;
+  }
+  .lp-product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .lp-why .lp-section-heading {
+    align-items: start;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .lp-budget > div:last-child {
+    max-width: 510px;
+  }
+  .lp-budget a {
+    padding: 16px 14px;
+  }
+  .lp-budget strong {
+    font-size: 16px;
+  }
+  .lp-section-heading h2 {
+    font-size: 34px;
+  }
+}
+@media (max-width: 760px) {
+  .lp-inspection {
+    padding: 24px 20px;
+    margin-top: 30px;
+  }
+  .lp-inspection .lp-section-heading h2 {
+    font-size: 29px;
+  }
+}

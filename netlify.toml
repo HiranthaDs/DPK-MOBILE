@@ -30,7 +30,7 @@
 
 [[redirects]]
   from = "/brands/*"
-  to = "/brand-static/:splat"
+  to = "/brand-static/:splat.html"
   status = 200
 
 # Static files such as robots.txt, sitemap.xml and generated SEO pages are

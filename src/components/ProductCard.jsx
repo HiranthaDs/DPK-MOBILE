@@ -48,7 +48,7 @@ function ProductCard({ product }) {
       </Link>
       <div className="product-info">
           <div className="product-meta"><span>{canonicalBrand(product.Brand) || product.category}</span>{product.Condition && <span className="product-condition">{product.Condition}</span>}</div>
-          <h3>{product.Product_Name}</h3>
+          <h3><Link to={`/product/${encodeURIComponent(product.Product_ID)}`}>{product.Product_Name}</Link></h3>
           <div className="price-line">
             {pricing.from && <span className="product-price-prefix">From</span>}
             <strong>{pricing.current ? formatPrice(pricing.current) : 'Ask for price'}</strong>

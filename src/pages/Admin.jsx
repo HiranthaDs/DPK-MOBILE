@@ -22,15 +22,15 @@ function AdminLogin({ onAuthenticated }) {
     setLoading(true); setError('');
     try {
       await authenticateAdmin(password);
-      sessionStorage.setItem('dpk-admin-access-key', password);
-      sessionStorage.setItem('dpk-admin-authenticated', 'true');
+      sessionStorage.setItem('laaba-admin-access-key', password);
+      sessionStorage.setItem('laaba-admin-authenticated', 'true');
       onAuthenticated(password);
     } catch (loginError) { setError(loginError.message); }
     finally { setLoading(false); }
   }
 
   return <main className="admin-login-page"><section className="admin-login-card">
-    <div className="admin-login-card__brand"><span><LockKeyhole size={26} /></span><div><strong>DPK MOBILE</strong><small>Product administration</small></div></div>
+    <div className="admin-login-card__brand"><span><LockKeyhole size={26} /></span><div><strong>LAABA PHONES</strong><small>Product administration</small></div></div>
     <div className="admin-login-card__copy"><span className="admin-kicker">Authorised team access</span><h1>Welcome back.</h1><p>Sign in to add products and keep the storefront catalog up to date.</p></div>
     <form onSubmit={submit}><label><span>Admin password</span><div><LockKeyhole size={17} /><input type={show ? 'text' : 'password'} value={password} onChange={(event) => setPassword(event.target.value)} placeholder="Enter your password" autoFocus autoComplete="current-password" /><button type="button" onClick={() => setShow((value) => !value)}>{show ? 'Hide' : 'Show'}</button></div></label>{error && <p className="admin-login-error" role="alert">{error}</p>}<button className="admin-login-submit" disabled={loading || !password}>{loading ? 'Checking access...' : 'Open admin portal'} <ArrowRight size={17} /></button></form>
     <footer><span className={CONFIG.adminApiUrl ? 'is-live' : ''} />{CONFIG.adminApiUrl ? 'Protected by Google Apps Script' : 'Local setup mode - connect Apps Script to publish'}</footer>
@@ -39,20 +39,20 @@ function AdminLogin({ onAuthenticated }) {
 
 export default function Admin() {
   const { products, loading, error, refreshing, retry, source, applyProductMutation } = useCatalog();
-  const [accessKey, setAccessKey] = useState(() => sessionStorage.getItem('dpk-admin-access-key') || '');
-  const [authState, setAuthState] = useState(() => sessionStorage.getItem('dpk-admin-authenticated') === 'true' ? 'checking' : 'signed-out');
+  const [accessKey, setAccessKey] = useState(() => sessionStorage.getItem('laaba-admin-access-key') || '');
+  const [authState, setAuthState] = useState(() => sessionStorage.getItem('laaba-admin-authenticated') === 'true' ? 'checking' : 'signed-out');
   const [message, setMessage] = useState('');
   const [managedProducts, setManagedProducts] = useState([]);
   const [managementError, setManagementError] = useState('');
-  useDocumentMeta('Product management | DPK Mobile', 'Add and update DPK Mobile products in Google Sheets.', { canonical: '/admin-key.html', robots: 'noindex, nofollow' });
+  useDocumentMeta('Product management | Laaba Phones', 'Add and update Laaba Phones products in Google Sheets.', { canonical: '/admin-key.html', robots: 'noindex, nofollow' });
 
   useEffect(() => {
     if (authState !== 'checking') return undefined;
     let active = true;
     authenticateAdmin(accessKey).then(() => { if (active) setAuthState('signed-in'); }).catch(() => {
       if (!active) return;
-      sessionStorage.removeItem('dpk-admin-access-key');
-      sessionStorage.removeItem('dpk-admin-authenticated');
+      sessionStorage.removeItem('laaba-admin-access-key');
+      sessionStorage.removeItem('laaba-admin-authenticated');
       setAccessKey(''); setAuthState('signed-out');
     });
     return () => { active = false; };
@@ -78,8 +78,8 @@ export default function Admin() {
   if (authState !== 'signed-in') return <AdminLogin onAuthenticated={(password) => { setAccessKey(password); setAuthState('signed-in'); }} />;
 
   function logout() {
-    sessionStorage.removeItem('dpk-admin-access-key');
-    sessionStorage.removeItem('dpk-admin-authenticated');
+    sessionStorage.removeItem('laaba-admin-access-key');
+    sessionStorage.removeItem('laaba-admin-authenticated');
     setAccessKey(''); setAuthState('signed-out');
   }
 

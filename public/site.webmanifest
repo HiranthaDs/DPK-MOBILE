@@ -1,18 +1,16 @@
 {
-  "name": "DPK Mobile",
-  "short_name": "DPK Mobile",
-  "description": "Phones and everyday technology from DPK Mobile in Ja-Ela and Kandana.",
+  "name": "Laaba Phones",
+  "short_name": "Laaba Phones",
+  "description": "Pre-owned phones and everyday upgrades in Gampaha.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#000092",
-  "lang": "en-LK",
+  "background_color": "#fafaf6",
+  "theme_color": "#25271f",
   "icons": [
     {
-      "src": "/Icon.png",
+      "src": "/laaba-logo.png",
       "sizes": "any",
-      "type": "image/png",
-      "purpose": "any"
+      "type": "image/png"
     }
   ]
 }

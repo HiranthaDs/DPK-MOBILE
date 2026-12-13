@@ -2,7 +2,7 @@ import { defineConfig } from '@playwright/test';
 
 export default defineConfig({
   testDir: './tests',
-  testMatch: 'storefront.spec.js',
+  testMatch: 'laaba.spec.js',
   fullyParallel: false,
   workers: 1,
   timeout: 30_000,

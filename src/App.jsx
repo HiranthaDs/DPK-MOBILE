@@ -8,7 +8,6 @@ import NotFound from './pages/NotFound';
 import ProductDetail from './pages/ProductDetail';
 import Brands from './pages/Brands';
 import Admin from './pages/Admin';
-import StoreLocation from './pages/StoreLocation';
 
 function LegacyProductRedirect() {
   const [params] = useSearchParams();
@@ -35,8 +34,7 @@ export default function App() {
         <Route path="product/:id" element={<ProductDetail />} />
         <Route path="cart" element={<Cart />} />
         <Route path="about" element={<About />} />
-        <Route path="stores/ja-ela" element={<StoreLocation storeSlug="ja-ela" />} />
-        <Route path="stores/kandana" element={<StoreLocation storeSlug="kandana" />} />
+        <Route path="stores/gampaha" element={<About />} />
         <Route path="category.html" element={<Catalog />} />
         <Route path="product-details.html" element={<LegacyProductRedirect />} />
         <Route path="cart.html" element={<Cart />} />

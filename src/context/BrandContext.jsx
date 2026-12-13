@@ -3,7 +3,7 @@ import { useCatalog } from './CatalogContext';
 import { brandSlug, canonicalBrand, getCatalogBrands } from '../lib/brands';
 import { defaultBrandLogo, suppliedBrandNames, validateBrandLogo } from '../lib/brandAssets';
 
-const STORAGE_KEY = 'dpk-brand-settings-v1';
+const STORAGE_KEY = 'laaba-brand-settings-v1';
 const BrandContext = createContext(null);
 const isRecord = (value) => value && typeof value === 'object' && !Array.isArray(value);
 

@@ -1,6 +1,4 @@
 User-agent: *
 Allow: /
-
-Sitemap: https://dpkmobile.com/sitemap.xml
-Disallow: /product-static/
-Disallow: /brand-static/
+Disallow: /admin
+Disallow: /cart

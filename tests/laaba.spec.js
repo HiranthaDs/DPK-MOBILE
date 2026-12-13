@@ -1,0 +1,181 @@
+import { test, expect } from "@playwright/test";
+import { readFileSync } from "node:fs";
+const reviews = JSON.parse(
+  readFileSync(new URL("../src/data/reviews.json", import.meta.url), "utf8"),
+);
+const products = [
+  {
+    Product_ID: "used-apple",
+    Product_Name: "iPhone 14",
+    Brand: "Apple",
+    Product_Type: "Mobile",
+    Condition: "Pre-Owned",
+    Price: "120000",
+    Stock_Qty: "2",
+    Warranty: "3 months",
+    Battery_Health: "89%",
+    Image_URL1: "/fixture.svg",
+  },
+  {
+    Product_ID: "used-samsung",
+    Product_Name: "Galaxy S23",
+    Brand: "Samsung",
+    Product_Type: "Mobile",
+    Condition: "Used",
+    Price: "100000",
+    Stock_Qty: "1",
+    Image_URL1: "/fixture.svg",
+  },
+  {
+    Product_ID: "new-apple",
+    Product_Name: "iPhone 16",
+    Brand: "Apple",
+    Product_Type: "Mobile",
+    Condition: "Brand New",
+    Price: "220000",
+    Stock_Qty: "2",
+    Image_URL1: "/fixture.svg",
+  },
+  {
+    Product_ID: "unknown-google",
+    Product_Name: "Pixel 8",
+    Brand: "Google",
+    Product_Type: "Mobile",
+    Price: "130000",
+    Stock_Qty: "1",
+    Image_URL1: "/fixture.svg",
+  },
+  {
+    Product_ID: "sold-apple",
+    Product_Name: "iPhone 13",
+    Brand: "Apple",
+    Product_Type: "Mobile",
+    Condition: "Used",
+    Price: "90000",
+    Stock_Qty: "0",
+    Image_URL1: "/fixture.svg",
+  },
+].map((p) => ({ ...p, Status: "Active" }));
+test.beforeEach(async ({ page }) => {
+  await page.route("https://script.google.com/macros/s/**/exec*", (route) =>
+    route.fulfill({ json: { ok: true, products, sheet: "Products" } }),
+  );
+  await page.route("**/fixture.svg", (route) =>
+    route.fulfill({
+      contentType: "image/svg+xml",
+      body: '<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400"><rect x="100" y="30" width="200" height="340" rx="30" fill="#384838"/></svg>',
+    }),
+  );
+});
+test("pre-owned filters combine with brand, price and stock without relabeling new devices", async ({
+  page,
+}) => {
+  await page.goto("/phones?condition=preowned");
+  await expect(page.locator(".product-card")).toHaveCount(3);
+  await page.getByLabel("Filter by brand").selectOption("Apple");
+  await expect(page.locator(".product-card")).toHaveCount(2);
+  await page.getByLabel("In stock only").click();
+  await expect(page.getByLabel("In stock only")).toBeChecked();
+  await expect(page.locator(".product-card")).toHaveCount(1);
+  await expect(page.locator(".product-card h3")).toHaveText("iPhone 14");
+  await page.getByLabel("Max (LKR)").fill("110000");
+  await expect(page.locator(".product-card")).toHaveCount(0);
+  await page.goto("/phones?condition=unspecified");
+  await expect(page.locator(".product-card h3")).toHaveText("Pixel 8");
+  await expect(page.locator(".product-card")).not.toContainText("Brand New");
+});
+test("pre-owned detail gives actual condition and correct WhatsApp destination; cart survives reload", async ({
+  page,
+}) => {
+  await page.goto("/product/used-apple");
+  await expect(page.locator(".lp-device-check")).toContainText("89%");
+  await expect(page.locator(".lp-device-check")).toContainText("3 months");
+  await expect(page.locator(".lp-device-check a")).toHaveAttribute(
+    "href",
+    /wa\.me\/94779019714\?text=/,
+  );
+  await page.getByRole("button", { name: "Add to cart", exact: true }).click();
+  await page.goto("/cart");
+  await expect(page.locator(".cart-summary")).toContainText("120,000");
+  await page.reload();
+  await expect(page.locator(".cart-summary")).toContainText("120,000");
+  await expect(
+    page.getByRole("link", { name: /Send order on WhatsApp/ }),
+  ).toHaveAttribute("href", /wa\.me\/94779019714\?text=/);
+});
+test("all supplied reviews are accessible and preserve original text", async ({
+  page,
+}) => {
+  await page.goto("/#reviews");
+  await expect(page.locator(".google-review")).toHaveCount(6);
+  await page.getByRole("button", { name: /Read all customer reviews/ }).click();
+  await expect(page.locator(".google-review")).toHaveCount(reviews.length);
+  for (let i = 0; i < reviews.length; i++) {
+    await expect(
+      page.locator(".google-review").nth(i).locator("> p"),
+    ).toHaveText(reviews[i].text.replace(/… More$/, "…"));
+  }
+  await page.getByRole("searchbox", { name: "Search reviews" }).fill("KALHARA");
+  await expect(page.locator(".google-review")).toHaveCount(1);
+  await expect(page.locator(".google-review")).toContainText(
+    "2nd device ek gaththa",
+  );
+});
+test("mobile navigation, search and filters work without overflow", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  await page.getByRole("button", { name: "Open menu", exact: true }).click();
+  await expect(
+    page.getByRole("navigation", { name: "Main navigation" }),
+  ).toBeVisible();
+  await page
+    .getByRole("navigation", { name: "Main navigation" })
+    .getByRole("link", { name: "Pre-owned phones", exact: true })
+    .click();
+  await expect(page).toHaveURL(/condition=preowned/);
+  await page.getByRole("button", { name: /Filter products/ }).click();
+  await expect(page.getByRole("dialog")).toBeVisible();
+  await page.getByLabel("Brand new", { exact: true }).click();
+  await expect(page.getByLabel("Brand new", { exact: true })).toBeChecked();
+  await page.getByRole("button", { name: /Show .* product/ }).click();
+  await expect(page.locator(".product-card h3")).toHaveText("iPhone 16");
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth,
+    ),
+  ).toBe(true);
+  await page
+    .getByRole("searchbox", { name: "Search phones and accessories" })
+    .fill("Galaxy");
+  await page.locator(".lp-search button").click();
+  await expect(page.locator(".product-card h3")).toHaveText("Galaxy S23");
+});
+test("main routes show Laaba branding and render without browser errors", async ({
+  page,
+}) => {
+  const errors = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  for (const path of [
+    "/",
+    "/phones",
+    "/brands",
+    "/about",
+    "/stores/gampaha",
+    "/cart",
+    "/admin-key.html",
+    "/does-not-exist",
+  ]) {
+    await page.goto(path);
+    await expect(page.locator(".laaba-brand").first()).toBeVisible();
+    await expect(page).toHaveTitle(/Laaba Phones/);
+    await expect(page.locator("body")).not.toContainText("DPK Mobile");
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+    ).toBe(true);
+  }
+  expect(errors).toEqual([]);
+});

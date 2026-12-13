@@ -1,5 +1,5 @@
 /**
- * DPK Mobile product administration API for Google Sheets.
+ * Laaba Phones product administration API for Google Sheets.
  *
  * SETUP
  * 1. Open the product spreadsheet, then Extensions > Apps Script.
@@ -50,13 +50,13 @@ function setupAdmin() {
   if (SETUP_SPREADSHEET_ID) properties.setProperty('SPREADSHEET_ID', SETUP_SPREADSHEET_ID);
   var sheet = productSheet_();
   compactProductSheet_(sheet);
-  Logger.log('DPK Mobile admin is ready. Product sheet: ' + sheet.getName());
+  Logger.log('Laaba Phones admin is ready. Product sheet: ' + sheet.getName());
 }
 
 function doGet(event) {
   var action = cleanText_(event && event.parameter ? event.parameter.action : '');
   if (action === 'catalog') return json_(publicCatalog_());
-  return json_({ ok: true, service: 'DPK Mobile catalog admin', version: 5, sheet: PRODUCT_SHEET_NAME });
+  return json_({ ok: true, service: 'Laaba Phones catalog admin', version: 5, sheet: PRODUCT_SHEET_NAME });
 }
 
 function doPost(event) {

@@ -10,7 +10,7 @@ import { archiveProductInSheet, saveProductToSheet, uploadProductImage } from '.
 import { formatPrice, getPricing, numberFrom } from '../lib/catalog';
 import { suppliedBrandNames } from '../lib/brandAssets';
 
-const DRAFT_KEY = 'dpk-product-editor-draft-v5';
+const DRAFT_KEY = 'laaba-product-editor-draft-v5';
 const IMAGE_FOLDER_URL = 'https://drive.google.com/drive/folders/1vOxlxz8vV1tZwqFTdAqXkI7xzklYB1DP';
 const categories = ['Mobile', 'Accessories', 'Tablets', 'Laptops', 'Wearables', 'Other'];
 const productTypes = [
@@ -227,7 +227,7 @@ function ProductPreview({ draft, mobile = false }) {
   const stockText = soldOut ? 'Out of stock' : payload.Stock_Qty === null ? 'Check availability' : `${payload.Stock_Qty} in stock`;
   return <article className={`storefront-review-preview${mobile ? ' is-mobile' : ' is-desktop'}`}>
     <header><span>{mobile ? 'Mobile website' : 'Desktop website'}</span><small>{mobile ? '390 px preview' : 'Storefront product page'}</small></header>
-    <div className="storefront-review-preview__browser"><div className="storefront-review-preview__bar"><i /><i /><i /><b>DPK MOBILE</b></div><div className="storefront-review-preview__page">
+    <div className="storefront-review-preview__browser"><div className="storefront-review-preview__bar"><i /><i /><i /><b>LAABA PHONES</b></div><div className="storefront-review-preview__page">
       <div className="storefront-review-preview__image"><SmartImage src={image} alternatives={payload.images} alt="Product storefront preview" /></div>
       <div className="storefront-review-preview__copy"><small>{payload.Category || 'Category'} / {payload.Brand || 'Brand'}</small><h3>{payload.Product_Name || 'Your product name'}</h3><p className="preview-product-id">{payload.Product_ID || 'PRODUCT-ID'} · {payload.Condition}</p><strong>{pricing.current ? formatPrice(pricing.current) : 'Ask for price'}</strong>{pricing.discounted && <del>{formatPrice(pricing.regular)}</del>}
         <p className="preview-stock"><span />{stockText}</p>

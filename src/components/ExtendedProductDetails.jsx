@@ -1,50 +1,77 @@
-import { useId, useState } from 'react';
-import { ArrowUpRight, Box, ChevronDown, Sparkles } from 'lucide-react';
-import { getExtendedProductContent } from '../lib/productDetails';
-import SmartImage from './SmartImage';
-
+﻿import {
+  ArrowUpRight,
+  BatteryCharging,
+  ScanLine,
+  PackageCheck,
+} from "lucide-react";
+import { CONFIG } from "../config";
+import { conditionGroup } from "../lib/condition";
 export default function ExtendedProductDetails({ product }) {
-  const content = getExtendedProductContent(product);
-  const [showAll, setShowAll] = useState(false);
-  const detailsId = useId();
-  if (!content) return null;
-
-  const previewCount = 4;
-  const hasMore = content.sections.length > previewCount;
-  const visibleSections = showAll ? content.sections : content.sections.slice(0, previewCount);
-
-  return <section className={`extended-details extended-details--stream extended-details--${content.family}`} aria-labelledby="extended-details-title">
-    <header className="extended-details__hero">
-      <div className="extended-details__hero-copy">
-        <span className="extended-details__journal">DPK PRODUCT GUIDE · {product.category}</span>
-        <span className="eyebrow"><Sparkles size={14} /> {content.label}</span>
-        <h2 id="extended-details-title">A closer look at <span>{product.Product_Name}.</span></h2>
-        <p>{content.intro}</p>
+  if (
+    product.category !== "Mobile" ||
+    conditionGroup(product.Condition) !== "preowned"
+  )
+    return null;
+  const message = encodeURIComponent(
+    `Hi Laaba Phones! Before buying ${product.Product_Name}, could you confirm battery health, any repairs, included accessories and warranty?`,
+  );
+  const checks = [
+    [
+      BatteryCharging,
+      "Battery & everyday use",
+      product.Battery_Health
+        ? `Listed battery health: ${product.Battery_Health}. Ask for a current screenshot and check charging performance.`
+        : "Ask for the current battery health, charging performance and any battery replacement history.",
+    ],
+    [
+      ScanLine,
+      "Condition & repair history",
+      product.Repair_History ||
+        "Ask about previous repairs and test the display, cameras, speakers, buttons and biometric unlock on the exact device.",
+    ],
+    [
+      PackageCheck,
+      "What comes with it",
+      product.Included_Accessories ||
+        "Confirm the included box, cable, charger and accessories. Contents can differ between pre-owned devices.",
+    ],
+  ];
+  return (
+    <section className="lp-inspection">
+      <div className="lp-section-heading">
+        <div>
+          <span className="lp-kicker">YOUR PRE-OWNED BUYING CHECKLIST</span>
+          <h2>
+            Know the phone.
+            <br />
+            Love the upgrade.
+          </h2>
+        </div>
+        <p>
+          A few details make all the difference. Confirm these with our team
+          before making this device yours.
+        </p>
       </div>
-      {content.officialImageUrl && <div className="extended-details__device"><span className="extended-details__glow" /><SmartImage src={content.officialImageUrl} imageWidth={1200} width={1200} height={630} sizes="(max-width: 800px) 100vw, 54vw" alt={`Official ${content.maker || ''} image of ${content.model || product.Product_Name}`.trim()} /></div>}
-      <div className="extended-details__highlights">{content.highlights.map((item, index) => <div key={item}><span>{String(index + 1).padStart(2, '0')}</span><strong>{item}</strong></div>)}</div>
-    </header>
-
-    <div className="extended-details__editorial">
-      <div className="extended-details__opening"><span>ALL THE DETAILS</span><h3>Everything<br />worth knowing.</h3><p>Explore every important feature in one continuous guide, from display and performance to cameras, battery, connectivity and more.</p></div>
-      <div className="extended-details__chapters" id={detailsId}>{visibleSections.map((section, index) => <article key={`${section.title}-${index}`}>
-        <div className="extended-details__chapter-index"><span>{String(index + 1).padStart(2, '0')}</span><i /></div>
-        <div className="extended-details__chapter-copy">{section.eyebrow && <small>{section.eyebrow}</small>}<h3>{section.title}</h3><p>{section.body}</p></div>
-      </article>)}</div>
-      {hasMore && <button
-        className={`extended-details__more ${showAll ? 'is-open' : ''}`}
-        type="button"
-        aria-expanded={showAll}
-        aria-controls={detailsId}
-        onClick={() => setShowAll((current) => !current)}
+      <div className="lp-trust-grid">
+        {checks.map(([Icon, title, copy], i) => (
+          <article key={title}>
+            <div>
+              <Icon size={27} />
+              <span>0{i + 1}</span>
+            </div>
+            <h3>{title}</h3>
+            <p>{copy}</p>
+          </article>
+        ))}
+      </div>
+      <a
+        className="lp-button dark"
+        href={`https://wa.me/${CONFIG.whatsapp}?text=${message}`}
+        target="_blank"
+        rel="noreferrer"
       >
-        <span><strong>{showAll ? 'Show fewer details' : 'See all details'}</strong><small>{showAll ? 'Return to the essential overview' : `Open ${content.sections.length - previewCount} more specification chapters`}</small></span>
-        <ChevronDown size={20} aria-hidden="true" />
-      </button>}
-      <footer className="extended-details__footer">
-        <div><Box size={22} /><span><strong>What’s in the box</strong>{content.inTheBox.length ? content.inTheBox.join(' · ') : 'Box contents can differ by model and region. Confirm the included items with our team.'}</span></div>
-        {content.sourceUrl && <a href={content.sourceUrl} target="_blank" rel="noreferrer">View official specifications <ArrowUpRight size={17} /></a>}
-      </footer>
-    </div>
-  </section>;
+        Ask about this device <ArrowUpRight size={18} />
+      </a>
+    </section>
+  );
 }

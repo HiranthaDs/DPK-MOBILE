@@ -34,14 +34,14 @@ export function useDocumentMeta(title, description, options = {}) {
     upsertMeta('name', 'description', description);
     upsertMeta('name', 'robots', robots);
     upsertMeta('name', 'googlebot', robots);
-    upsertMeta('property', 'og:site_name', 'DPK Mobile');
+    upsertMeta('property', 'og:site_name', 'Laaba Phones');
     upsertMeta('property', 'og:locale', 'en_LK');
     upsertMeta('property', 'og:type', options.type || 'website');
     upsertMeta('property', 'og:title', title);
     upsertMeta('property', 'og:description', description);
     upsertMeta('property', 'og:url', canonical);
     upsertMeta('property', 'og:image', image);
-    upsertMeta('property', 'og:image:alt', options.imageAlt || 'DPK Mobile phone and technology store');
+    upsertMeta('property', 'og:image:alt', options.imageAlt || 'Laaba Phones phone and technology store');
     upsertMeta('name', 'twitter:card', 'summary');
     upsertMeta('name', 'twitter:title', title);
     upsertMeta('name', 'twitter:description', description);

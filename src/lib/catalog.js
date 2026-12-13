@@ -1,7 +1,7 @@
 import Papa from 'papaparse';
 import { CONFIG, PLACEHOLDER_IMAGE } from '../config.js';
 
-const DB_NAME = 'dpk-mobile-catalog';
+const DB_NAME = 'laaba-mobile-catalog';
 const STORE_NAME = 'catalog';
 const CACHE_SCHEMA_VERSION = 8;
 const CACHE_KEY = `schema-${CACHE_SCHEMA_VERSION}:${CONFIG.adminApiUrl || 'no-api'}:${CONFIG.csvUrl}`;
@@ -180,7 +180,7 @@ function normalizeRow(row, index) {
     Brand: cleanText(source.Brand || source.brand),
     SKU: cleanText(source.SKU || source.sku),
     Model_Number: cleanText(source.Model_Number || source.model || source.Model),
-    Condition: cleanText(source.Condition || source.condition || 'Brand New'),
+    Condition: cleanText(source.Condition || source.condition || ''),
     Warranty: cleanText(source.Warranty || source.warranty),
     Status: cleanText(source.Status || source.status || 'Active'),
     Stock_Qty: hasVariantStock ? variantStock : Number.isFinite(stockQuantity) ? Math.max(0, Math.floor(stockQuantity)) : null,
@@ -192,6 +192,9 @@ function normalizeRow(row, index) {
     Display_Details: cleanText(source.Display_Details || source.displayDetails),
     Performance_Details: cleanText(source.Performance_Details || source.performanceDetails),
     Camera_Details: cleanText(source.Camera_Details || source.cameraDetails),
+    Battery_Health: cleanText(source.Battery_Health || source.batteryHealth),
+    Repair_History: cleanText(source.Repair_History || source.repairHistory),
+    Included_Accessories: cleanText(source.Included_Accessories || source.includedAccessories),
     Battery_Details: cleanText(source.Battery_Details || source.batteryDetails),
     Connectivity_Details: cleanText(source.Connectivity_Details || source.connectivityDetails),
     In_The_Box: cleanText(source.In_The_Box || source.inTheBox),
