@@ -45,7 +45,7 @@ export const CONFIG = {
   cacheMaxAge: 24 * 60 * 60 * 1000,
   adminApiUrl:
     BUILD_ENV.VITE_GOOGLE_APPS_SCRIPT_URL ||
-    'https://script.google.com/macros/s/AKfycbwB24_AcbnX0Lc8Mla1lYbWUMC-K7MNfWZsCTiWrPplB5V7Lsj_4gwDdLfI2hPFdZIe/exec',
+    'https://script.google.com/macros/s/AKfycbwsEDxgQaN3D-G6a-M3Eo0I89lqVEzkGcF17G8v8iMqaN4O8CqP4MMapfvxZfW02UqK/exec',
 };
 
 export const PLACEHOLDER_IMAGE =

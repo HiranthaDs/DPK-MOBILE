@@ -63,4 +63,10 @@ Both the browser and Apps Script recursively sanitize writes. Every CRLF, CR, or
 
 After editing `Code.gs`, use **Deploy → Manage deployments → Edit**, select **New version**, and deploy it. Update `.env` only if Google gives the deployment a new URL. The storefront reads the compact `Products` sheet through `?action=catalog`, so successful admin edits appear on subsequent storefront refreshes without waiting for the published CSV cache.
 
-The admin portal is product-focused and does not include brand-library editing. Storefront brand logos and collection pages continue to work from the supplied assets in `public/assets/brands/`.
+All administration is available at **/admin-key.html**, with product management and a **Visitors & traffic** dashboard backed by Cloudflare GraphQL. The backend is [Code.gs](./Code.gs). Follow [Cloudflare admin setup](./CLOUDFLARE-ADMIN-SETUP.md) to configure the server-side API token and deploy the website with its assets.
+
+Brand-library editing is not included. Storefront brand logos and collection pages continue to work from the supplied assets in `public/assets/brands/`.
+
+## Admin mobile app
+
+Open `/admin-key.html` over HTTPS. The admin uses its own scrolling layout, large touch controls and a highlighted visitor summary. Android supports the browser installation prompt when available; the install control also provides Android menu and iPhone Safari instructions. The installed app uses DPK icons and opens directly to administration. The service worker is scoped to the admin URL and provides a reconnect page offline; it never caches admin API responses or queues writes. Available worker updates require confirmation before reloading to protect unsaved edits. Native installation must be checked on physical Android/iOS devices after deployment.

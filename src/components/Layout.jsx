@@ -1,4 +1,4 @@
-import { Link, Outlet } from 'react-router-dom';
+import { Link, Outlet, useLocation } from 'react-router-dom';
 import { Headphones, Mail, MapPin, Phone, ShieldCheck, Store, Truck } from 'lucide-react';
 import StoreHeader, { StoreBrand } from './StoreHeader';
 import { CONFIG } from '../config';
@@ -9,6 +9,8 @@ import { categoryPath } from '../lib/seo';
 import ChristmasSeason from './ChristmasSeason';
 
 export default function Layout() {
+  const { pathname } = useLocation();
+  if (pathname.startsWith("/admin")) return <div className="admin-app-shell"><Outlet /></div>;
   return <div className="app-shell">
     <a className="skip-link" href="#main-content">Skip to content</a>
     <StoreHeader />

@@ -1,0 +1,79 @@
+.admin-tabs { display:flex; gap:8px; margin:0 0 24px; flex-wrap:wrap; }
+/* Keep the customer chat launcher from covering admin controls on small screens. */
+.app-shell:has(.admin-page) .whatsapp-float { display:none; }
+.admin-tabs button { background:#fff; border:1px solid #dddded; padding:12px 18px; border-radius:9px; font-size:12px; font-weight:650; }
+.admin-tabs button[aria-pressed="true"] { background:#000092; color:#fff; border-color:#000092; }
+.traffic-dashboard { min-width:0; }
+.traffic-heading, .traffic-controls { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+.traffic-heading { margin:8px 0 24px; }
+.traffic-heading h2 { font-size:28px; letter-spacing:-.8px; margin:8px 0; }
+.traffic-heading p, .traffic-caption, .traffic-panel header p { color:#657087; font-size:12px; line-height:1.7; }
+.traffic-heading p { margin:0; }
+.traffic-select { display:flex; flex-direction:column; gap:6px; font-size:11px; font-weight:600; color:#576079; }
+.traffic-select select { width:100%; max-width:280px; min-height:40px; padding:8px 10px; border:1px solid #d9ddeb; border-radius:8px; background:#fff; color:#222d46; font-size:12px; }
+.traffic-controls { align-items:flex-end; }
+.traffic-metrics { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; margin:20px 0; }
+.traffic-metric { padding:20px; background:#fff; border:1px solid #e1e5ef; border-radius:14px; min-width:0; }
+.traffic-metric > span { display:block; font-size:12px; color:#58637a; margin-bottom:12px; }
+.traffic-metric strong { display:block; font-size:clamp(19px,2.3vw,30px); letter-spacing:-.5px; overflow-wrap:anywhere; }
+.traffic-metric small { display:block; color:#70798d; font-size:10px; line-height:1.6; margin-top:10px; }
+.traffic-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; }
+.traffic-panel { border:1px solid #e1e5ef; border-radius:14px; background:#fff; min-width:0; overflow:hidden; }
+.traffic-panel header { padding:20px; }
+.traffic-panel h3, .traffic-notes h3 { font-size:15px; margin:0 0 7px; }
+.traffic-panel header p { margin:0; font-size:10px; }
+.traffic-table { width:100%; border-collapse:collapse; font-size:12px; text-align:left; table-layout:fixed; }
+.traffic-table th { font-size:10px; font-weight:600; color:#67728a; background:#f8f9fd; }
+.traffic-table th, .traffic-table td { padding:12px 20px; border-top:1px solid #edf0f6; overflow-wrap:anywhere; }
+.traffic-table td:last-child, .traffic-table th:last-child { text-align:right; width:115px; }
+.traffic-table td { color:#303a51; }
+.traffic-unavailable { margin:0; padding:5px 20px 24px; font-size:12px; color:#747e93; line-height:1.7; overflow-wrap:anywhere; }
+.traffic-loading { border:1px dashed #c6ccdf; padding:40px 20px; text-align:center; border-radius:12px; color:#596681; }
+.traffic-notice { border:1px solid #eed9ad; background:#fff9ed; padding:12px 18px; border-radius:10px; color:#765817; font-size:12px; line-height:1.7; overflow-wrap:anywhere; }
+.traffic-notice p { margin:5px 0; }
+.traffic-trend { margin-bottom:20px; }
+.traffic-trend header { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; }
+.traffic-bars { display:flex; align-items:flex-end; gap:5px; height:190px; margin:10px 24px 40px; border-bottom:1px solid #dfe4ee; }
+.traffic-bars > div { position:relative; flex:1; height:100%; display:flex; align-items:flex-end; justify-content:center; min-width:0; }
+.traffic-bars span { display:block; width:100%; max-width:70px; background:linear-gradient(#605be9,#000092); border-radius:4px 4px 0 0; }
+.traffic-bars small { position:absolute; top:calc(100% + 8px); font-size:9px; color:#69758b; white-space:nowrap; }
+.traffic-bars > div:not(:first-child):not(:last-child):not(:nth-child(5n)) small { display:none; }
+.traffic-trend details { border-top:1px solid #edf0f6; }
+.traffic-trend summary { padding:16px 20px; cursor:pointer; font-size:12px; color:#000092; }
+.traffic-scroll { overflow-x:auto; }
+.traffic-scroll table { min-width:520px; }
+.traffic-notes { padding:24px 0; color:#69758b; font-size:11px; line-height:1.8; }
+.traffic-notes h3 { color:#303a51; }
+@media (max-width:1000px) { .traffic-metrics { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media (max-width:600px) {
+  .traffic-grid { grid-template-columns:1fr; }
+  .traffic-metric { padding:15px; }
+  .traffic-controls { width:100%; }
+  .traffic-controls > label { width:100%; }
+  .traffic-select select { max-width:none; }
+  .traffic-controls button { flex:1; padding:10px; font-size:10px; }
+  .traffic-table th, .traffic-table td { padding:12px 15px; }
+}
+
+.traffic-metric--primary { background:linear-gradient(135deg,#000092,#5149d8); color:white; border:0; box-shadow:0 8px 24px #00009225; }
+.traffic-metric--primary > span,.traffic-metric--primary small { color:#eeeefe; }
+.traffic-metric--primary strong { font-size:42px; }
+.admin-app-shell { min-height:100dvh; background:#f6f6fc; padding-top:env(safe-area-inset-top); }
+.admin-install { margin:0 0 20px; display:flex; flex-wrap:wrap; gap:12px; }
+.admin-install-guide { width:100%; background:white; border:1px solid #dedeee; border-radius:14px; padding:20px; font-size:14px; line-height:1.7; }
+.admin-install-guide button { padding:12px; border-radius:8px; border:1px solid #ddd; background:#fff; }
+@media(max-width:600px) {
+ .admin-app-shell .shell { width:calc(100% - 32px); }
+ .admin-app-shell .admin-page { padding:16px 0 calc(24px + env(safe-area-inset-bottom)); }
+ .admin-app-shell .breadcrumb { display:none; }
+ .admin-app-shell .admin-heading { margin-bottom:20px; }
+ .admin-app-shell .admin-heading h1 { font-size:28px; }
+ .admin-app-shell .admin-heading__actions { display:flex; flex-direction:row; gap:8px; }
+ .admin-app-shell .admin-heading__actions > * { flex:1; }
+ .admin-app-shell input,.admin-app-shell select,.admin-app-shell textarea { font-size:16px; }
+ .admin-app-shell button { min-height:44px; }
+ .admin-tabs { display:grid; grid-template-columns:1fr 1fr; position:static; }
+ .traffic-metric--primary { grid-column:1/-1; padding:24px; }
+ .traffic-metric--primary strong { font-size:48px; }
+ .traffic-heading h2 { font-size:24px; }
+}

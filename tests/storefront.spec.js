@@ -91,7 +91,7 @@ test('Christmas season follows December boundaries in Sri Lanka', async ({ page 
   await page.clock.fastForward(60_000);
   await expect(page.locator('.christmas-banner')).toHaveCount(0);
   await expect(page.locator('.christmas-snow')).toHaveCount(0);
-  await expect(page.locator('.app-shell')).not.toHaveCSS('background-color', 'rgb(255, 243, 243)');
+  await expect(page.locator('.admin-app-shell')).not.toHaveCSS('background-color', 'rgb(255, 243, 243)');
 });
 
 test('Christmas respects reduced motion and excludes administration', async ({ page }) => {
@@ -102,7 +102,7 @@ test('Christmas respects reduced motion and excludes administration', async ({ p
   await expect(page.locator('.christmas-snow')).toBeHidden();
   await page.goto('/admin-key.html');
   await expect(page.locator('.christmas-snow')).toHaveCount(0);
-  await expect(page.locator('.app-shell')).not.toHaveCSS('background-color', 'rgb(255, 243, 243)');
+  await expect(page.locator('.admin-app-shell')).not.toHaveCSS('background-color', 'rgb(255, 243, 243)');
 });
 
 test('developer credit links stay clear of floating WhatsApp at all screen sizes', async ({ page }) => {
@@ -569,7 +569,7 @@ test('admin saves the five required fields and previews desktop and mobile store
   await expect(page.getByRole('alert')).toContainText('incorrect');
   await page.getByLabel('Admin password').fill('DPK@2026');
   await page.getByRole('button', { name: /Open admin portal/ }).click();
-  await expect(page.getByRole('heading', { name: 'Product management.', exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Store management.', exact: true })).toBeVisible();
   await page.getByRole('button', { name: /Add new product/ }).click();
   const editor = page.getByRole('dialog', { name: 'Add a new product' });
   await expect(editor).toBeVisible();

@@ -11,3 +11,9 @@
 
 /cart
   X-Robots-Tag: noindex, follow
+
+/admin-sw.js
+  Cache-Control: no-cache
+
+/admin.webmanifest
+  Cache-Control: no-cache

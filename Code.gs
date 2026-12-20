@@ -9,6 +9,11 @@
  * 5. Run setupAdmin() once and approve Sheets and Drive permissions.
  * 6. Deploy > New deployment > Web app. Execute as: Me. Access: Anyone.
  * 7. Put the /exec URL in VITE_GOOGLE_APPS_SCRIPT_URL.
+ * 8. Open /admin-key.html on the deployed website for all administration.
+ * 9. Run configureCloudflare() from this spreadsheet-bound script to enter
+ *    and validate your token, or add CLOUDFLARE_API_TOKEN in Script Properties.
+ *    The token needs analytics read access to the configured zone/account.
+ *    Run testCloudflareConnection_() in the editor to authorize external requests.
  *
  * The Products sheet uses this compact layout:
  * Product_ID | Data(json) | Description | Image_URL1 ... Image_URL8 | Timestampup
@@ -24,6 +29,8 @@ var SETUP_SPREADSHEET_ID = '1xHhAE25eK0-6R0D0ggxfjhzYZ__pNwEY4A-yotVwPz4';
 var PRODUCT_SHEET_NAME = 'Products';
 var SETUP_IMAGE_FOLDER_ID = '1vOxlxz8vV1tZwqFTdAqXkI7xzklYB1DP';
 var FIVE_SPACES = '     ';
+var CLOUDFLARE_ZONE_ID = 'ae255953aac7e0fb4c46b452df1dbaf5';
+var CLOUDFLARE_ACCOUNT_ID = '4c3e17c2e7eca0f23ddf3bb40881a3cb';
 
 var PRODUCT_HEADERS = [
   'Product_ID', 'Data(json)', 'Description',
@@ -40,6 +47,8 @@ var LEGACY_DATA_FIELDS = [
 ];
 
 function setupAdmin() {
+  var owner = Session.getEffectiveUser().getEmail();
+  if (!owner || Session.getActiveUser().getEmail() !== owner) throw new Error('Run setupAdmin directly from the Apps Script editor as the script owner.');
   if (!SETUP_ADMIN_PASSWORD || SETUP_ADMIN_PASSWORD.length < 8) {
     throw new Error('Set SETUP_ADMIN_PASSWORD to at least 8 characters.');
   }
@@ -56,22 +65,32 @@ function setupAdmin() {
 function doGet(event) {
   var action = cleanText_(event && event.parameter ? event.parameter.action : '');
   if (action === 'catalog') return json_(publicCatalog_());
-  return json_({ ok: true, service: 'DPK Mobile catalog admin', version: 5, sheet: PRODUCT_SHEET_NAME });
+  return json_({ ok: true, service: 'DPK Mobile catalog admin', version: 6, sheet: PRODUCT_SHEET_NAME });
 }
 
 function doPost(event) {
   try {
     if (!event || !event.postData || !event.postData.contents) throw new Error('Request body is missing.');
-    var request = JSON.parse(event.postData.contents);
-    requireAccess_(request.accessKey);
-    if (request.action === 'authenticate') return json_({ ok: true, authenticated: true });
-    if (request.action === 'listProducts') return json_(listProducts_());
-    if (request.action === 'uploadImage') return json_(uploadImage_(request.file));
-    if (request.action === 'upsertProduct') return json_(upsertProduct_(request.product, request.createOnly === true));
-    if (request.action === 'archiveProduct') return json_(archiveProduct_(request.productId));
-    throw new Error('Unknown action.');
+    return json_(handleAdminRequest(JSON.parse(event.postData.contents)));
   } catch (error) {
     return json_({ ok: false, error: error && error.message ? error.message : String(error) });
+  }
+}
+
+// Every admin operation requires server-side authentication.
+function handleAdminRequest(request) {
+  try {
+    if (!request || typeof request !== 'object' || Array.isArray(request)) throw new Error('Invalid request.');
+    requireAccess_(request.accessKey);
+    if (request.action === 'authenticate') return { ok: true, authenticated: true };
+    if (request.action === 'cloudflareAnalytics') return cloudflareAnalytics_(request.days);
+    if (request.action === 'listProducts') return listProducts_();
+    if (request.action === 'uploadImage') return uploadImage_(request.file);
+    if (request.action === 'upsertProduct') return upsertProduct_(request.product, request.createOnly === true);
+    if (request.action === 'archiveProduct') return archiveProduct_(request.productId);
+    throw new Error('Unknown action.');
+  } catch (error) {
+    return { ok: false, error: error && error.message ? error.message : String(error) };
   }
 }
 
@@ -440,4 +459,232 @@ function safeCell_(value) {
 
 function json_(payload) {
   return ContentService.createTextOutput(JSON.stringify(payload)).setMimeType(ContentService.MimeType.JSON);
+}
+
+// Cloudflare credentials never leave Apps Script. Zone and account IDs are identifiers,
+// not API keys. Optional Script Properties can override the supplied IDs.
+// Run in the Apps Script editor while the bound spreadsheet is open.
+// Validates access before replacing credentials; never logs or returns the token.
+function configureCloudflare() {
+  var owner = Session.getEffectiveUser().getEmail();
+  if (!owner || Session.getActiveUser().getEmail() !== owner) throw new Error('Run configureCloudflare from the Apps Script editor as the script owner.');
+  var ui = SpreadsheetApp.getUi();
+  var answer = ui.prompt('Connect Cloudflare analytics', 'Paste the DPK Mobile Analytics Read API token. It will be saved in Script Properties.', ui.ButtonSet.OK_CANCEL);
+  if (answer.getSelectedButton() !== ui.Button.OK) return;
+  var token = String(answer.getResponseText() || '').trim();
+  if (!token || /\s/.test(token)) throw new Error('Paste the API token only, without a Bearer prefix or spaces.');
+  var properties = PropertiesService.getScriptProperties();
+  var config = {
+    token: token,
+    zoneId: properties.getProperty('CLOUDFLARE_ZONE_ID') || CLOUDFLARE_ZONE_ID,
+    accountId: properties.getProperty('CLOUDFLARE_ACCOUNT_ID') || CLOUDFLARE_ACCOUNT_ID
+  };
+  var settings = cloudflareSettings_(config);
+  if (!(settings.httpRequests1dGroups && settings.httpRequests1dGroups.enabled) &&
+      !(settings.httpRequestsAdaptiveGroups && settings.httpRequestsAdaptiveGroups.enabled)) {
+    throw new Error('The token cannot read website analytics for this zone. Check Analytics Read permissions.');
+  }
+  properties.setProperties({ CLOUDFLARE_API_TOKEN: token, CLOUDFLARE_ZONE_ID: config.zoneId, CLOUDFLARE_ACCOUNT_ID: config.accountId });
+  ui.alert('Cloudflare connected. Deploy the updated Code.gs, then open your website at /admin-key.html and select Visitors & traffic.');
+}
+
+function cloudflareConfig_() {
+  var properties = PropertiesService.getScriptProperties();
+  var token = String(properties.getProperty('CLOUDFLARE_API_TOKEN') || '').trim();
+  if (!token) throw new Error('Cloudflare is not connected. Add CLOUDFLARE_API_TOKEN in Apps Script > Project Settings > Script Properties, then redeploy. Zone ID and Account ID alone cannot authenticate.');
+  var zoneId = properties.getProperty('CLOUDFLARE_ZONE_ID') || CLOUDFLARE_ZONE_ID;
+  var accountId = properties.getProperty('CLOUDFLARE_ACCOUNT_ID') || CLOUDFLARE_ACCOUNT_ID;
+  if (!/^[a-f0-9]{32}$/i.test(zoneId) || !/^[a-f0-9]{32}$/i.test(accountId)) throw new Error('Cloudflare Zone ID or Account ID is invalid.');
+  return { token: token, zoneId: zoneId, accountId: accountId };
+}
+
+function cloudflareRequest_(config, fields) {
+  return {
+    url: 'https://api.cloudflare.com/client/v4/graphql', method: 'post',
+    contentType: 'application/json', muteHttpExceptions: true,
+    headers: { Authorization: 'Bearer ' + config.token },
+    payload: JSON.stringify({
+      query: 'query($zoneTag: string) { viewer { zones(filter: {zoneTag: $zoneTag}) { ' + fields + ' } } }',
+      variables: { zoneTag: config.zoneId }
+    })
+  };
+}
+
+function cloudflareResponse_(response, config) {
+  var status = response.getResponseCode();
+  if (status === 401 || status === 403) throw new Error('Cloudflare rejected the API token. Check Analytics Read permissions and access to this zone.');
+  if (status === 429) throw new Error('Cloudflare rate limit reached. Wait a few minutes before refreshing.');
+  if (status < 200 || status >= 300) throw new Error('Cloudflare returned HTTP ' + status + '. Try again later.');
+  var body;
+  try { body = JSON.parse(response.getContentText()); } catch (ignored) { throw new Error('Cloudflare returned an invalid response.'); }
+  if (body.errors && body.errors.length) {
+    var message = body.errors.map(function (error) { return String(error.message || 'Analytics query failed'); }).join('; ');
+    // Do not echo credentials, including if an upstream error contains request details.
+    message = message.split(config.token).join('[redacted]').slice(0, 350);
+    throw new Error('Cloudflare: ' + message);
+  }
+  var zones = body.data && body.data.viewer && body.data.viewer.zones;
+  if (!Array.isArray(zones) || !zones.length) throw new Error('Cloudflare returned no zone. Check the Zone ID and token resource access.');
+  return zones[0];
+}
+
+function cloudflareSettings_(config) {
+  var request = cloudflareRequest_(config, 'settings { httpRequests1dGroups { enabled maxDuration notOlderThan maxPageSize availableFields } httpRequestsAdaptiveGroups { enabled maxDuration notOlderThan maxPageSize availableFields } }');
+  var settings = cloudflareResponse_(UrlFetchApp.fetch(request.url, request), config).settings;
+  if (!settings) throw new Error('Cloudflare did not return dataset settings. Check the token permissions.');
+  return settings;
+}
+
+// Editor-only helper (the trailing underscore prevents calls from google.script.run).
+function testCloudflareConnection_() {
+  var settings = cloudflareSettings_(cloudflareConfig_());
+  Logger.log('Cloudflare connected. Daily analytics: ' + Boolean(settings.httpRequests1dGroups && settings.httpRequests1dGroups.enabled) + '; adaptive analytics: ' + Boolean(settings.httpRequestsAdaptiveGroups && settings.httpRequestsAdaptiveGroups.enabled));
+}
+
+function cloudflareField_(settings, field) {
+  var fields = settings.availableFields;
+  return !Array.isArray(fields) || !fields.length || fields.indexOf(field) !== -1;
+}
+
+function cloudflareNumber_(value) {
+  return typeof value === 'number' && isFinite(value) ? value : null;
+}
+
+function cloudflareAnalytics_(requestedDays) {
+  var days = requestedDays === undefined ? 7 : Number(requestedDays);
+  if ([1, 7, 30].indexOf(days) === -1) throw new Error('Choose today, 7 days or 30 days.');
+  var config = cloudflareConfig_();
+  var cache = CacheService.getScriptCache();
+  // Include credential identity so a token change cannot reuse an old report.
+  var cacheKey = 'cf-v1:' + config.zoneId + ':' + config.accountId + ':' + hash_(config.token).slice(0, 16) + ':' + days;
+  var cached = cache.get(cacheKey);
+  if (cached) {
+    try { var saved = JSON.parse(cached); saved.cached = true; return saved; } catch (ignored) { /* Rebuild invalid cache entries. */ }
+  }
+  var settings = cloudflareSettings_(config);
+  var now = new Date();
+  var dayMs = 86400000;
+  var today = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
+  var start = today - (days - 1) * dayMs;
+  var report = {
+    ok: true, cached: false, generatedAt: now.toISOString(), requestedDays: days,
+    zoneId: config.zoneId, accountId: config.accountId,
+    overview: null, daily: [], breakdowns: {}, warnings: [],
+    notes: [
+      'Dates use UTC. Today is incomplete; Cloudflare reporting can be delayed. Reports are cached for five minutes.',
+      'Unique visitors are Cloudflare IP-based estimates, not identified people. A period total is queried separately; daily uniques are never added together.',
+      'Visits are entries from a direct link or another website, not unique visitors. Requests include assets and bots. Adaptive metrics may be sampled.',
+      'These are aggregate zone analytics for traffic passing through Cloudflare. They do not reveal visitor names, emails, full browsing histories or a live online-user count.'
+    ]
+  };
+  var jobs = [];
+  var dailySettings = settings.httpRequests1dGroups || {};
+  var dailyRange;
+  if (dailySettings.enabled) {
+    var dailyStart = start;
+    if (dailySettings.maxDuration > 0) dailyStart = Math.max(dailyStart, today + dayMs - Math.floor(dailySettings.maxDuration * 1000 / dayMs) * dayMs);
+    if (dailySettings.notOlderThan > 0) dailyStart = Math.max(dailyStart, Math.ceil((now.getTime() - dailySettings.notOlderThan * 1000) / dayMs) * dayMs);
+    if (dailySettings.maxPageSize > 0) dailyStart = Math.max(dailyStart, today - (dailySettings.maxPageSize - 1) * dayMs);
+    if (dailyStart <= today) {
+      dailyRange = { start: new Date(dailyStart).toISOString(), end: now.toISOString() };
+      if (dailyStart > start) report.warnings.push('Daily visitor metrics cover a shorter period because of your Cloudflare dataset limits. See the displayed dates.');
+      var dateFilter = 'filter: {date_geq: "' + dailyRange.start.slice(0, 10) + '", date_lt: "' + new Date(today + dayMs).toISOString().slice(0, 10) + '"}';
+      var metrics = ['requests', 'pageViews', 'bytes', 'cachedRequests', 'cachedBytes', 'threats'].filter(function (field) { return cloudflareField_(dailySettings, 'sum_' + field); });
+      var selection = metrics.length ? 'sum { ' + metrics.join(' ') + ' } ' : '';
+      if (cloudflareField_(dailySettings, 'uniq_uniques')) selection += 'uniq { uniques }';
+      if (selection) jobs.push({ name: 'daily', query: 'totals: httpRequests1dGroups(limit: 1, ' + dateFilter + ') { ' + selection + ' } daily: httpRequests1dGroups(limit: ' + Math.min(31, dailySettings.maxPageSize || 31) + ', orderBy: [date_ASC], ' + dateFilter + ') { dimensions { date } ' + selection + ' }' });
+      if (cloudflareField_(dailySettings, 'sum_browserMap_pageViews') && cloudflareField_(dailySettings, 'sum_browserMap_uaBrowserFamily')) {
+        jobs.push({ name: 'browsers', query: 'rows: httpRequests1dGroups(limit: 1, ' + dateFilter + ') { sum { browserMap { uaBrowserFamily pageViews } } }', range: dailyRange });
+      } else report.breakdowns.browsers = { error: 'Browser metrics are unavailable for this zone.' };
+    }
+  }
+  var adaptive = settings.httpRequestsAdaptiveGroups || {};
+  var adaptiveRange;
+  if (adaptive.enabled) {
+    var adaptiveStart = start;
+    if (adaptive.maxDuration > 0) adaptiveStart = Math.max(adaptiveStart, now.getTime() - adaptive.maxDuration * 1000);
+    if (adaptive.notOlderThan > 0) adaptiveStart = Math.max(adaptiveStart, now.getTime() - adaptive.notOlderThan * 1000 + 60000);
+    if (adaptive.maxPageSize > 0) adaptiveStart = Math.max(adaptiveStart, today - (adaptive.maxPageSize - 1) * dayMs);
+    adaptiveRange = { start: new Date(adaptiveStart).toISOString(), end: now.toISOString() };
+    if (adaptiveStart > start) report.warnings.push('Detailed traffic covers a shorter period because of your Cloudflare dataset limits. Each section shows its actual dates.');
+    var timeFilter = 'filter: {datetime_geq: "' + adaptiveRange.start + '", datetime_lt: "' + adaptiveRange.end + '", requestSource: "eyeball"}';
+    var sums = ['edgeResponseBytes', 'visits'].filter(function (field) { return cloudflareField_(adaptive, 'sum_' + field); });
+    var trafficSelection = 'count' + (sums.length ? ' sum { ' + sums.join(' ') + ' }' : '');
+    jobs.push({ name: 'traffic', query: 'totals: httpRequestsAdaptiveGroups(limit: 1, ' + timeFilter + ') { ' + trafficSelection + ' } daily: httpRequestsAdaptiveGroups(limit: ' + Math.min(31, adaptive.maxPageSize || 31) + ', orderBy: [date_ASC], ' + timeFilter + ') { dimensions { date } ' + trafficSelection + ' }' });
+    [
+      ['countries', 'clientCountryName'], ['devices', 'clientDeviceType'],
+      ['paths', 'clientRequestPath'], ['referrers', 'clientRefererHost'],
+      ['statuses', 'edgeResponseStatus'], ['cache', 'cacheStatus'], ['hosts', 'clientRequestHTTPHost']
+    ].forEach(function (item) {
+      if (!cloudflareField_(adaptive, 'dimensions_' + item[1])) {
+        report.breakdowns[item[0]] = { error: 'This detail is unavailable for your Cloudflare plan or token.' };
+        return;
+      }
+      jobs.push({ name: item[0], range: adaptiveRange, query: 'rows: httpRequestsAdaptiveGroups(limit: ' + Math.min(10, adaptive.maxPageSize || 10) + ', orderBy: [count_DESC], ' + timeFilter + ') { count dimensions { label: ' + item[1] + ' } }' });
+    });
+  } else report.warnings.push('Detailed traffic analytics are unavailable for this zone or token.');
+  if (!jobs.length) throw new Error('No supported Cloudflare analytics datasets are available. Check token permissions and zone plan.');
+  var responses;
+  try { responses = UrlFetchApp.fetchAll(jobs.map(function (job) { return cloudflareRequest_(config, job.query); })); }
+  catch (ignored) { throw new Error('Could not reach Cloudflare. Try again shortly.'); }
+  jobs.forEach(function (job, index) {
+    try {
+      var data = cloudflareResponse_(responses[index], config);
+      if (job.name === 'daily') {
+        if (!Array.isArray(data.totals) || !Array.isArray(data.daily)) throw new Error('Daily analytics response was incomplete.');
+        var total = data.totals[0] || {};
+        report.overview = cloudflareDailyMetrics_(total);
+        // Successful empty result means no recorded traffic, rather than a failed query.
+        if (!data.totals.length) {
+          metrics.forEach(function (field) { report.overview[field] = 0; });
+          if (cloudflareField_(dailySettings, 'uniq_uniques')) report.overview.uniqueVisitors = 0;
+        }
+        report.overview.range = dailyRange;
+        report.overview.source = 'Daily zone analytics';
+        report.daily = data.daily.map(function (row) { return Object.assign({ date: row.dimensions.date }, cloudflareDailyMetrics_(row)); });
+      } else if (job.name === 'traffic') {
+        if (!Array.isArray(data.totals) || !Array.isArray(data.daily)) throw new Error('Traffic analytics response was incomplete.');
+        var traffic = data.totals[0] || {};
+        report.traffic = {
+          range: adaptiveRange, requests: data.totals.length ? cloudflareNumber_(traffic.count) : 0,
+          visits: sums.indexOf('visits') === -1 ? null : !data.totals.length ? 0 : cloudflareNumber_((traffic.sum || {}).visits),
+          bytes: sums.indexOf('edgeResponseBytes') === -1 ? null : !data.totals.length ? 0 : cloudflareNumber_((traffic.sum || {}).edgeResponseBytes),
+          daily: data.daily.map(function (row) { return { date: row.dimensions.date, requests: cloudflareNumber_(row.count), uniqueVisitors: null }; })
+        };
+      } else {
+        if (!Array.isArray(data.rows)) throw new Error('Breakdown response was incomplete.');
+        var rows = job.name === 'browsers'
+          ? ((data.rows[0] && data.rows[0].sum && data.rows[0].sum.browserMap) || []).map(function (row) { return { label: row.uaBrowserFamily || 'Unknown', value: cloudflareNumber_(row.pageViews) }; }).sort(function (a, b) { return b.value - a.value; }).slice(0, 10)
+          : data.rows.map(function (row) {
+            var label = row.dimensions.label;
+            return { label: label === null || label === undefined || label === '' ? (job.name === 'referrers' ? 'Direct / unknown' : 'Unknown') : String(label), value: cloudflareNumber_(row.count) };
+          });
+        report.breakdowns[job.name] = { rows: rows, range: job.range, metric: job.name === 'browsers' ? 'Page views' : 'Requests' };
+      }
+    } catch (error) {
+      if (job.name === 'daily' || job.name === 'traffic') report.warnings.push(job.name + ': ' + error.message);
+      else report.breakdowns[job.name] = { error: error.message };
+    }
+  });
+  if (!report.overview && report.traffic) {
+    report.overview = {
+      range: report.traffic.range, source: 'Adaptive traffic estimates',
+      requests: report.traffic.requests, bytes: report.traffic.bytes,
+      pageViews: null, uniqueVisitors: null, cachedRequests: null, cachedBytes: null, threats: null
+    };
+    report.daily = report.traffic.daily;
+    report.warnings.push('Unique visitors, page views and daily cache totals are unavailable. Available traffic estimates are shown instead.');
+  }
+  if (!report.overview) throw new Error(report.warnings.join(' ') || 'Cloudflare analytics could not be loaded.');
+  var serialized = JSON.stringify(report);
+  // Script cache values are limited to 100 KB; caching is optional, never a report failure.
+  try { if (Utilities.newBlob(serialized).getBytes().length < 95000) cache.put(cacheKey, serialized, 300); } catch (ignored) { /* Return fresh data. */ }
+  return report;
+}
+
+function cloudflareDailyMetrics_(row) {
+  var sum = row.sum || {};
+  var result = { uniqueVisitors: cloudflareNumber_(row.uniq && row.uniq.uniques) };
+  ['requests', 'pageViews', 'bytes', 'cachedRequests', 'cachedBytes', 'threats'].forEach(function (field) { result[field] = cloudflareNumber_(sum[field]); });
+  return result;
 }

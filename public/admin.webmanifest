@@ -1,0 +1,15 @@
+{
+  "id": "/admin-key.html",
+  "name": "DPK Mobile Admin",
+  "short_name": "DPK Admin",
+  "description": "Manage products and website visitors.",
+  "start_url": "/admin-key.html",
+  "scope": "/admin-key.html",
+  "display": "standalone",
+  "background_color": "#f6f6fc",
+  "theme_color": "#000092",
+  "icons": [
+    { "src": "/admin-icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/admin-icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
