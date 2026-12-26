@@ -11,11 +11,19 @@ function readCart() {
   }
 }
 
-export function CartProvider({ children }) {
-  const [items, setItems] = useState(readCart);
+export function CartProvider({ children, prerendered = false }) {
+  const [items, setItems] = useState(() => prerendered ? [] : readCart());
+  const [ready, setReady] = useState(!prerendered);
   useEffect(() => {
+    if (!ready) {
+      setItems(readCart());
+      setReady(true);
+    }
+  }, [ready]);
+  useEffect(() => {
+    if (!ready) return;
     try { localStorage.setItem('dpk_mobile_cart', JSON.stringify(items)); } catch { /* Storage can be blocked. */ }
-  }, [items]);
+  }, [items, ready]);
 
   const addItem = (product, variant, price) => {
     const variantKey = [variant?.ram, variant?.rom, variant?.color].filter(Boolean).join('-');

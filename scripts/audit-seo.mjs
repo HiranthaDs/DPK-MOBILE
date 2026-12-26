@@ -81,10 +81,47 @@ if (cloudflare.assets?.directory !== './dist' || cloudflare.assets?.not_found_ha
 }
 if (cloudflare.assets?.html_handling !== 'none') fail('wrangler.json: explicit HTML URLs must be preserved');
 if (/^\/\*\s+\/index\.html\s+200\s*$/m.test(redirects)) fail('_redirects: catch-all rewrite causes a Cloudflare redirect loop');
-if (!redirects.includes('/product-static/:splat.html') || !redirects.includes('/brand-static/:splat.html')) {
+if (!redirects.includes('/product-static/:splat.html') || !redirects.includes('/brand-static/:splat    200')) {
   fail('_redirects: product or brand HTML rewrite missing');
 }
 if (!home.includes('<link rel="canonical" href="https://dpkmobile.com/"')) fail('index.html: homepage canonical missing');
+const coreRoutes = [
+  ['/', 'index.html'], ['/shop', 'seo-static/shop.html'], ['/phones', 'seo-static/phones.html'],
+  ['/tablets', 'seo-static/tablets.html'], ['/laptops', 'seo-static/laptops.html'],
+  ['/smart-watches', 'seo-static/smart-watches.html'], ['/accessories', 'seo-static/accessories.html'],
+  ['/brands', 'seo-static/brands.html'], ['/about', 'seo-static/about.html'],
+  ['/stores/ja-ela', 'seo-static/stores-ja-ela.html'], ['/stores/kandana', 'seo-static/stores-kandana.html'],
+];
+const snapshot = JSON.parse(await read('catalog-snapshot.json'));
+if (!Array.isArray(snapshot) || snapshot.length < 1) fail('catalog-snapshot.json: product data missing');
+for (const [route, file] of coreRoutes) {
+  const html = await read(file);
+  const canonical = `https://dpkmobile.com${route}`;
+  if (!html.includes(`<link rel="canonical" href="${canonical}"`)) fail(`${file}: canonical does not match public route`);
+  if (!html.includes(`<meta property="og:url" content="${canonical}"`)) fail(`${file}: social URL does not match public route`);
+  if ((html.match(/<h1\b/gi) || []).length !== 1) fail(`${file}: expected one server-rendered H1`);
+  if (!html.includes('<main') || textContent(html).split(/\s+/).length < 100) fail(`${file}: server-rendered page content is too short`);
+  if ((html.match(/<a\b[^>]*href="\//gi) || []).length < 10) fail(`${file}: internal links missing from initial HTML`);
+  if (html.includes('<div id="root"></div>')) fail(`${file}: empty React root found`);
+  if (html.includes('src="/phonebar-lifestyle.png"')) fail(`${file}: unbundled lifestyle image path`);
+  if (route !== '/' && !redirects.includes(`${route} `)) fail(`_redirects: ${route} rewrite missing`);
+  if (!sitemap.includes(`<loc>${canonical}</loc>`)) fail(`sitemap.xml: missing ${route}`);
+  for (const script of html.matchAll(/<script\s+type="application\/ld\+json">([\s\S]*?)<\/script>/gi)) {
+    try { JSON.parse(script[1]); } catch { fail(`${file}: invalid JSON-LD`); }
+  }
+}
+const publicRoutes = new Set(coreRoutes.map(([route]) => route));
+publicRoutes.add('/cart');
+for (const file of [...coreRoutes.map(([, path]) => path), ...[searchLandingHub, ...searchLandingPages].map((page) => `${page.slug}.html`)]) {
+  const html = await read(file);
+  for (const match of html.matchAll(/<a\b[^>]*\bhref="(\/[^"]*)"/gi)) {
+    const path = match[1].split(/[?#]/)[0];
+    if (publicRoutes.has(path) || !path) continue;
+    const target = path.startsWith('/product/') ? `product-static/${path.slice(9)}.html`
+      : path.startsWith('/brands/') ? `brand-static/${path.slice(8)}` : path.slice(1);
+    try { await stat(resolve(dist, target)); } catch { fail(`${file}: broken internal link ${path}`); }
+  }
+}
 for (const page of [searchLandingHub, ...searchLandingPages]) {
   const location = `<loc>https://dpkmobile.com/${page.slug}.html</loc>`;
   if (!sitemap.includes(location)) fail(`sitemap.xml: missing ${page.slug}.html`);

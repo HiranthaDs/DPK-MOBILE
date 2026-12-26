@@ -4,9 +4,9 @@ import { fetchCatalog, normalizeProductRecord, readCatalogCache } from '../lib/c
 
 const CatalogContext = createContext(null);
 
-export function CatalogProvider({ children }) {
-  const [products, setProducts] = useState([]);
-  const [loading, setLoading] = useState(true);
+export function CatalogProvider({ children, initialProducts = [] }) {
+  const [products, setProducts] = useState(initialProducts);
+  const [loading, setLoading] = useState(initialProducts.length === 0);
   const [refreshing, setRefreshing] = useState(false);
   const [error, setError] = useState('');
   const [source, setSource] = useState('live');
@@ -56,7 +56,7 @@ export function CatalogProvider({ children }) {
     let active = true;
     let liveSucceeded = false;
     let liveFinished = false;
-    const liveRequest = load().then((succeeded) => {
+    const liveRequest = load({ background: initialProducts.length > 0 }).then((succeeded) => {
       liveSucceeded = succeeded;
       return succeeded;
     }).finally(() => {

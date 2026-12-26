@@ -1,4 +1,4 @@
-const BRAND_NAMES = [
+export const BRAND_NAMES = [
   'Apple', 'Samsung', 'Xiaomi', 'Redmi', 'Google', 'OnePlus', 'OPPO', 'vivo',
   'realme', 'HONOR', 'Huawei', 'Nokia', 'Nothing', 'Motorola', 'Sony', 'Spigen', 'JBL',
   'Anker', 'Baseus', 'UGREEN', 'Belkin', 'Soundcore', 'Amazfit', 'Porodo',

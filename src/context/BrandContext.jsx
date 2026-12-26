@@ -42,9 +42,13 @@ function resolveBrand(name, settings = {}, productCount = 0) {
   };
 }
 
-export function BrandProvider({ children }) {
+export function BrandProvider({ children, prerendered = false }) {
   const { products } = useCatalog();
-  const [settings, setSettings] = useState(readSettings);
+  const [settings, setSettings] = useState(() => prerendered ? {} : readSettings());
+
+  useEffect(() => {
+    if (prerendered) setSettings(readSettings());
+  }, [prerendered]);
 
   useEffect(() => {
     const updateFromStorage = (event) => {

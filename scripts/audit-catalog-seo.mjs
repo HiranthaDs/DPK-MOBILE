@@ -1,6 +1,7 @@
 import { readdir, readFile, stat } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { getPricing } from '../src/lib/catalog.js';
+import { BRAND_NAMES, canonicalBrand } from '../src/lib/brands.js';
 import { brandSlug, CACHE_PATH } from './catalog-build-data.mjs';
 
 const ROOT = process.cwd();
@@ -51,7 +52,7 @@ for (const product of products) {
   } catch { fail(`${filename}: invalid JSON-LD`); }
 }
 
-const brands = [...new Set(products.map((product) => product.Brand || 'Other'))];
+const brands = [...new Set([...products.map((product) => canonicalBrand(product.Brand) || 'Other'), ...BRAND_NAMES])];
 const brandFiles = await readdir(resolve(DIST, 'brand-static')).catch(() => []);
 if (brandFiles.length !== brands.length) fail(`expected ${brands.length} brand pages, found ${brandFiles.length}`);
 for (const brand of brands) {
@@ -59,7 +60,9 @@ for (const brand of brands) {
   let html;
   try { html = await readDist(path); } catch { fail(`${path}: missing`); continue; }
   if (!html.includes(`<link rel="canonical" href="https://dpkmobile.com/brands/${brandSlug(brand)}.html">`)) fail(`${path}: canonical mismatch`);
-  if (!html.includes('ItemList')) fail(`${path}: ItemList schema missing`);
+  const hasProducts = products.some((product) => (canonicalBrand(product.Brand) || 'Other') === brand);
+  if (hasProducts && !html.includes('ItemList')) fail(`${path}: ItemList schema missing`);
+  if (!hasProducts && !html.includes('<meta name="robots" content="noindex, follow">')) fail(`${path}: empty brand page must be noindex`);
 }
 
 const iphone18Products = products.filter((product) => /iphone\s*18/i.test(product.Product_Name));

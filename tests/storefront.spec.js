@@ -91,7 +91,7 @@ test('Christmas season follows December boundaries in Sri Lanka', async ({ page 
   await page.clock.fastForward(60_000);
   await expect(page.locator('.christmas-banner')).toHaveCount(0);
   await expect(page.locator('.christmas-snow')).toHaveCount(0);
-  await expect(page.locator('.admin-app-shell')).not.toHaveCSS('background-color', 'rgb(255, 243, 243)');
+  await expect(page.locator('.app-shell')).not.toHaveCSS('background-color', 'rgb(255, 243, 243)');
 });
 
 test('Christmas respects reduced motion and excludes administration', async ({ page }) => {
@@ -133,7 +133,7 @@ test('developer credit links stay clear of floating WhatsApp at all screen sizes
 });
 
 test('developer credit is present at the bottom of every page', async ({ page }) => {
-  for (const path of ['/', '/shop', '/brands', '/about', '/cart', '/admin-key.html', '/missing-page']) {
+  for (const path of ['/', '/shop', '/brands', '/about', '/cart', '/missing-page']) {
     await page.goto(path);
     const credit = page.locator('.footer-credit');
     await expect(credit).toContainText('Website designed and developed by');

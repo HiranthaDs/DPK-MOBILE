@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite",
     "test:analytics": "node --test tests/cloudflare-backend.test.mjs",
-    "build": "node scripts/generate-catalog-seo.mjs && node scripts/generate-search-landings.mjs && node scripts/generate-sitemap.mjs && vite build && node scripts/audit-seo.mjs && node scripts/audit-catalog-seo.mjs",
+    "build": "node scripts/generate-catalog-seo.mjs && node scripts/generate-search-landings.mjs && node scripts/generate-sitemap.mjs && vite build && node scripts/prerender-storefront.mjs && node scripts/audit-seo.mjs && node scripts/audit-catalog-seo.mjs",
     "preview": "vite preview",
     "seo:audit": "node scripts/audit-seo.mjs && node scripts/audit-catalog-seo.mjs",
     "seo:live": "node scripts/check-live-seo.mjs"

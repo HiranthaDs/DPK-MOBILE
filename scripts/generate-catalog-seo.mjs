@@ -1,6 +1,7 @@
 import { mkdir, rm, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { CONFIG } from '../src/config.js';
+import { BRAND_NAMES, canonicalBrand } from '../src/lib/brands.js';
 import { formatPrice, getPricing, optimizeImage } from '../src/lib/catalog.js';
 import { brandSlug, loadBuildCatalog, saveBuildCatalog, validDate } from './catalog-build-data.mjs';
 
@@ -26,7 +27,7 @@ const conditionUrl = (value) => /used|pre.?owned|refurb/i.test(value || '')
   ? 'https://schema.org/UsedCondition' : 'https://schema.org/NewCondition';
 const encodedProductPath = (id) => `/product/${encodeURIComponent(id)}`;
 
-function pageShell({ title, description, canonical, image, schema, body, extraHead = '', scripts = '' }) {
+function pageShell({ title, description, canonical, image, schema, body, robots = 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1', extraHead = '', scripts = '' }) {
   return `<!doctype html>
 <html lang="en-LK">
 <head>
@@ -34,7 +35,7 @@ function pageShell({ title, description, canonical, image, schema, body, extraHe
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>${escapeHtml(title)}</title>
   <meta name="description" content="${escapeHtml(description)}">
-  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="robots" content="${robots}">
   <link rel="canonical" href="${escapeHtml(canonical)}">
   <link rel="alternate" hreflang="en-LK" href="${escapeHtml(canonical)}">
   <link rel="alternate" hreflang="x-default" href="${escapeHtml(canonical)}">
@@ -181,6 +182,20 @@ function productPage(product, allProducts) {
 function brandPage(brand, products) {
   const slug = brandSlug(brand);
   const canonical = `${SITE_URL}/brands/${slug}.html`;
+  if (!products.length) {
+    const title = `${brand} Products | DPK Mobile`;
+    const description = `There are no ${brand} products listed in the DPK Mobile catalog right now. Browse other phones and accessories or contact our Ja-Ela and Kandana team.`;
+    const schema = { '@context': 'https://schema.org', '@graph': [
+      { '@type': 'CollectionPage', name: title, url: canonical, description },
+      { '@type': 'BreadcrumbList', itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
+        { '@type': 'ListItem', position: 2, name: 'Brands', item: `${SITE_URL}/brands` },
+        { '@type': 'ListItem', position: 3, name: brand, item: canonical },
+      ] },
+    ] };
+    const body = `<main><div class="wrap crumbs"><a href="/">Home</a> / <a href="/brands">Brands</a> / ${escapeHtml(brand)}</div><section class="hero"><div class="wrap collection-hero"><h1>${escapeHtml(brand)} products</h1><p class="lede">${escapeHtml(description)}</p><div class="actions" style="justify-content:center"><a class="button primary" href="/shop">Browse current products</a><a class="button light" href="/brands">All brands</a></div></div></section><section class="section alt"><div class="wrap"><h2>Ask our local team</h2><p>Stock changes. Call or message DPK Mobile if you are looking for a specific ${escapeHtml(brand)} model.</p><div class="actions"><a class="button secondary" href="https://wa.me/${CONFIG.whatsapp}">Ask on WhatsApp</a><a class="button light" href="/stores/ja-ela">Ja-Ela branch</a><a class="button light" href="/stores/kandana">Kandana branch</a></div></div></section></main>`;
+    return pageShell({ title: truncate(title, 68), description: truncate(description, 170), canonical, schema, body, robots: 'noindex, follow' });
+  }
   const isApple = slug === 'apple';
   const heading = isApple ? 'Apple iPhones and products in Ja-Ela & Kandana' : `${brand} products in Ja-Ela & Kandana`;
   const description = isApple
@@ -214,10 +229,11 @@ const brands = new Map();
 for (const product of catalog.products) {
   const filename = `${encodeURIComponent(product.Product_ID)}.html`;
   await writeFile(resolve(PRODUCT_DIR, filename), productPage(product, catalog.products), 'utf8');
-  const brand = product.Brand || 'Other';
+  const brand = canonicalBrand(product.Brand) || 'Other';
   if (!brands.has(brand)) brands.set(brand, []);
   brands.get(brand).push(product);
 }
+for (const brand of BRAND_NAMES) if (!brands.has(brand)) brands.set(brand, []);
 for (const [brand, products] of brands) {
   await writeFile(resolve(BRAND_DIR, `${brandSlug(brand)}.html`), brandPage(brand, products), 'utf8');
 }

@@ -1,12 +1,13 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { optimizeImage } from '../src/lib/catalog.js';
+import { canonicalBrand } from '../src/lib/brands.js';
 import { brandSlug, CACHE_PATH, loadBuildCatalog, validDate } from './catalog-build-data.mjs';
 import { searchLandingHub, searchLandingPages } from './search-landing-data.mjs';
 
 const ROOT = process.cwd();
 const SITE_URL = 'https://dpkmobile.com';
-const CONTENT_LAST_MODIFIED = '2026-11-21';
+const CONTENT_LAST_MODIFIED = '2026-12-26';
 
 const corePages = [
   ['/', '1.0', 'daily'],
@@ -39,17 +40,20 @@ function xmlEscape(value) {
 }
 
 const products = await catalogFromBuild();
-const today = new Date().toISOString().slice(0, 10);
+const productLastmod = (product) => [product.Timestamp, product.Timestampup].map(validDate).filter(Boolean).sort().at(-1) || '';
 const urls = corePages.map(([path, priority, changefreq, lastmod, image]) => ({
   path, priority, changefreq, lastmod: lastmod || CONTENT_LAST_MODIFIED, image,
 }));
-const brands = [...new Set(products.map((product) => product.Brand).filter(Boolean))];
-brands.forEach((brand) => urls.push({ path: `/brands/${encodeURIComponent(brandSlug(brand))}.html`, priority: '.7', changefreq: 'daily', lastmod: today }));
+const brands = [...new Set(products.map((product) => canonicalBrand(product.Brand)).filter(Boolean))];
+brands.forEach((brand) => urls.push({
+  path: `/brands/${encodeURIComponent(brandSlug(brand))}.html`, priority: '.7', changefreq: 'daily',
+  lastmod: products.filter((product) => canonicalBrand(product.Brand) === brand).map(productLastmod).filter(Boolean).sort().at(-1) || '',
+}));
 products.forEach((product) => urls.push({
   path: `/product/${encodeURIComponent(product.Product_ID)}`,
   priority: '.7',
   changefreq: 'daily',
-  lastmod: validDate(product.Timestamp || product.Timestampup) || today,
+  lastmod: productLastmod(product),
   image: product.Image_URL1 ? { src: optimizeImage(product.Image_URL1), caption: `${product.Product_Name} at DPK Mobile` } : null,
 }));
 
@@ -62,7 +66,7 @@ ${unique.map((entry) => `  <url>
       <image:loc>${xmlEscape(new URL(entry.image.src, SITE_URL).href)}</image:loc>
       <image:caption>${xmlEscape(entry.image.caption)}</image:caption>
     </image:image>
-    ` : ''}<lastmod>${entry.lastmod}</lastmod>
+    ` : ''}${entry.lastmod ? `<lastmod>${entry.lastmod}</lastmod>` : ''}
     <changefreq>${entry.changefreq}</changefreq>
     <priority>${entry.priority}</priority>
   </url>`).join('\n')}

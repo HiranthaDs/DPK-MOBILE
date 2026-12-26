@@ -34,7 +34,7 @@ export default function Catalog() {
   const { brandSlug: routeSlug } = useParams();
   const [params, setParams] = useSearchParams();
   const [filtersOpen, setFiltersOpen] = useState(false);
-  const [isMobile, setIsMobile] = useState(() => window.matchMedia('(max-width: 640px)').matches);
+  const [isMobile, setIsMobile] = useState(false);
   const filterDialogRef = useRef(null);
   const filterTriggerRef = useRef(null);
   const availableBrands = useMemo(() => getCatalogBrands(brands), [brands]);

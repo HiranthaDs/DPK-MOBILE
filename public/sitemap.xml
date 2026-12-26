@@ -2,67 +2,67 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://dpkmobile.com/</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://dpkmobile.com/phones</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>daily</changefreq>
     <priority>.9</priority>
   </url>
   <url>
     <loc>https://dpkmobile.com/accessories</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>daily</changefreq>
     <priority>.9</priority>
   </url>
   <url>
     <loc>https://dpkmobile.com/tablets</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>daily</changefreq>
     <priority>.8</priority>
   </url>
   <url>
     <loc>https://dpkmobile.com/laptops</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>daily</changefreq>
     <priority>.8</priority>
   </url>
   <url>
     <loc>https://dpkmobile.com/smart-watches</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>daily</changefreq>
     <priority>.8</priority>
   </url>
   <url>
     <loc>https://dpkmobile.com/brands</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>.8</priority>
   </url>
   <url>
     <loc>https://dpkmobile.com/stores/ja-ela</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>.9</priority>
   </url>
   <url>
     <loc>https://dpkmobile.com/stores/kandana</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>.9</priority>
   </url>
   <url>
     <loc>https://dpkmobile.com/about</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>.7</priority>
   </url>
   <url>
     <loc>https://dpkmobile.com/shop</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>daily</changefreq>
     <priority>.8</priority>
   </url>
@@ -258,25 +258,31 @@
   </url>
   <url>
     <loc>https://dpkmobile.com/brands/apple.html</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-11-20</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>.7</priority>
+  </url>
+  <url>
+    <loc>https://dpkmobile.com/brands/aspor.html</loc>
+    <lastmod>2026-11-25</lastmod>
     <changefreq>daily</changefreq>
     <priority>.7</priority>
   </url>
   <url>
     <loc>https://dpkmobile.com/brands/wiwu.html</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-11-25</lastmod>
     <changefreq>daily</changefreq>
     <priority>.7</priority>
   </url>
   <url>
     <loc>https://dpkmobile.com/brands/oppo.html</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>daily</changefreq>
     <priority>.7</priority>
   </url>
   <url>
     <loc>https://dpkmobile.com/brands/anker.html</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>daily</changefreq>
     <priority>.7</priority>
   </url>
@@ -287,74 +293,26 @@
     <priority>.7</priority>
   </url>
   <url>
-    <loc>https://dpkmobile.com/brands/aspor.html</loc>
-    <lastmod>2026-11-21</lastmod>
+    <loc>https://dpkmobile.com/brands/lito.html</loc>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>daily</changefreq>
     <priority>.7</priority>
   </url>
   <url>
-    <loc>https://dpkmobile.com/brands/lito.html</loc>
-    <lastmod>2026-11-21</lastmod>
+    <loc>https://dpkmobile.com/brands/xiaomi.html</loc>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>daily</changefreq>
     <priority>.7</priority>
   </url>
   <url>
     <loc>https://dpkmobile.com/brands/lenovo.html</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>daily</changefreq>
     <priority>.7</priority>
   </url>
   <url>
     <loc>https://dpkmobile.com/brands/baseus.html</loc>
-    <lastmod>2026-11-21</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>.7</priority>
-  </url>
-  <url>
-    <loc>https://dpkmobile.com/brands/mi.html</loc>
-    <lastmod>2026-11-21</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>.7</priority>
-  </url>
-  <url>
-    <loc>https://dpkmobile.com/brands/seagate.html</loc>
-    <lastmod>2026-11-21</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>.7</priority>
-  </url>
-  <url>
-    <loc>https://dpkmobile.com/brands/dji.html</loc>
-    <lastmod>2026-11-21</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>.7</priority>
-  </url>
-  <url>
-    <loc>https://dpkmobile.com/brands/remax.html</loc>
-    <lastmod>2026-11-21</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>.7</priority>
-  </url>
-  <url>
-    <loc>https://dpkmobile.com/brands/realme.html</loc>
-    <lastmod>2026-11-21</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>.7</priority>
-  </url>
-  <url>
-    <loc>https://dpkmobile.com/brands/kxd.html</loc>
-    <lastmod>2026-11-21</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>.7</priority>
-  </url>
-  <url>
-    <loc>https://dpkmobile.com/brands/samsung.html</loc>
-    <lastmod>2026-11-21</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>.7</priority>
-  </url>
-  <url>
-    <loc>https://dpkmobile.com/brands/celebrat.html</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>daily</changefreq>
     <priority>.7</priority>
   </url>
@@ -365,44 +323,38 @@
     <priority>.7</priority>
   </url>
   <url>
-    <loc>https://dpkmobile.com/brands/honor.html</loc>
-    <lastmod>2026-11-21</lastmod>
+    <loc>https://dpkmobile.com/brands/seagate.html</loc>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>daily</changefreq>
     <priority>.7</priority>
   </url>
   <url>
-    <loc>https://dpkmobile.com/brands/nubia.html</loc>
-    <lastmod>2026-11-21</lastmod>
+    <loc>https://dpkmobile.com/brands/dji.html</loc>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>daily</changefreq>
     <priority>.7</priority>
   </url>
   <url>
-    <loc>https://dpkmobile.com/brands/zte.html</loc>
-    <lastmod>2026-11-21</lastmod>
+    <loc>https://dpkmobile.com/brands/remax.html</loc>
+    <lastmod>2026-11-22</lastmod>
     <changefreq>daily</changefreq>
     <priority>.7</priority>
   </url>
   <url>
-    <loc>https://dpkmobile.com/brands/nokia.html</loc>
-    <lastmod>2026-11-21</lastmod>
+    <loc>https://dpkmobile.com/brands/realme.html</loc>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>daily</changefreq>
     <priority>.7</priority>
   </url>
   <url>
-    <loc>https://dpkmobile.com/brands/softlogic.html</loc>
-    <lastmod>2026-11-21</lastmod>
+    <loc>https://dpkmobile.com/brands/kxd.html</loc>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>daily</changefreq>
     <priority>.7</priority>
   </url>
   <url>
-    <loc>https://dpkmobile.com/brands/mtel.html</loc>
-    <lastmod>2026-11-21</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>.7</priority>
-  </url>
-  <url>
-    <loc>https://dpkmobile.com/brands/alcatel.html</loc>
-    <lastmod>2026-11-21</lastmod>
+    <loc>https://dpkmobile.com/brands/samsung.html</loc>
+    <lastmod>2026-11-22</lastmod>
     <changefreq>daily</changefreq>
     <priority>.7</priority>
   </url>
@@ -413,56 +365,104 @@
     <priority>.7</priority>
   </url>
   <url>
+    <loc>https://dpkmobile.com/brands/celebrat.html</loc>
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>.7</priority>
+  </url>
+  <url>
+    <loc>https://dpkmobile.com/brands/honor.html</loc>
+    <lastmod>2026-11-09</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>.7</priority>
+  </url>
+  <url>
+    <loc>https://dpkmobile.com/brands/nubia.html</loc>
+    <lastmod>2026-10-25</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>.7</priority>
+  </url>
+  <url>
+    <loc>https://dpkmobile.com/brands/zte.html</loc>
+    <lastmod>2026-10-25</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>.7</priority>
+  </url>
+  <url>
+    <loc>https://dpkmobile.com/brands/nokia.html</loc>
+    <lastmod>2026-10-26</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>.7</priority>
+  </url>
+  <url>
+    <loc>https://dpkmobile.com/brands/softlogic.html</loc>
+    <lastmod>2026-10-26</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>.7</priority>
+  </url>
+  <url>
+    <loc>https://dpkmobile.com/brands/mtel.html</loc>
+    <lastmod>2026-10-26</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>.7</priority>
+  </url>
+  <url>
+    <loc>https://dpkmobile.com/brands/alcatel.html</loc>
+    <lastmod>2026-10-26</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>.7</priority>
+  </url>
+  <url>
     <loc>https://dpkmobile.com/brands/motorola.html</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-10-26</lastmod>
     <changefreq>daily</changefreq>
     <priority>.7</priority>
   </url>
   <url>
     <loc>https://dpkmobile.com/brands/blackview.html</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-10-26</lastmod>
     <changefreq>daily</changefreq>
     <priority>.7</priority>
   </url>
   <url>
     <loc>https://dpkmobile.com/brands/greentel.html</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-10-26</lastmod>
     <changefreq>daily</changefreq>
     <priority>.7</priority>
   </url>
   <url>
     <loc>https://dpkmobile.com/brands/jbl.html</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-11-20</lastmod>
     <changefreq>daily</changefreq>
     <priority>.7</priority>
   </url>
   <url>
     <loc>https://dpkmobile.com/brands/sandisk.html</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-11-06</lastmod>
     <changefreq>daily</changefreq>
     <priority>.7</priority>
   </url>
   <url>
     <loc>https://dpkmobile.com/brands/kingston.html</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-11-07</lastmod>
     <changefreq>daily</changefreq>
     <priority>.7</priority>
   </url>
   <url>
     <loc>https://dpkmobile.com/brands/romoss.html</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-11-22</lastmod>
     <changefreq>daily</changefreq>
     <priority>.7</priority>
   </url>
   <url>
     <loc>https://dpkmobile.com/brands/redmi.html</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-11-12</lastmod>
     <changefreq>daily</changefreq>
     <priority>.7</priority>
   </url>
   <url>
     <loc>https://dpkmobile.com/brands/sony.html</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-11-12</lastmod>
     <changefreq>daily</changefreq>
     <priority>.7</priority>
   </url>
@@ -477,12 +477,42 @@
     <priority>.7</priority>
   </url>
   <url>
+    <loc>https://dpkmobile.com/product/PRD008</loc>
+    <image:image>
+      <image:loc>https://drive.google.com/thumbnail?id=1y8sgDT2jgrwUYEBK9J3RNIkmf2PL6e8p&amp;sz=w1200</image:loc>
+      <image:caption>ASPOR A522 Magnetic Wireless Charging Car Bracket at DPK Mobile</image:caption>
+    </image:image>
+    <lastmod>2026-11-22</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>.7</priority>
+  </url>
+  <url>
+    <loc>https://dpkmobile.com/product/PRD009</loc>
+    <image:image>
+      <image:loc>https://drive.google.com/thumbnail?id=10IfvnMCdGqEdIKIF_kKYuS4aiDwrfAI6&amp;sz=w1200</image:loc>
+      <image:caption>ASPOR A570 Car Bracket at DPK Mobile</image:caption>
+    </image:image>
+    <lastmod>2026-11-22</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>.7</priority>
+  </url>
+  <url>
     <loc>https://dpkmobile.com/product/PRD010</loc>
     <image:image>
       <image:loc>https://drive.google.com/thumbnail?id=1Nicdo_OCRqu5xQuDqdekswS2EZ9IrA_N&amp;sz=w1200</image:loc>
-      <image:caption>WiWU Thunder Wireless Speaker at DPK Mobile</image:caption>
+      <image:caption>WiWU H7 Thunder Wireless Speaker at DPK Mobile</image:caption>
     </image:image>
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>.7</priority>
+  </url>
+  <url>
+    <loc>https://dpkmobile.com/product/PRD015</loc>
+    <image:image>
+      <image:loc>https://drive.google.com/thumbnail?id=1kTnIOF36VTHNnspJfGbvnFKjM_JC9TaM&amp;sz=w1200</image:loc>
+      <image:caption>ASPOR A272 HDMI to HDMI Digital HD Cable at DPK Mobile</image:caption>
+    </image:image>
+    <lastmod>2026-11-21</lastmod>
     <changefreq>daily</changefreq>
     <priority>.7</priority>
   </url>
@@ -507,6 +537,26 @@
     <priority>.7</priority>
   </url>
   <url>
+    <loc>https://dpkmobile.com/product/PRD022</loc>
+    <image:image>
+      <image:loc>https://drive.google.com/thumbnail?id=1maknKT1rBGXQo7Z_MDWxg47drnaJeBjK&amp;sz=w1200</image:loc>
+      <image:caption>ASPOR A259 RGB Gaming Headphone at DPK Mobile</image:caption>
+    </image:image>
+    <lastmod>2026-11-22</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>.7</priority>
+  </url>
+  <url>
+    <loc>https://dpkmobile.com/product/PRD023</loc>
+    <image:image>
+      <image:loc>https://drive.google.com/thumbnail?id=1IaQv-OUQfJEa1GKQ68Ckjjy03474rTSY&amp;sz=w1200</image:loc>
+      <image:caption>ASPOR AMF833 Mobile WiFi at DPK Mobile</image:caption>
+    </image:image>
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>.7</priority>
+  </url>
+  <url>
     <loc>https://dpkmobile.com/product/PRD024</loc>
     <image:image>
       <image:loc>https://drive.google.com/thumbnail?id=1OAk2bbhIVmCZlPJApuE9uXzmcVF0R3tM&amp;sz=w1200</image:loc>
@@ -517,12 +567,32 @@
     <priority>.7</priority>
   </url>
   <url>
+    <loc>https://dpkmobile.com/product/PRD025</loc>
+    <image:image>
+      <image:loc>https://drive.google.com/thumbnail?id=15gfbE5tC5wLPYQ2rnG9vdiY2OYDL32yq&amp;sz=w1200</image:loc>
+      <image:caption>ASPOR A706 Riding Bracket at DPK Mobile</image:caption>
+    </image:image>
+    <lastmod>2026-11-22</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>.7</priority>
+  </url>
+  <url>
     <loc>https://dpkmobile.com/product/PRD026</loc>
     <image:image>
       <image:loc>https://drive.google.com/thumbnail?id=1RaAMlRsCfwyVNxqdkC3CYx3T9oJ-hx06&amp;sz=w1200</image:loc>
       <image:caption>UGREEN 10000mAh Magnetic Power Bank at DPK Mobile</image:caption>
     </image:image>
     <lastmod>2026-11-20</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>.7</priority>
+  </url>
+  <url>
+    <loc>https://dpkmobile.com/product/PRD027</loc>
+    <image:image>
+      <image:loc>https://drive.google.com/thumbnail?id=1hrJwrG87u4zVrxx1HJX3gUgdYEnMfQIb&amp;sz=w1200</image:loc>
+      <image:caption>ASPOR A096 Lightning Cable at DPK Mobile</image:caption>
+    </image:image>
+    <lastmod>2026-11-22</lastmod>
     <changefreq>daily</changefreq>
     <priority>.7</priority>
   </url>
@@ -547,12 +617,42 @@
     <priority>.7</priority>
   </url>
   <url>
+    <loc>https://dpkmobile.com/product/PRD030</loc>
+    <image:image>
+      <image:loc>https://drive.google.com/thumbnail?id=1L1NT2lzV_BWtEPISqsKFgBVxlJPdWdNb&amp;sz=w1200</image:loc>
+      <image:caption>ASPOR A665 Wireless Speaker at DPK Mobile</image:caption>
+    </image:image>
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>.7</priority>
+  </url>
+  <url>
+    <loc>https://dpkmobile.com/product/PRD031</loc>
+    <image:image>
+      <image:loc>https://drive.google.com/thumbnail?id=1n09i6n1lSTS47x-liXPrtAxCeBWp6Kl4&amp;sz=w1200</image:loc>
+      <image:caption>ASPOR A235 3.5MM Stereo Earphone at DPK Mobile</image:caption>
+    </image:image>
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>.7</priority>
+  </url>
+  <url>
     <loc>https://dpkmobile.com/product/PRD032</loc>
     <image:image>
       <image:loc>https://drive.google.com/thumbnail?id=1vhMmBszzBjlQ6NSBbeXmo8g5djp_BVsW&amp;sz=w1200</image:loc>
       <image:caption>ASPOR A301 PD 20000mAh 22.5W Fast Charging Power Bank at DPK Mobile</image:caption>
     </image:image>
     <lastmod>2026-11-20</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>.7</priority>
+  </url>
+  <url>
+    <loc>https://dpkmobile.com/product/PRD033</loc>
+    <image:image>
+      <image:loc>https://drive.google.com/thumbnail?id=1_KNRKRrCXDwUhQacrL1rlIiJOrWnDlla&amp;sz=w1200</image:loc>
+      <image:caption>UGREEN DVI-D to VGA Active Converter at DPK Mobile</image:caption>
+    </image:image>
+    <lastmod>2026-11-21</lastmod>
     <changefreq>daily</changefreq>
     <priority>.7</priority>
   </url>
@@ -567,6 +667,16 @@
     <priority>.7</priority>
   </url>
   <url>
+    <loc>https://dpkmobile.com/product/PRD035</loc>
+    <image:image>
+      <image:loc>https://drive.google.com/thumbnail?id=1ClWFJdAZ-Nl4aHyKIZGeTab_Qt9XeQlg&amp;sz=w1200</image:loc>
+      <image:caption>ASPOR A212 Wired Earphone at DPK Mobile</image:caption>
+    </image:image>
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>.7</priority>
+  </url>
+  <url>
     <loc>https://dpkmobile.com/product/PRD036</loc>
     <image:image>
       <image:loc>https://drive.google.com/thumbnail?id=1c6SAWL0m4adToijF5doSlbHkzb2NYMbQ&amp;sz=w1200</image:loc>
@@ -577,12 +687,42 @@
     <priority>.7</priority>
   </url>
   <url>
+    <loc>https://dpkmobile.com/product/PRD037</loc>
+    <image:image>
+      <image:loc>https://drive.google.com/thumbnail?id=1_pj53eibpG_d4JDankjmby5fnVcP3k3l&amp;sz=w1200</image:loc>
+      <image:caption>MI USB Type-C Cable (100cm) at DPK Mobile</image:caption>
+    </image:image>
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>.7</priority>
+  </url>
+  <url>
+    <loc>https://dpkmobile.com/product/PRD049</loc>
+    <image:image>
+      <image:loc>https://drive.google.com/thumbnail?id=1ItsD0ZHiOXEE932rBIHQs_zSTvQD0_Wy&amp;sz=w1200</image:loc>
+      <image:caption>ASPOR A025 100W USB-C to USB-C Aluminum Alloy Cable at DPK Mobile</image:caption>
+    </image:image>
+    <lastmod>2026-11-22</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>.7</priority>
+  </url>
+  <url>
     <loc>https://dpkmobile.com/product/PRD039</loc>
     <image:image>
       <image:loc>https://drive.google.com/thumbnail?id=1tXrOmrAfaIj5Zr0PfR1x_WXkgLsWWQ4g&amp;sz=w1200</image:loc>
       <image:caption>Lenovo thinkplus LivePods LP3 at DPK Mobile</image:caption>
     </image:image>
     <lastmod>2026-11-20</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>.7</priority>
+  </url>
+  <url>
+    <loc>https://dpkmobile.com/product/PRD040</loc>
+    <image:image>
+      <image:loc>https://drive.google.com/thumbnail?id=1qXru6Y8ZfgQ1itYBDNwC8JsN8gejPV11&amp;sz=w1200</image:loc>
+      <image:caption>UGREEN 18W USB Fast Charger at DPK Mobile</image:caption>
+    </image:image>
+    <lastmod>2026-11-21</lastmod>
     <changefreq>daily</changefreq>
     <priority>.7</priority>
   </url>
@@ -607,12 +747,32 @@
     <priority>.7</priority>
   </url>
   <url>
+    <loc>https://dpkmobile.com/product/PRD043</loc>
+    <image:image>
+      <image:loc>https://drive.google.com/thumbnail?id=1g1kTtYa6MS7wHeZW6rZLKu03iUndth3q&amp;sz=w1200</image:loc>
+      <image:caption>ASPOR A755 Portable Fan at DPK Mobile</image:caption>
+    </image:image>
+    <lastmod>2026-11-22</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>.7</priority>
+  </url>
+  <url>
     <loc>https://dpkmobile.com/product/PRD046</loc>
     <image:image>
       <image:loc>https://drive.google.com/thumbnail?id=1pHCV9d9M_3cbTtQE1WrmrFrdyHqhzHZx&amp;sz=w1200</image:loc>
       <image:caption>Baseus Eli Sport 1 at DPK Mobile</image:caption>
     </image:image>
     <lastmod>2026-11-20</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>.7</priority>
+  </url>
+  <url>
+    <loc>https://dpkmobile.com/product/PRD047</loc>
+    <image:image>
+      <image:loc>https://drive.google.com/thumbnail?id=1M9HfmdeBwXc5t-MX3O8NOrKd4ECcsU1M&amp;sz=w1200</image:loc>
+      <image:caption>ASPOR A920 95W Car Charger at DPK Mobile</image:caption>
+    </image:image>
+    <lastmod>2026-11-22</lastmod>
     <changefreq>daily</changefreq>
     <priority>.7</priority>
   </url>
@@ -627,12 +787,52 @@
     <priority>.7</priority>
   </url>
   <url>
+    <loc>https://dpkmobile.com/product/def596a9-a2f5-48df-9780-2110a1eb178c</loc>
+    <image:image>
+      <image:loc>https://drive.google.com/thumbnail?id=1HmAkBze8WxyS7P4JxWjfMtCkCNpTLDYC&amp;sz=w1200</image:loc>
+      <image:caption>ASPOR A810 COMBO 30W Power Adapter at DPK Mobile</image:caption>
+    </image:image>
+    <lastmod>2026-11-21</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>.7</priority>
+  </url>
+  <url>
     <loc>https://dpkmobile.com/product/69696f7d-3bd3-450f-8e7d-d5a800c6a829</loc>
     <image:image>
       <image:loc>https://drive.google.com/thumbnail?id=1S-Vwn8Mus7a2oAI62Adnl-x3r5BFvqsO&amp;sz=w1200</image:loc>
       <image:caption>ASPOR A361 10000mAh Dual USB-C 33W Fast Charging Power Bank at DPK Mobile</image:caption>
     </image:image>
     <lastmod>2026-11-20</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>.7</priority>
+  </url>
+  <url>
+    <loc>https://dpkmobile.com/product/00bafe68-89c9-4613-9d17-c37372f5cadc</loc>
+    <image:image>
+      <image:loc>https://drive.google.com/thumbnail?id=1LPJkeES-8b6ljBA8srWCXnxW59HwSxvS&amp;sz=w1200</image:loc>
+      <image:caption>ASPOR A271 USB-C to HDMI Digital HD Cable at DPK Mobile</image:caption>
+    </image:image>
+    <lastmod>2026-11-21</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>.7</priority>
+  </url>
+  <url>
+    <loc>https://dpkmobile.com/product/f26e2e6e-a2fd-4e33-9297-f38e6b171657</loc>
+    <image:image>
+      <image:loc>https://drive.google.com/thumbnail?id=1tBoKPjZ0y37GaFo-VOYEVjoTbQIH1i5P&amp;sz=w1200</image:loc>
+      <image:caption>ASPOR A852 GaN PD 45W Mini Charger at DPK Mobile</image:caption>
+    </image:image>
+    <lastmod>2026-11-21</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>.7</priority>
+  </url>
+  <url>
+    <loc>https://dpkmobile.com/product/4e245f37-c0d6-4b6c-8e99-62a4c26e69a0</loc>
+    <image:image>
+      <image:loc>https://drive.google.com/thumbnail?id=1EmlYGatVJj5NGk3Z8q_W_KIzVgKwr81Z&amp;sz=w1200</image:loc>
+      <image:caption>ASPOR A808 20W Power Adapter (UK) at DPK Mobile</image:caption>
+    </image:image>
+    <lastmod>2026-11-22</lastmod>
     <changefreq>daily</changefreq>
     <priority>.7</priority>
   </url>
@@ -747,6 +947,16 @@
     <priority>.7</priority>
   </url>
   <url>
+    <loc>https://dpkmobile.com/product/a5502e4b-4e8a-4822-addf-966681f322c7</loc>
+    <image:image>
+      <image:loc>https://drive.google.com/thumbnail?id=1_z8gFkg4Ek77Ug8ibMeogEuQ7-j0gTSh&amp;sz=w1200</image:loc>
+      <image:caption>ASPOR A653 Clip-On Earphone at DPK Mobile</image:caption>
+    </image:image>
+    <lastmod>2026-11-22</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>.7</priority>
+  </url>
+  <url>
     <loc>https://dpkmobile.com/product/7932951e-772d-45a1-9705-b6a9db86e964</loc>
     <image:image>
       <image:loc>https://drive.google.com/thumbnail?id=1y1mC0QWInLQVWNpar_m66FxgiH7TpJUf&amp;sz=w1200</image:loc>
@@ -797,12 +1007,32 @@
     <priority>.7</priority>
   </url>
   <url>
+    <loc>https://dpkmobile.com/product/10978604-18f6-49ce-820e-b04df99786af</loc>
+    <image:image>
+      <image:loc>https://drive.google.com/thumbnail?id=1_GZG5wRPaL2xdcKTmo4oF3CkyHR3RR3J&amp;sz=w1200</image:loc>
+      <image:caption>REMAXBOX War Drum Speaker at DPK Mobile</image:caption>
+    </image:image>
+    <lastmod>2026-11-22</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>.7</priority>
+  </url>
+  <url>
     <loc>https://dpkmobile.com/product/6d485ef4-eceb-4985-b9d2-4d0ae235f3ea</loc>
     <image:image>
       <image:loc>https://drive.google.com/thumbnail?id=1Yco7M02bGaVAWOXJ_W3lZR6lZ_a-Tlmb&amp;sz=w1200</image:loc>
       <image:caption>Samsung Galaxy A37 5G at DPK Mobile</image:caption>
     </image:image>
     <lastmod>2026-10-25</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>.7</priority>
+  </url>
+  <url>
+    <loc>https://dpkmobile.com/product/fa1fc6b8-2a77-42cf-85e0-b6d91ff207bb</loc>
+    <image:image>
+      <image:loc>https://drive.google.com/thumbnail?id=1b4paspPHcTjzEPhxU4FTRPfc1tOTTzqY&amp;sz=w1200</image:loc>
+      <image:caption>ASPOR AC-26 3.1A Lightning Cable at DPK Mobile</image:caption>
+    </image:image>
+    <lastmod>2026-11-22</lastmod>
     <changefreq>daily</changefreq>
     <priority>.7</priority>
   </url>
@@ -827,12 +1057,32 @@
     <priority>.7</priority>
   </url>
   <url>
+    <loc>https://dpkmobile.com/product/9674184c-2253-4b47-95ec-c140ddfa9177</loc>
+    <image:image>
+      <image:loc>https://drive.google.com/thumbnail?id=1qxpC6i6MLh8FEHBLDqsqh8UDKNOt6OmK&amp;sz=w1200</image:loc>
+      <image:caption>WiWU H5 Thunder Thunder Wireless Speaker at DPK Mobile</image:caption>
+    </image:image>
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>.7</priority>
+  </url>
+  <url>
     <loc>https://dpkmobile.com/product/ef5132d8-8cec-4e62-81d6-50310a5514b8</loc>
     <image:image>
       <image:loc>https://drive.google.com/thumbnail?id=1tbtWdc5q7vy5GgHhRK7dr-LGUeJk02DX&amp;sz=w1200</image:loc>
       <image:caption>Samsung Galaxy S26 Ultra at DPK Mobile</image:caption>
     </image:image>
     <lastmod>2026-10-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>.7</priority>
+  </url>
+  <url>
+    <loc>https://dpkmobile.com/product/72bea64e-b6eb-45a6-917f-d5fbffcc0702</loc>
+    <image:image>
+      <image:loc>https://drive.google.com/thumbnail?id=1DXjZ8N08a30heVgs-T4zr8vi4AH_jfRJ&amp;sz=w1200</image:loc>
+      <image:caption>ASPOR AC56 27W USB-C to Lightning Cable at DPK Mobile</image:caption>
+    </image:image>
+    <lastmod>2026-11-22</lastmod>
     <changefreq>daily</changefreq>
     <priority>.7</priority>
   </url>
@@ -857,6 +1107,36 @@
     <priority>.7</priority>
   </url>
   <url>
+    <loc>https://dpkmobile.com/product/9079cc8a-dc32-4a34-a8c0-98a70f164ccf</loc>
+    <image:image>
+      <image:loc>https://drive.google.com/thumbnail?id=1HpNLLNB1ocsfT6L4qcZCpNEZ4Z3u105h&amp;sz=w1200</image:loc>
+      <image:caption>ASPOR A886 GaN PD 65W Universal Travel Adapter at DPK Mobile</image:caption>
+    </image:image>
+    <lastmod>2026-11-21</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>.7</priority>
+  </url>
+  <url>
+    <loc>https://dpkmobile.com/product/49ac04ad-97f3-4042-a8cd-6067eb92ad63</loc>
+    <image:image>
+      <image:loc>https://drive.google.com/thumbnail?id=10ddmQX7UXeNEE6rp2X6b8ftfndqFkUIV&amp;sz=w1200</image:loc>
+      <image:caption>OnePlus SUPERVOOC 120W Power Adapter at DPK Mobile</image:caption>
+    </image:image>
+    <lastmod>2026-11-21</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>.7</priority>
+  </url>
+  <url>
+    <loc>https://dpkmobile.com/product/5ba7597c-91bf-4768-b888-22c3e34bc2a8</loc>
+    <image:image>
+      <image:loc>https://drive.google.com/thumbnail?id=1ZDIdnjxE-3XZ-yvppkJfCo0WhS8XEj6k&amp;sz=w1200</image:loc>
+      <image:caption>OnePlus SUPERVOOC 100W Power Adapter (Kit) at DPK Mobile</image:caption>
+    </image:image>
+    <lastmod>2026-11-21</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>.7</priority>
+  </url>
+  <url>
     <loc>https://dpkmobile.com/product/51213093-76df-41e6-897f-2b992b9e8a46</loc>
     <image:image>
       <image:loc>https://drive.google.com/thumbnail?id=1t2GgO04GqRBF3JIgTsurcKvQRbibQm87&amp;sz=w1200</image:loc>
@@ -867,12 +1147,22 @@
     <priority>.7</priority>
   </url>
   <url>
+    <loc>https://dpkmobile.com/product/a25a35b1-f5d4-41a6-9d92-7207817fd036</loc>
+    <image:image>
+      <image:loc>https://drive.google.com/thumbnail?id=1uUDoQCoXE2LWaIpbG5w1WmHIcEULuqi8&amp;sz=w1200</image:loc>
+      <image:caption>ASPOR A976 Fast 30W Stars Car Charger at DPK Mobile</image:caption>
+    </image:image>
+    <lastmod>2026-11-22</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>.7</priority>
+  </url>
+  <url>
     <loc>https://dpkmobile.com/product/43cbd418-bb25-4fa9-8b95-be0d60dbcd00</loc>
     <image:image>
       <image:loc>https://drive.google.com/thumbnail?id=117aWz93sznvG2BNXBiTF0-O04PejAmCe&amp;sz=w1200</image:loc>
       <image:caption>ASPOR A618 Wireless Headset at DPK Mobile</image:caption>
     </image:image>
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2026-11-25</lastmod>
     <changefreq>daily</changefreq>
     <priority>.7</priority>
   </url>
@@ -882,7 +1172,7 @@
       <image:loc>https://drive.google.com/thumbnail?id=1yZdnNM3a9gEWXuoCwpy4rTa5Gzf9L9w6&amp;sz=w1200</image:loc>
       <image:caption>Celebrat A47 Wireless Headset at DPK Mobile</image:caption>
     </image:image>
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2026-11-25</lastmod>
     <changefreq>daily</changefreq>
     <priority>.7</priority>
   </url>
@@ -903,6 +1193,16 @@
       <image:caption>ASPOR A310 10000mAh 100W Super Charging Power Bank at DPK Mobile</image:caption>
     </image:image>
     <lastmod>2026-11-20</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>.7</priority>
+  </url>
+  <url>
+    <loc>https://dpkmobile.com/product/c18a2cc0-46ee-4943-b390-a6bc2bed59a3</loc>
+    <image:image>
+      <image:loc>https://drive.google.com/thumbnail?id=1ubH9pXdWGuBDPV-lSc2WoKZ3j71-nG_Y&amp;sz=w1200</image:loc>
+      <image:caption>ASPOR A207 BassHead Earphone at DPK Mobile</image:caption>
+    </image:image>
+    <lastmod>2026-11-25</lastmod>
     <changefreq>daily</changefreq>
     <priority>.7</priority>
   </url>
@@ -967,12 +1267,32 @@
     <priority>.7</priority>
   </url>
   <url>
+    <loc>https://dpkmobile.com/product/db1868cc-0119-4764-ad2e-feaa7a8eb0ae</loc>
+    <image:image>
+      <image:loc>https://drive.google.com/thumbnail?id=11DM9xnHjWfTSlvnRAUL24_96UgnLFbci&amp;sz=w1200</image:loc>
+      <image:caption>ASPOR A120  2.4A USB-C Cable at DPK Mobile</image:caption>
+    </image:image>
+    <lastmod>2026-11-22</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>.7</priority>
+  </url>
+  <url>
     <loc>https://dpkmobile.com/product/90e48b08-23e1-438a-b2aa-7fb798696e84</loc>
     <image:image>
       <image:loc>https://drive.google.com/thumbnail?id=1aoY58Q50Irid05PST5Vs14p8fu27Lshr&amp;sz=w1200</image:loc>
       <image:caption>ASPOR A389 10000mAh 20W Magnetic Fast Charging Power Bank at DPK Mobile</image:caption>
     </image:image>
     <lastmod>2026-11-20</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>.7</priority>
+  </url>
+  <url>
+    <loc>https://dpkmobile.com/product/1310cd81-ee2e-4925-99ad-0fb60b4cc154</loc>
+    <image:image>
+      <image:loc>https://drive.google.com/thumbnail?id=1rAUFvP45jsFNgiHLA1I2YIUX_R3Bx-aV&amp;sz=w1200</image:loc>
+      <image:caption>ASPOR A810 30W Power Adapter at DPK Mobile</image:caption>
+    </image:image>
+    <lastmod>2026-11-21</lastmod>
     <changefreq>daily</changefreq>
     <priority>.7</priority>
   </url>
@@ -992,7 +1312,7 @@
       <image:loc>https://drive.google.com/thumbnail?id=17GdhOYiilBNnCOnp6Km1g9CsOUOh4VpS&amp;sz=w1200</image:loc>
       <image:caption>Redmi A7 Pro at DPK Mobile</image:caption>
     </image:image>
-    <lastmod>2026-10-25</lastmod>
+    <lastmod>2026-11-22</lastmod>
     <changefreq>daily</changefreq>
     <priority>.7</priority>
   </url>
@@ -1002,7 +1322,7 @@
       <image:loc>https://drive.google.com/thumbnail?id=1zpf-yLGYkD87a31QsiFktrnJT0ynsjtE&amp;sz=w1200</image:loc>
       <image:caption>Redmi 15C at DPK Mobile</image:caption>
     </image:image>
-    <lastmod>2026-10-25</lastmod>
+    <lastmod>2026-11-22</lastmod>
     <changefreq>daily</changefreq>
     <priority>.7</priority>
   </url>
@@ -1012,17 +1332,17 @@
       <image:loc>https://drive.google.com/thumbnail?id=1I5QhFd4_jibVXKde3Sjw1Jpn3IGgx_5L&amp;sz=w1200</image:loc>
       <image:caption>Redmi 15C 5G at DPK Mobile</image:caption>
     </image:image>
-    <lastmod>2026-11-08</lastmod>
+    <lastmod>2026-11-22</lastmod>
     <changefreq>daily</changefreq>
     <priority>.7</priority>
   </url>
   <url>
     <loc>https://dpkmobile.com/product/DUUVHJIKDCINUNAH</loc>
     <image:image>
-      <image:loc>https://drive.google.com/thumbnail?id=1LF88HXcFD2t5iv2MeQjggRsBdRv0LRo0&amp;sz=w1200</image:loc>
+      <image:loc>https://drive.google.com/thumbnail?id=1DFP0Sbwp5rKFtgOPwwZ4qOh5dmpwB3hI&amp;sz=w1200</image:loc>
       <image:caption>Xiaomi Sound Play at DPK Mobile</image:caption>
     </image:image>
-    <lastmod>2026-10-23</lastmod>
+    <lastmod>2026-11-22</lastmod>
     <changefreq>daily</changefreq>
     <priority>.7</priority>
   </url>
@@ -1052,7 +1372,7 @@
       <image:loc>https://drive.google.com/thumbnail?id=1QhguXwbTWioeGJ7-VNezukW7HVA03crJ&amp;sz=w1200</image:loc>
       <image:caption>Redmi Note 15 5G at DPK Mobile</image:caption>
     </image:image>
-    <lastmod>2026-11-08</lastmod>
+    <lastmod>2026-11-22</lastmod>
     <changefreq>daily</changefreq>
     <priority>.7</priority>
   </url>
@@ -1062,7 +1382,7 @@
       <image:loc>https://drive.google.com/thumbnail?id=1W87CNF59LuLrUu6Mv4mT-cQz-BGDvrLW&amp;sz=w1200</image:loc>
       <image:caption>Redmi Note 15 Pro + 5G at DPK Mobile</image:caption>
     </image:image>
-    <lastmod>2026-11-08</lastmod>
+    <lastmod>2026-11-22</lastmod>
     <changefreq>daily</changefreq>
     <priority>.7</priority>
   </url>
@@ -1129,10 +1449,10 @@
   <url>
     <loc>https://dpkmobile.com/product/DFBVDXMOGSPETQNJ</loc>
     <image:image>
-      <image:loc>https://drive.google.com/thumbnail?id=1Fh9LjPqVhIcXI2PrVo5WOC4MVyLaEITS&amp;sz=w1200</image:loc>
+      <image:loc>https://drive.google.com/thumbnail?id=1MiAdV57bP946mIld3aj5syCIvo0dSRrC&amp;sz=w1200</image:loc>
       <image:caption>Redmi 6 Active at DPK Mobile</image:caption>
     </image:image>
-    <lastmod>2026-10-29</lastmod>
+    <lastmod>2026-11-22</lastmod>
     <changefreq>daily</changefreq>
     <priority>.7</priority>
   </url>
@@ -1149,10 +1469,10 @@
   <url>
     <loc>https://dpkmobile.com/product/YVXOEKIIXZIFVJKZ</loc>
     <image:image>
-      <image:loc>https://drive.google.com/thumbnail?id=14KPWxM4EmQ2z8F-4BU8t5GLQtvV263Os&amp;sz=w1200</image:loc>
+      <image:loc>https://drive.google.com/thumbnail?id=1fMmNtPi5Y8yttNgSBFBTghg9r6ooXTNx&amp;sz=w1200</image:loc>
       <image:caption>Xiaomi Smart Band 11 at DPK Mobile</image:caption>
     </image:image>
-    <lastmod>2026-10-24</lastmod>
+    <lastmod>2026-11-22</lastmod>
     <changefreq>daily</changefreq>
     <priority>.7</priority>
   </url>
@@ -1172,7 +1492,7 @@
       <image:loc>https://drive.google.com/thumbnail?id=1-IxCIOCcuy61lQv_meOw2EedQqD5tEfG&amp;sz=w1200</image:loc>
       <image:caption>Samsung Galaxy Tab A11 at DPK Mobile</image:caption>
     </image:image>
-    <lastmod>2026-10-25</lastmod>
+    <lastmod>2026-11-22</lastmod>
     <changefreq>daily</changefreq>
     <priority>.7</priority>
   </url>
@@ -2540,9 +2860,9 @@
     <loc>https://dpkmobile.com/product/ARPLJVIDCXMKESRA</loc>
     <image:image>
       <image:loc>https://drive.google.com/thumbnail?id=1VYlqp4v7Gm3VMJJAQcIs3yjDWh-E-hI0&amp;sz=w1200</image:loc>
-      <image:caption>Samsung 45W Powe Adapter With Cable at DPK Mobile</image:caption>
+      <image:caption>Samsung 45W Power Adapter With Cable at DPK Mobile</image:caption>
     </image:image>
-    <lastmod>2026-11-01</lastmod>
+    <lastmod>2026-11-22</lastmod>
     <changefreq>daily</changefreq>
     <priority>.7</priority>
   </url>
@@ -2702,7 +3022,7 @@
       <image:loc>https://drive.google.com/thumbnail?id=1tSY8l3YvLq-PwCFDWDBpiPpC5ffc1_7T&amp;sz=w1200</image:loc>
       <image:caption>Redmi Note 17 4G at DPK Mobile</image:caption>
     </image:image>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-11-22</lastmod>
     <changefreq>daily</changefreq>
     <priority>.7</priority>
   </url>
@@ -2779,10 +3099,10 @@
   <url>
     <loc>https://dpkmobile.com/product/QLLRBTIXBULRPHFA</loc>
     <image:image>
-      <image:loc>https://drive.google.com/thumbnail?id=1GrJHQOIXvx3xv_auQCbd0Y4mEEftpEKQ&amp;sz=w1200</image:loc>
+      <image:loc>https://drive.google.com/thumbnail?id=1nx17LE0AkiNR65xMeUkfVz-c3qL-2AfF&amp;sz=w1200</image:loc>
       <image:caption>ROMOSS PAC20U 20000mAh Power Bank at DPK Mobile</image:caption>
     </image:image>
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2026-11-22</lastmod>
     <changefreq>daily</changefreq>
     <priority>.7</priority>
   </url>
@@ -2833,6 +3153,366 @@
       <image:caption>Sony WH-CH730N Wireless Headphone at DPK Mobile</image:caption>
     </image:image>
     <lastmod>2026-11-12</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>.7</priority>
+  </url>
+  <url>
+    <loc>https://dpkmobile.com/product/ZCQFWWBTRMJPPGRJ</loc>
+    <image:image>
+      <image:loc>https://drive.google.com/thumbnail?id=1bgI2zvi0Vph-SK4Vhc0K1j9Q8rB0TceY&amp;sz=w1200</image:loc>
+      <image:caption>WiWU Cube 45W 2C Fast Charger + Cable Combo at DPK Mobile</image:caption>
+    </image:image>
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>.7</priority>
+  </url>
+  <url>
+    <loc>https://dpkmobile.com/product/IGSZBKHARUCVSNQO</loc>
+    <image:image>
+      <image:loc>https://drive.google.com/thumbnail?id=11kpShg1BZuJII-ti5ax5NKYcYOcZdOD6&amp;sz=w1200</image:loc>
+      <image:caption>WiWU Essen 30W PD GaN Fast Charger + Cable Combo at DPK Mobile</image:caption>
+    </image:image>
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>.7</priority>
+  </url>
+  <url>
+    <loc>https://dpkmobile.com/product/BCDBEIBQZQHZYYNH</loc>
+    <image:image>
+      <image:loc>https://drive.google.com/thumbnail?id=1E04uGP2WMMB08fFm2TPJTy7v3g_hFbBq&amp;sz=w1200</image:loc>
+      <image:caption>WiWU Essen 20W PD GaN Fast Charger at DPK Mobile</image:caption>
+    </image:image>
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>.7</priority>
+  </url>
+  <url>
+    <loc>https://dpkmobile.com/product/MQSIUMOGGRLXWYNN</loc>
+    <image:image>
+      <image:loc>https://drive.google.com/thumbnail?id=1X-8wm5pfIP8ZRlPqwy0C_Vq5gIBv4Xyk&amp;sz=w1200</image:loc>
+      <image:caption>WiWU Essen 45W GaN Fast Charger at DPK Mobile</image:caption>
+    </image:image>
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>.7</priority>
+  </url>
+  <url>
+    <loc>https://dpkmobile.com/product/FGRMPQGMYZHLCMXH</loc>
+    <image:image>
+      <image:loc>https://drive.google.com/thumbnail?id=1ULP32ZD--aqKM57pwbkyzVA6PKFFbrTa&amp;sz=w1200</image:loc>
+      <image:caption>WiWU Power Cube GaN Travel Adapter at DPK Mobile</image:caption>
+    </image:image>
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>.7</priority>
+  </url>
+  <url>
+    <loc>https://dpkmobile.com/product/CDYXMOVFFSUEHROO</loc>
+    <image:image>
+      <image:loc>https://drive.google.com/thumbnail?id=11d-zAzOXTti1GXTqGBWLwwjLeL5nOwtn&amp;sz=w1200</image:loc>
+      <image:caption>WiWU Jade Dynamic GaN Fast Charger at DPK Mobile</image:caption>
+    </image:image>
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>.7</priority>
+  </url>
+  <url>
+    <loc>https://dpkmobile.com/product/WUQJLIQHWGJZQEDA</loc>
+    <image:image>
+      <image:loc>https://drive.google.com/thumbnail?id=14f8ElT8Go4mbMTcMT3d7_GGDM5jG8FmK&amp;sz=w1200</image:loc>
+      <image:caption>WiWU Jello 30W PD GaN Fast Charger at DPK Mobile</image:caption>
+    </image:image>
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>.7</priority>
+  </url>
+  <url>
+    <loc>https://dpkmobile.com/product/QXGXVEXUIZIWUDXV</loc>
+    <image:image>
+      <image:loc>https://drive.google.com/thumbnail?id=15bitLFHWtiBkNeSpBlf8xNOYe_QdFh8P&amp;sz=w1200</image:loc>
+      <image:caption>WiWU EB310 Stereo Earbuds at DPK Mobile</image:caption>
+    </image:image>
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>.7</priority>
+  </url>
+  <url>
+    <loc>https://dpkmobile.com/product/KHDOOTNVPWOAVXLA</loc>
+    <image:image>
+      <image:loc>https://drive.google.com/thumbnail?id=1hhREiHH8zSCbENMTepfsZJtqaRo52bhZ&amp;sz=w1200</image:loc>
+      <image:caption>WiWU EB314 Stereo Earbuds at DPK Mobile</image:caption>
+    </image:image>
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>.7</priority>
+  </url>
+  <url>
+    <loc>https://dpkmobile.com/product/NWZIQQTRGELFCTBU</loc>
+    <image:image>
+      <image:loc>https://drive.google.com/thumbnail?id=110PUpsHQfNdwroUzdIQ3iERQ32y_rt7T&amp;sz=w1200</image:loc>
+      <image:caption>LITO LS13 30W Portable Bluetooth Speaker at DPK Mobile</image:caption>
+    </image:image>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>.7</priority>
+  </url>
+  <url>
+    <loc>https://dpkmobile.com/product/PCGAHNBNVJROCERT</loc>
+    <image:image>
+      <image:loc>https://drive.google.com/thumbnail?id=1Z6TDJNH-rHGW6AZ8IJM1SgYiZYQyWFYy&amp;sz=w1200</image:loc>
+      <image:caption>LITO LS18 120W Portable Bluetooth Speaker at DPK Mobile</image:caption>
+    </image:image>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>.7</priority>
+  </url>
+  <url>
+    <loc>https://dpkmobile.com/product/WTCSHBRPYTHNHMLD</loc>
+    <image:image>
+      <image:loc>https://drive.google.com/thumbnail?id=1849jO21VpMg4wOXzJTM-FzHKvmFN5BNw&amp;sz=w1200</image:loc>
+      <image:caption>LITO LE08 Wireless Headphone at DPK Mobile</image:caption>
+    </image:image>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>.7</priority>
+  </url>
+  <url>
+    <loc>https://dpkmobile.com/product/BIZHHBPRFXDGGQBR</loc>
+    <image:image>
+      <image:loc>https://drive.google.com/thumbnail?id=16yLohffUO98j-STYRNAov_bBmKa-Wjr2&amp;sz=w1200</image:loc>
+      <image:caption>LITO LS10 120W Wireless Speaker at DPK Mobile</image:caption>
+    </image:image>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>.7</priority>
+  </url>
+  <url>
+    <loc>https://dpkmobile.com/product/NZAREPNVERMXMZIX</loc>
+    <image:image>
+      <image:loc>https://drive.google.com/thumbnail?id=12htycN-IgoJhn3v8aw8mU00WpEJ4Vlyp&amp;sz=w1200</image:loc>
+      <image:caption>LITO LE05 Wireless Headphone at DPK Mobile</image:caption>
+    </image:image>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>.7</priority>
+  </url>
+  <url>
+    <loc>https://dpkmobile.com/product/RJDDMARZXRUCVFEO</loc>
+    <image:image>
+      <image:loc>https://drive.google.com/thumbnail?id=151zMDEe-gwAtCzptZoK2aZywO4Pf2DhV&amp;sz=w1200</image:loc>
+      <image:caption>LITO 60W Mini Metal Car Charger at DPK Mobile</image:caption>
+    </image:image>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>.7</priority>
+  </url>
+  <url>
+    <loc>https://dpkmobile.com/product/MDABIKFDNFZSATRO</loc>
+    <image:image>
+      <image:loc>https://drive.google.com/thumbnail?id=1utGIGfRYjVQANsiO1BpJq5kh3ZUaDZ5K&amp;sz=w1200</image:loc>
+      <image:caption>LITO Type-C to Type-C Super Charging Cable at DPK Mobile</image:caption>
+    </image:image>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>.7</priority>
+  </url>
+  <url>
+    <loc>https://dpkmobile.com/product/VMSIRRWUVUGHYJAH</loc>
+    <image:image>
+      <image:loc>https://drive.google.com/thumbnail?id=1aBhnni5iGkBUxatSylg8RYa8xcxn9YK6&amp;sz=w1200</image:loc>
+      <image:caption>LITO Type-C to Lightning Super Charging Cable at DPK Mobile</image:caption>
+    </image:image>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>.7</priority>
+  </url>
+  <url>
+    <loc>https://dpkmobile.com/product/NEQDIHULJCAJSEAS</loc>
+    <image:image>
+      <image:loc>https://drive.google.com/thumbnail?id=1b4Bk65xcXZ759PYiZ7-Ag_LtJD2rz-WC&amp;sz=w1200</image:loc>
+      <image:caption>LITO Mini Zinc Alloy Braided 240W Type-C to Type-C Data Cable at DPK Mobile</image:caption>
+    </image:image>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>.7</priority>
+  </url>
+  <url>
+    <loc>https://dpkmobile.com/product/VOSMPCSFNCLTYVZN</loc>
+    <image:image>
+      <image:loc>https://drive.google.com/thumbnail?id=1cQdwnnLIcYBcbFRjbu5zGtgY8cdn68Ou&amp;sz=w1200</image:loc>
+      <image:caption>LITO Lightning to 3.5MM Audio Adapter at DPK Mobile</image:caption>
+    </image:image>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>.7</priority>
+  </url>
+  <url>
+    <loc>https://dpkmobile.com/product/OPSSRQPTFJIECQIN</loc>
+    <image:image>
+      <image:loc>https://drive.google.com/thumbnail?id=1Sxsfj_ovgmVzLF7fDOYnd-KEieYwfRbT&amp;sz=w1200</image:loc>
+      <image:caption>LITO Lightning to 3.5MM HiFi DAC Headphone Adapter at DPK Mobile</image:caption>
+    </image:image>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>.7</priority>
+  </url>
+  <url>
+    <loc>https://dpkmobile.com/product/MUIWBVTORWOMOFXM</loc>
+    <image:image>
+      <image:loc>https://drive.google.com/thumbnail?id=1QqHUKzb3kGucXf30IHYF7kbQGRsRC70S&amp;sz=w1200</image:loc>
+      <image:caption>LITO USB to Type-C OTG Adapter at DPK Mobile</image:caption>
+    </image:image>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>.7</priority>
+  </url>
+  <url>
+    <loc>https://dpkmobile.com/product/YJOWWDKVVXAJKJWA</loc>
+    <image:image>
+      <image:loc>https://drive.google.com/thumbnail?id=1TZZLsbezxd9eAPlhBDDRSmGnX4hz7kj6&amp;sz=w1200</image:loc>
+      <image:caption>LITO USB to Lightning OTG Adapter at DPK Mobile</image:caption>
+    </image:image>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>.7</priority>
+  </url>
+  <url>
+    <loc>https://dpkmobile.com/product/AOXOHXXPJZIULWZV</loc>
+    <image:image>
+      <image:loc>https://drive.google.com/thumbnail?id=12JKSMNoOwn9y-tq370cX-Dpn58iaUnkr&amp;sz=w1200</image:loc>
+      <image:caption>Redmi A7 at DPK Mobile</image:caption>
+    </image:image>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>.7</priority>
+  </url>
+  <url>
+    <loc>https://dpkmobile.com/product/DSUJZPBGQMRKMXRU</loc>
+    <image:image>
+      <image:loc>https://drive.google.com/thumbnail?id=1LN61Hc294sth9xqihxIhzFVukFNMQLRT&amp;sz=w1200</image:loc>
+      <image:caption>Redmi 17 at DPK Mobile</image:caption>
+    </image:image>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>.7</priority>
+  </url>
+  <url>
+    <loc>https://dpkmobile.com/product/LSMPZFFMEBUIDBJL</loc>
+    <image:image>
+      <image:loc>https://drive.google.com/thumbnail?id=1BQ41BXn3AS2BKGmjzQgi7I76i7uKB2N_&amp;sz=w1200</image:loc>
+      <image:caption>LITO Type-C to USB OTG Adapter at DPK Mobile</image:caption>
+    </image:image>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>.7</priority>
+  </url>
+  <url>
+    <loc>https://dpkmobile.com/product/AANZGXDWHNZIZPNH</loc>
+    <image:image>
+      <image:loc>https://drive.google.com/thumbnail?id=1A0naLFNIM9KDjZZtGGc00XZUd3o1jQJw&amp;sz=w1200</image:loc>
+      <image:caption>LITO 72W 3 in 1 Mini Car Charger at DPK Mobile</image:caption>
+    </image:image>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>.7</priority>
+  </url>
+  <url>
+    <loc>https://dpkmobile.com/product/HCUSHPUWTQSFXLMY</loc>
+    <image:image>
+      <image:loc>https://drive.google.com/thumbnail?id=1mxSGpG5UctUcEnNcLasu2D9XRyytulS4&amp;sz=w1200</image:loc>
+      <image:caption>LITO Lightning Fast Data Cable at DPK Mobile</image:caption>
+    </image:image>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>.7</priority>
+  </url>
+  <url>
+    <loc>https://dpkmobile.com/product/BYASYXXMYQOCDLFK</loc>
+    <image:image>
+      <image:loc>https://drive.google.com/thumbnail?id=1Ut01vtCvo_tEMa2OdDFEc8ji4rfiSUB5&amp;sz=w1200</image:loc>
+      <image:caption>LITO Type-C to Lightning Fast Data Cable at DPK Mobile</image:caption>
+    </image:image>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>.7</priority>
+  </url>
+  <url>
+    <loc>https://dpkmobile.com/product/UOGLBRFGHUYQVDXB</loc>
+    <image:image>
+      <image:loc>https://drive.google.com/thumbnail?id=1SwFRg878uvA-aVIfG0NJ-BUh2G9DqvHJ&amp;sz=w1200</image:loc>
+      <image:caption>LITO Type-C to Type-C Fast Data Cable at DPK Mobile</image:caption>
+    </image:image>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>.7</priority>
+  </url>
+  <url>
+    <loc>https://dpkmobile.com/product/DIAHKFBMIMTSGUCW</loc>
+    <image:image>
+      <image:loc>https://drive.google.com/thumbnail?id=1PlGR4_u2Ja3VFyd5r6dFfjLI4R9IcxSJ&amp;sz=w1200</image:loc>
+      <image:caption>LITO GaN 30W Fast Charger at DPK Mobile</image:caption>
+    </image:image>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>.7</priority>
+  </url>
+  <url>
+    <loc>https://dpkmobile.com/product/XFNCACTMQQCHTFOB</loc>
+    <image:image>
+      <image:loc>https://drive.google.com/thumbnail?id=1PkUUTo7-VFy3XFihRW7NORqYwTthe0Sd&amp;sz=w1200</image:loc>
+      <image:caption>LITO GaN 20W Fast Charger at DPK Mobile</image:caption>
+    </image:image>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>.7</priority>
+  </url>
+  <url>
+    <loc>https://dpkmobile.com/product/XHPKEQXMRUUJMQRL</loc>
+    <image:image>
+      <image:loc>https://drive.google.com/thumbnail?id=1s2X5gzFoBjxLoskXfRP9rT4ppXc3I5d1&amp;sz=w1200</image:loc>
+      <image:caption>LITO 2 in 1 Stereo Earphone at DPK Mobile</image:caption>
+    </image:image>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>.7</priority>
+  </url>
+  <url>
+    <loc>https://dpkmobile.com/product/LRGDMUYLMNCVLHYY</loc>
+    <image:image>
+      <image:loc>https://drive.google.com/thumbnail?id=1vmGyHg-jkFQIO81nEnZbYA0OWAbC92tl&amp;sz=w1200</image:loc>
+      <image:caption>LITO 3.5MM Stereo Earphone at DPK Mobile</image:caption>
+    </image:image>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>.7</priority>
+  </url>
+  <url>
+    <loc>https://dpkmobile.com/product/CWUMDBBTSLWICLHX</loc>
+    <image:image>
+      <image:loc>https://drive.google.com/thumbnail?id=1xBSXoTzdHsSzMsYlV0Xf-tkYnBAtow_3&amp;sz=w1200</image:loc>
+      <image:caption>LITO 3.5MM AUX Cable at DPK Mobile</image:caption>
+    </image:image>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>.7</priority>
+  </url>
+  <url>
+    <loc>https://dpkmobile.com/product/PNBXNNVMOFOZVXOD</loc>
+    <image:image>
+      <image:loc>https://drive.google.com/thumbnail?id=1Qt8D3rHYuPCXvyLdoH5zpb_iq11eI5ws&amp;sz=w1200</image:loc>
+      <image:caption>LITO 360° Smartphone Holder at DPK Mobile</image:caption>
+    </image:image>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>.7</priority>
+  </url>
+  <url>
+    <loc>https://dpkmobile.com/product/CUAAGDPPNEKZLWZK</loc>
+    <image:image>
+      <image:loc>https://drive.google.com/thumbnail?id=13IxX3PhDjKi998jyy4r9M-jgXX0HKtr1&amp;sz=w1200</image:loc>
+      <image:caption>LITO 360° Rotation Table Stand at DPK Mobile</image:caption>
+    </image:image>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>daily</changefreq>
     <priority>.7</priority>
   </url>

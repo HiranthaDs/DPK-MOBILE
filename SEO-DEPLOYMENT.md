@@ -2,31 +2,33 @@
 
 The code can make the site crawlable and relevant, but no code or meta tag can guarantee the first Google result. Ranking also depends on deployment, inventory, Google Business Profile signals, competitors, links, reviews, user location and time.
 
-## Current live-site blocker found on 2026-11-21
+## Live-site findings checked on 2026-12-26
 
-Before this update is deployed:
+Before this update is deployed, the live Cloudflare site serves:
 
-- `https://dpkmobile.com/robots.txt` returns Netlify's 404 page.
-- `https://dpkmobile.com/sitemap.xml` returns Netlify's 404 page.
-- `https://dpkmobile.com/iphone-pro-max-ja-ela-kandana.html` returns 404.
-- The live homepage is an older 775-byte build, not the current repository build.
+- `robots.txt`, `sitemap.xml`, guide pages and product pages correctly.
+- The homepage, shop, About and store pages with an empty React root in the initial HTML. The new build pre-renders those routes and hydrates the same UI in the browser.
+- `/brands/apple.html` as the homepage because the Cloudflare `_redirects` rule adds `.html` twice. The new rule corrects the target.
+- HTTP and `www` homepages with HTTP 200. They need a Cloudflare zone-level redirect rule to consolidate the canonical host.
 
-That means the new SEO work is not live yet. A successful repository build is not enough; Netlify must publish the resulting `dist` directory.
+The new build must be published before those code fixes appear on the live domain.
 
 ## Deploy
 
-1. In Netlify, confirm the production branch is the branch containing these changes.
-2. Confirm the build command is `npm run build`.
-3. Confirm the publish directory is `dist`.
-4. Trigger a production deploy and wait for a successful result.
-5. Do not manually upload only `index.html`; the complete `dist` directory is required.
-6. Run `npm run seo:live`. Do not submit URLs to Google until every live check passes.
+1. Publish the branch containing these changes through the existing Cloudflare Workers deployment. Its build command is `npm run build`, and its asset directory is `dist` as specified in `wrangler.json`.
+2. Publish the complete `dist` directory, including `_redirects`, `_headers`, `seo-static/`, `catalog-snapshot.json`, products and guides.
+3. In Cloudflare **Rules → Redirect Rules**, create one **Single Redirect** with this match expression:
+
+   `((http.host eq "www.dpkmobile.com") or ((http.host eq "dpkmobile.com") and (http.request.scheme eq "http"))) and not starts_with(http.request.uri.path, "/.well-known/")`
+
+   Set **Dynamic target URL** to `concat("https://dpkmobile.com", http.request.uri.path)`, **status** to `301`, and **Preserve query string** to **On**. The rule needs proxied DNS records for both hostnames. Cloudflare's static asset `_redirects` file does not support domain-level redirects.
+4. Run `npm run seo:live`. It now checks initial HTML, product and brand rewrites, sitemap and all three alternate-host redirects.
 
 The checked-in `netlify.toml` defines the same settings. The build fails if the generated SEO pages have duplicate or invalid metadata, invalid JSON-LD, insufficient visible content, missing store links, missing sitemap entries or missing crawl files.
 
-The current build creates 19 static guide/hub pages that do not depend on the product CSV for their visible article content. It also creates responsive local editorial images, page-specific social previews and image-sitemap records.
+The build creates 19 static guide/hub pages that do not depend on the product CSV for their visible article content. It also creates responsive local editorial images, page-specific social previews and image-sitemap records.
 
-The build also reads the Apps Script catalogue API and falls back to the published Google Sheet CSV. It currently generates 237 server-readable product pages and 35 brand collections. Netlify internally serves those files at the existing public `/product/{Product_ID}` and `/brands/{brand}.html` URLs, so Google receives the product name, price, images, description, canonical and Product/Offer JSON-LD in the initial HTML. The generated directories are intentionally ignored by Git because `npm run build` recreates and audits them from the current Sheet every time.
+The build also reads the Apps Script catalogue API and falls back to the published Google Sheet CSV. It generates server-readable product pages and brand collections from current visible products. Cloudflare and Netlify rewrites serve those files at the existing public `/product/{Product_ID}` and `/brands/{brand}.html` URLs, so crawlers receive the product name, price, images, description, canonical and Product/Offer JSON-LD in the initial HTML. The generated directories are intentionally ignored by Git because `npm run build` recreates and audits them from the current Sheet every time.
 
 ## Verify immediately after deploy
 

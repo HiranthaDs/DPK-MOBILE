@@ -21,6 +21,56 @@
   to = "/admin-key.html"
   status = 301
 
+[[redirects]]
+  from = "/shop"
+  to = "/seo-static/shop.html"
+  status = 200
+
+[[redirects]]
+  from = "/phones"
+  to = "/seo-static/phones.html"
+  status = 200
+
+[[redirects]]
+  from = "/tablets"
+  to = "/seo-static/tablets.html"
+  status = 200
+
+[[redirects]]
+  from = "/laptops"
+  to = "/seo-static/laptops.html"
+  status = 200
+
+[[redirects]]
+  from = "/smart-watches"
+  to = "/seo-static/smart-watches.html"
+  status = 200
+
+[[redirects]]
+  from = "/accessories"
+  to = "/seo-static/accessories.html"
+  status = 200
+
+[[redirects]]
+  from = "/brands"
+  to = "/seo-static/brands.html"
+  status = 200
+
+[[redirects]]
+  from = "/about"
+  to = "/seo-static/about.html"
+  status = 200
+
+[[redirects]]
+  from = "/stores/ja-ela"
+  to = "/seo-static/stores-ja-ela.html"
+  status = 200
+
+[[redirects]]
+  from = "/stores/kandana"
+  to = "/seo-static/stores-kandana.html"
+  status = 200
+
 # Google and direct visitors receive build-time HTML generated from the same
 # Sheet data used by the React catalogue. Client-side navigation remains fast.
 [[redirects]]
@@ -56,6 +106,17 @@
   for = "/admin-key.html"
   [headers.values]
     X-Robots-Tag = "noindex, nofollow, noarchive"
+
+[[headers]]
+  for = "/seo-static/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+[[headers]]
+  for = "/catalog-snapshot.json"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+    Cache-Control = "public, max-age=300"
 
 [[headers]]
   for = "/cart"

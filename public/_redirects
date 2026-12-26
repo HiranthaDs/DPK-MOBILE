@@ -1,4 +1,14 @@
 /admin       /admin-key.html  301
 /admin.html  /admin-key.html  301
+/shop           /seo-static/shop.html           200
+/phones         /seo-static/phones.html         200
+/tablets        /seo-static/tablets.html        200
+/laptops        /seo-static/laptops.html        200
+/smart-watches  /seo-static/smart-watches.html  200
+/accessories    /seo-static/accessories.html    200
+/brands         /seo-static/brands.html         200
+/about          /seo-static/about.html          200
+/stores/ja-ela  /seo-static/stores-ja-ela.html  200
+/stores/kandana /seo-static/stores-kandana.html 200
 /product/*   /product-static/:splat.html  200
-/brands/*    /brand-static/:splat.html    200
+/brands/*    /brand-static/:splat    200
